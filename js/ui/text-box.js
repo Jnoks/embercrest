@@ -37,6 +37,12 @@ const HINTS = [
 ];
 
 export default class TextBox {
+  /**
+   * Erstellt ein Textfenster mit Titel und mehreren Seiten.
+   * @param {string} title - Der Titel, zugleich Name des Sprechers.
+   * @param {string[]} pages - Die Seiten des Textes.
+   * @param {string} [portrait] - Pfad zum Porträt des Sprechers.
+   */
   constructor(title, pages, portrait) {
     this.title = new Label(title, CENTER_X, 80, 16, TITLE_COLOR, LIGHT_COLOR);
     this.portrait = this.createPortrait(portrait, 198, 85);
@@ -50,6 +56,7 @@ export default class TextBox {
     this.seen = false;
   }
 
+  /** Setzt Fenster, Hinweise und Layout des großen Textfensters. */
   setLook() {
     this.window = WINDOW;
     this.hints = HINTS;
@@ -58,6 +65,13 @@ export default class TextBox {
     this.dimColor = DIM_COLOR;
   }
 
+  /**
+   * Erstellt das Porträt mit Hintergrund und Rahmen.
+   * @param {string} path - Pfad zum Porträt, kann fehlen.
+   * @param {number} x - Linke Kante des Rahmens.
+   * @param {number} y - Obere Kante des Rahmens.
+   * @returns {HudImage[]} Die drei Bilder oder eine leere Liste ohne Porträt.
+   */
   createPortrait(path, x, y) {
     if (!path) return [];
     return [
@@ -67,6 +81,11 @@ export default class TextBox {
     ];
   }
 
+  /**
+   * Lässt den Text Zeichen für Zeichen erscheinen und startet die
+   * Sprachausgabe.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   update(delta) {
     const length = this.pages[this.page].length;
     this.shown = Math.min(this.shown + SPEED * delta, length);
@@ -74,11 +93,13 @@ export default class TextBox {
     if (!this.spoken && this.time > VOICE_DELAY) this.speak();
   }
 
+  /** Lässt die aktuelle Seite sprechen. */
   speak() {
     this.spoken = true;
     voice.speak(this.pages[this.page], this.speaker);
   }
 
+  /** Setzt das Textfenster auf die erste Seite zurück. */
   restart() {
     this.page = 0;
     this.shown = 0;
@@ -87,10 +108,18 @@ export default class TextBox {
     voice.stop();
   }
 
+  /**
+   * Prüft, ob alle Seiten gelesen sind.
+   * @returns {boolean} `true` nach der letzten Seite.
+   */
   isDone() {
     return this.page === this.pages.length;
   }
 
+  /**
+   * Zeigt erst den ganzen Text der Seite und beim nächsten Mal die nächste
+   * Seite.
+   */
   next() {
     if (this.time < READ_TIME) return;
     const length = this.pages[this.page].length;
@@ -105,6 +134,10 @@ export default class TextBox {
     voice.stop();
   }
 
+  /**
+   * Zeichnet Fenster, Porträt, Hinweise, Titel und Text.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   */
   draw(ctx) {
     ctx.fillStyle = this.dimColor;
     ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
@@ -115,12 +148,21 @@ export default class TextBox {
     this.drawText(ctx);
   }
 
+  /**
+   * Zeichnet alle Teile einer Liste.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * @param {Object[]} parts - Teile mit einer Methode `draw`.
+   */
   drawParts(ctx, parts) {
     for (let i = 0; i < parts.length; i++) {
       parts[i].draw(ctx);
     }
   }
 
+  /**
+   * Zeichnet die sichtbaren Zeichen der Seite, jede Zeile zentriert.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   */
   drawText(ctx) {
     const layout = this.layout;
     ctx.font = layout.font;
@@ -136,12 +178,26 @@ export default class TextBox {
     }
   }
 
+  /**
+   * Zeichnet eine Zeile dort, wo die ganze Zeile zentriert stehen würde.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * @param {string} text - Der sichtbare Teil der Zeile.
+   * @param {string} line - Die ganze Zeile, bestimmt die Position.
+   * @param {number} top - Y-Position der ersten Zeile.
+   * @param {number} i - Nummer der Zeile.
+   */
   drawLine(ctx, text, line, top, i) {
     const width = ctx.measureText(line).width;
     const x = Math.round(this.layout.centerX - width / 2);
     ctx.fillText(text, x, top + i * this.layout.lineHeight);
   }
 
+  /**
+   * Bricht einen Text in Zeilen um, die in das Fenster passen.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * @param {string} text - Der Text einer Seite.
+   * @returns {string[]} Die Zeilen.
+   */
   wrap(ctx, text) {
     const words = text.split(" ");
     const lines = [words[0]];

@@ -6,6 +6,12 @@ const GOBLIN_PATH = "./assets/images/goblin/";
 const GOBLIN_SIZE = 128;
 
 export default class Goblin extends Enemy {
+  /**
+   * Erstellt einen Goblin.
+   * @param {number} centerX - X-Position der Mitte.
+   * @param {number} y - Y-Position der Fußlinie.
+   * @param {string} [path] - Ordner der Bilder.
+   */
   constructor(centerX, y, path = GOBLIN_PATH) {
     super(centerX - GOBLIN_SIZE / 2, y, GOBLIN_SIZE, GOBLIN_SIZE);
     this.setBody();
@@ -18,6 +24,7 @@ export default class Goblin extends Enemy {
     this.frameTimer = -Math.random() * this.currentAnimation.cycleDuration();
   }
 
+  /** Setzt Anker, Hitbox und Blickrichtung. */
   setBody() {
     this.anchorY = 89;
     this.hitboxWidth = 36;
@@ -25,6 +32,7 @@ export default class Goblin extends Enemy {
     this.facingLeft = true;
   }
 
+  /** Setzt Leben, Tempo, Schaden und Reichweiten. */
   setStats() {
     this.maxHealth = 40;
     this.health = this.maxHealth;
@@ -38,6 +46,11 @@ export default class Goblin extends Enemy {
     this.attackCooldown = 1;
   }
 
+  /**
+   * Lädt alle Animationen aus einem Ordner.
+   * @param {string} path - Ordner der Bilder.
+   * @returns {Object} Die Animationen, abgelegt unter ihrem Namen.
+   */
   createAnimations(path) {
     const once = { loop: false };
     return {

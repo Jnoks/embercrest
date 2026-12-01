@@ -13,6 +13,12 @@ const ONCE = { loop: false };
 const DEATH = { loop: false, padding: 64 };
 
 export default class Knight extends Character {
+  /**
+   * Erstellt den Knight mit Schwert, Rüstung, Stamina und seinen Animationen.
+   * @param {number} x - Linke Kante in Pixeln.
+   * @param {number} y - Y-Position der Fußlinie.
+   * @param {Object} keyboard - Die Eingaben von Tastatur und Touch.
+   */
   constructor(x, y, keyboard) {
     super(x, y, keyboard);
     this.anchorY = 110;
@@ -27,6 +33,10 @@ export default class Knight extends Character {
     this.setAnimation(this.animations.idle);
   }
 
+  /**
+   * Lädt alle Animationen des Knight.
+   * @returns {Object} Die Animationen, abgelegt unter ihrem Namen.
+   */
   createAnimations() {
     const idle = { loopPause: 2 };
     return {
@@ -41,6 +51,7 @@ export default class Knight extends Character {
     };
   }
 
+  /** Startet einen Schwerthieb, wenn der cooldown abgelaufen ist. */
   attack() {
     if (this.isOnCooldown()) return;
     this.cooldownTimer = SWING_COOLDOWN;
@@ -49,6 +60,10 @@ export default class Knight extends Character {
     sound.play("swing");
   }
 
+  /**
+   * Meldet einmal pro Hieb, dass das Schwert gerade trifft.
+   * @returns {boolean} `true` im Treffer-Frame, danach `false`.
+   */
   takeSwing() {
     const swinging = this.currentAnimation === this.animations.attack;
     if (!swinging || this.frameIndex !== HIT_FRAME || this.struck) return false;
@@ -56,6 +71,11 @@ export default class Knight extends Character {
     return true;
   }
 
+  /**
+   * Berechnet die Box, die das Schwert erreicht.
+   * @returns {Object} Die Hitbox, in Blickrichtung um die Reichweite
+   *   verlängert.
+   */
   attackBox() {
     const box = this.hitbox();
     if (this.facingLeft) box.left -= SWORD_REACH;
@@ -63,31 +83,55 @@ export default class Knight extends Character {
     return box;
   }
 
+  /**
+   * Erlaubt im Block nur das Drehen, sonst die normale Steuerung.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   handleInput(delta) {
     if (this.isBlocking()) this.turn();
     else super.handleInput(delta);
   }
 
+  /** Zeigt im Block die Block-Animation, sonst die normale Wahl. */
   chooseAnimation() {
     if (this.isBlocking()) this.setAnimation(this.animations.block);
     else super.chooseAnimation();
   }
 
+  /**
+   * Zählt zusätzlich den Timer für den Rückstoß herunter.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   updateTimers(delta) {
     super.updateTimers(delta);
     this.braceTimer = Math.max(this.braceTimer - delta, 0);
   }
 
+  /**
+   * Füllt Stamina nur auf, wenn der Knight nicht blockt.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   regenerate(delta) {
     if (!this.isBlocking()) super.regenerate(delta);
   }
 
+  /**
+   * Prüft, ob der Knight gerade blockt.
+   * @returns {boolean} `true`, wenn die Taste gedrückt ist, die Stamina reicht
+   *   und er frei am Boden steht.
+   */
   isBlocking() {
     const busy = this.isAttacking() || this.isHurt() || this.isDead();
     const ready = this.onGround && this.energy >= BLOCK_COST;
     return this.keyboard.block && ready && !busy;
   }
 
+  /**
+   * Prüft, ob ein Treffer von vorn auf den Schild trifft.
+   * @param {number} x - X-Position, von der der Treffer kommt.
+   * @returns {boolean} `true`, wenn der Knight blockt und der Treffer aus der
+   *   Blickrichtung kommt.
+   */
   blocks(x) {
     const distance = x - this.centerX();
     const left = distance < 0;
@@ -95,15 +139,24 @@ export default class Knight extends Character {
     return this.isBlocking() && left === this.facingLeft && outside;
   }
 
+  /** Zieht Stamina für einen geblockten Treffer ab und startet den Rückstoß. */
   block() {
     this.energy -= BLOCK_COST;
     this.braceTimer = BRACE_TIME;
   }
 
+  /**
+   * Prüft, ob der Knight gerade einen Treffer abfängt.
+   * @returns {boolean} `true` kurz nach einem geblockten Treffer.
+   */
   isBracing() {
     return this.braceTimer > 0 && this.isBlocking();
   }
 
+  /**
+   * Berechnet, wie weit der Knight beim Abfangen zurückrutscht.
+   * @returns {number} Versatz in Pixeln entgegen der Blickrichtung.
+   */
   recoilShift() {
     if (!this.isBracing()) return 0;
     const shift = (RECOIL_SHIFT * this.braceTimer) / BRACE_TIME;
@@ -111,6 +164,11 @@ export default class Knight extends Character {
     return -shift;
   }
 
+  /**
+   * Zeichnet den Knight um den Rückstoß versetzt.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * @param {number} x - Linke Kante, an der gezeichnet wird.
+   */
   drawAt(ctx, x) {
     super.drawAt(ctx, x + this.recoilShift());
   }

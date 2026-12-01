@@ -10,6 +10,12 @@ const WEB_ANIMATIONS = {
 };
 
 export default class Web extends Projectile {
+  /**
+   * Erstellt ein Netz der Spinne, das die Figur verlangsamt.
+   * @param {number} centerX - X-Position der Mitte.
+   * @param {number} y - Y-Position der Unterkante der Hitbox.
+   * @param {boolean} facingLeft - `true`, wenn es nach links fliegt.
+   */
   constructor(centerX, y, facingLeft) {
     super(centerX, y, WEB_SIZE, WEB_SIZE, facingLeft);
     this.anchorY = 43;

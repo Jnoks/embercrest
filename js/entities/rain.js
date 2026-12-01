@@ -7,6 +7,7 @@ const DRIFT_SPEED = 80;
 const STOP_TIME = 2;
 
 export default class Rain {
+  /** Erstellt den Regen mit zufällig verteilten Tropfen. */
   constructor() {
     this.amount = 1;
     this.stopping = false;
@@ -16,6 +17,10 @@ export default class Rain {
     }
   }
 
+  /**
+   * Erstellt einen Tropfen an einer zufälligen Stelle.
+   * @returns {Object} Der Tropfen mit `x`, `y` und `length`.
+   */
   createDrop() {
     return {
       x: Math.random() * WIDTH,
@@ -24,10 +29,15 @@ export default class Rain {
     };
   }
 
+  /** Lässt den Regen langsam aufhören. */
   stop() {
     this.stopping = true;
   }
 
+  /**
+   * Dünnt den Regen aus, wenn er aufhört, und bewegt alle Tropfen.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   update(delta) {
     this.thinOut(delta);
     for (let i = 0; i < this.drops.length; i++) {
@@ -35,11 +45,20 @@ export default class Rain {
     }
   }
 
+  /**
+   * Verringert die Menge des Regens, sobald er aufhören soll.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   thinOut(delta) {
     if (!this.stopping) return;
     this.amount = Math.max(this.amount - delta / STOP_TIME, 0);
   }
 
+  /**
+   * Lässt einen Tropfen schräg fallen und setzt ihn am Rand wieder ein.
+   * @param {Object} drop - Der Tropfen.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   moveDrop(drop, delta) {
     drop.y += FALL_SPEED * delta;
     drop.x -= DRIFT_SPEED * delta;
@@ -47,6 +66,10 @@ export default class Rain {
     if (drop.x < 0) drop.x += WIDTH;
   }
 
+  /**
+   * Zeichnet so viele Tropfen, wie es gerade regnet.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   */
   draw(ctx) {
     const visible = this.drops.length * this.amount;
     ctx.fillStyle = COLOR;
@@ -55,6 +78,11 @@ export default class Rain {
     }
   }
 
+  /**
+   * Zeichnet einen Tropfen als zwei versetzte Striche.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * @param {Object} drop - Der Tropfen.
+   */
   drawDrop(ctx, drop) {
     const x = Math.round(drop.x);
     const y = Math.round(drop.y);

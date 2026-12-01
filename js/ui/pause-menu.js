@@ -6,6 +6,7 @@ const CENTER_X = 480;
 const DIM_COLOR = "rgba(0, 0, 0, 0.6)";
 
 export default class PauseMenu extends Menu {
+  /** Erstellt das Pause-Menü mit Titel, Hinweis, Knöpfen und Schaltern. */
   constructor() {
     super();
     const title = UI_TEXT.paused;
@@ -18,10 +19,18 @@ export default class PauseMenu extends Menu {
     this.select(0);
   }
 
+  /**
+   * Hält die Schalter aktuell.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   update(delta) {
     this.updateToggle(delta);
   }
 
+  /**
+   * Dunkelt das Spiel ab und zeichnet das Menü.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   */
   draw(ctx) {
     ctx.fillStyle = DIM_COLOR;
     ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);

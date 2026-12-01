@@ -13,6 +13,14 @@ const PADDING = 8;
 const SLIDE_TIME = 0.1;
 
 export default class Toggle {
+  /**
+   * Erstellt einen Schalter mit Beschriftung.
+   * @param {number} centerX - X-Position der Mitte.
+   * @param {number} y - Obere Kante.
+   * @param {string} text - Die Beschriftung.
+   * @param {boolean} on - `true`, wenn der Schalter an ist.
+   * @param {number} [width] - Breite samt Beschriftung.
+   */
   constructor(centerX, y, text, on, width = WIDTH) {
     const labelX = centerX - LABEL_SHIFT;
     const centerY = y + HEIGHT / 2;
@@ -28,6 +36,11 @@ export default class Toggle {
     this.createImages(this.trackX, y);
   }
 
+  /**
+   * Lädt die Bilder für Schiene und Knopf des Schalters.
+   * @param {number} x - Linke Kante der Schiene.
+   * @param {number} y - Obere Kante der Schiene.
+   */
   createImages(x, y) {
     const path = TOGGLE_PATH;
     const knobY = y + KNOB_GAP;
@@ -36,11 +49,21 @@ export default class Toggle {
     this.knob = new HudImage(x, knobY, KNOB_SIZE, KNOB_SIZE, path + "knob.png");
   }
 
+  /**
+   * Prüft, ob ein Punkt im Schalter oder knapp daneben liegt.
+   * @param {number} x - X-Position des Punkts.
+   * @param {number} y - Y-Position des Punkts.
+   * @returns {boolean} `true`, wenn der Punkt den Schalter trifft.
+   */
   contains(x, y) {
     const inside = x >= this.x - PADDING && x <= this.x + this.width + PADDING;
     return inside && y >= this.y - PADDING && y <= this.y + HEIGHT + PADDING;
   }
 
+  /**
+   * Schiebt den Knopf schrittweise auf die Seite des Zustands.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   update(delta) {
     const step = delta / SLIDE_TIME;
     if (this.on) this.slide = Math.min(this.slide + step, 1);
@@ -48,6 +71,10 @@ export default class Toggle {
     this.knob.x = this.trackX + KNOB_GAP + this.slide * KNOB_TRAVEL;
   }
 
+  /**
+   * Zeichnet Schiene, Knopf und Beschriftung.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   */
   draw(ctx) {
     this.label.color = "white";
     if (this.selected) this.label.color = TITLE_COLOR;

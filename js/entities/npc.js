@@ -17,6 +17,13 @@ const HINT_X = 15;
 const RUN_SPEED = 280;
 
 export default class Npc extends Figure {
+  /**
+   * Erstellt einen NPC mit Quest-Zeichen und Hinweis zum Ansprechen.
+   * @param {string} name - Name der Figur, zugleich Ordner der Bilder.
+   * @param {number} frames - Anzahl der Frames der Idle-Animation.
+   * @param {number} centerX - X-Position der Mitte.
+   * @param {number} y - Y-Position der Fußlinie.
+   */
   constructor(name, frames, centerX, y) {
     super(name, frames, centerX, y);
     this.homeX = centerX;
@@ -29,6 +36,7 @@ export default class Npc extends Figure {
     this.createPrompt(centerX, y);
   }
 
+  /** Lädt die Animationen für Laufen und Arbeiten. */
   createAnimations() {
     this.animations.run = new SpriteAnimation(this.path, "run", 8, 0.08);
     this.animations.attack = new SpriteAnimation(this.path, "attack", 7, 0.1, {
@@ -36,6 +44,11 @@ export default class Npc extends Figure {
     });
   }
 
+  /**
+   * Erstellt das Quest-Zeichen über dem Kopf.
+   * @param {number} centerX - X-Position der Mitte.
+   * @param {number} y - Y-Position der Fußlinie.
+   */
   createMarker(centerX, y) {
     const x = centerX - MARKER_WIDTH / 2;
     const top = y - MARKER_Y;
@@ -43,6 +56,11 @@ export default class Npc extends Figure {
     this.marker.loadImage(MARKER_IMAGE);
   }
 
+  /**
+   * Erstellt Taste und Text des Hinweises zum Ansprechen.
+   * @param {number} centerX - X-Position der Mitte.
+   * @param {number} y - Y-Position der Fußlinie.
+   */
   createPrompt(centerX, y) {
     const top = y - KEY_Y;
     const hintX = centerX + HINT_X;
@@ -51,6 +69,10 @@ export default class Npc extends Figure {
     this.hint = new Label(UI_TEXT.talk, hintX, hintY, 16, "white", "black");
   }
 
+  /**
+   * Wählt zwischen Arbeiten, Laufen und Stehen.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   update(delta) {
     this.updateTimers(delta);
     if (this.isAttacking()) this.setAnimation(this.animations.attack);
@@ -59,14 +81,26 @@ export default class Npc extends Figure {
     this.animate(delta);
   }
 
+  /**
+   * Gibt dem NPC ein Ziel, zu dem er läuft.
+   * @param {number} x - X-Position des Ziels.
+   */
   runTo(x) {
     this.targetX = x;
   }
 
+  /**
+   * Prüft, ob der NPC sein Ziel noch nicht erreicht hat.
+   * @returns {boolean} `true`, solange er unterwegs ist.
+   */
   isMoving() {
     return Math.abs(this.targetX - this.centerX()) > 0.5;
   }
 
+  /**
+   * Läuft ein Stück auf das Ziel zu.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   run(delta) {
     const distance = this.targetX - this.centerX();
     const step = Math.min(this.speed * delta, Math.abs(distance));
@@ -75,10 +109,15 @@ export default class Npc extends Figure {
     this.setAnimation(this.animations.run);
   }
 
+  /** Startet die Animation, in der der NPC am Schloss arbeitet. */
   work() {
     this.attackTimer = this.animations.attack.cycleDuration();
   }
 
+  /**
+   * Zeichnet den NPC und darüber Quest-Zeichen und Hinweis.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   */
   draw(ctx) {
     super.draw(ctx);
     ctx.save();
@@ -88,6 +127,10 @@ export default class Npc extends Figure {
     ctx.restore();
   }
 
+  /**
+   * Zeichnet den Hinweis zum Ansprechen, bei einem Quest-Zeichen darüber.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   */
   drawPrompt(ctx) {
     if (this.marked) ctx.translate(0, -MARKER_SPACE);
     this.key.draw(ctx);

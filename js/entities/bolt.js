@@ -10,6 +10,12 @@ const BOLT_ANIMATIONS = {
 };
 
 export default class Bolt extends Projectile {
+  /**
+   * Erstellt den Zauber des Mage und spielt den Ton dazu.
+   * @param {number} centerX - X-Position der Mitte.
+   * @param {number} y - Y-Position der Unterkante der Hitbox.
+   * @param {boolean} facingLeft - `true`, wenn er nach links fliegt.
+   */
   constructor(centerX, y, facingLeft) {
     super(centerX, y, BOLT_SIZE, BOLT_SIZE, facingLeft);
     this.anchorY = 29;

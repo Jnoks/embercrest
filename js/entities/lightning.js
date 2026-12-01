@@ -15,6 +15,11 @@ const LIGHTNING_ANIMATIONS = {
 };
 
 export default class Lightning extends MovableObject {
+  /**
+   * Erstellt einen Blitz, der erst warnt und dann einschlägt.
+   * @param {number} centerX - X-Position der Mitte.
+   * @param {number} y - Y-Position des Bodens.
+   */
   constructor(centerX, y) {
     super(0, y, LIGHTNING_SIZE, LIGHTNING_SIZE);
     this.anchorX = 251;
@@ -29,6 +34,11 @@ export default class Lightning extends MovableObject {
     this.setAnimation(this.animations.warn);
   }
 
+  /**
+   * Zählt die Warnzeit herunter, lässt den Blitz einschlagen und entfernt ihn
+   * am Ende.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   update(delta) {
     this.animate(delta);
     this.warnTimer = Math.max(this.warnTimer - delta, 0);
@@ -36,15 +46,24 @@ export default class Lightning extends MovableObject {
     if (this.isStriking() && this.isAnimationFinished()) this.done = true;
   }
 
+  /** Startet den Einschlag mit Donner. */
   strike() {
     this.setAnimation(this.animations.strike);
     sound.play("thunder");
   }
 
+  /**
+   * Prüft, ob der Blitz gerade einschlägt.
+   * @returns {boolean} `true`, solange die Strike-Animation läuft.
+   */
   isStriking() {
     return this.currentAnimation === this.animations.strike;
   }
 
+  /**
+   * Prüft, ob der Blitz gerade Schaden macht.
+   * @returns {boolean} `true` in den mittleren Frames des Einschlags.
+   */
   isHitting() {
     return (
       this.isStriking() &&
@@ -53,5 +72,6 @@ export default class Lightning extends MovableObject {
     );
   }
 
+  /** Bleibt leer, ein Blitz zerplatzt nicht. */
   explode() {}
 }

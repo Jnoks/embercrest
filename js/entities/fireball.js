@@ -13,6 +13,12 @@ const FIREBALL_ANIMATIONS = {
 };
 
 export default class Fireball extends Projectile {
+  /**
+   * Erstellt einen Feuerball des Bosses und spielt den Ton dazu.
+   * @param {number} centerX - X-Position der Mitte.
+   * @param {number} y - Y-Position der Unterkante der Hitbox.
+   * @param {boolean} facingLeft - `true`, wenn er nach links fliegt.
+   */
   constructor(centerX, y, facingLeft) {
     super(centerX, y, FIREBALL_SIZE, FIREBALL_SIZE, facingLeft);
     this.anchorY = 134;
@@ -26,12 +32,19 @@ export default class Fireball extends Projectile {
     sound.play("fire");
   }
 
+  /**
+   * Lässt den Feuerball zerplatzen und vergrößert die Hitbox auf die Explosion.
+   */
   explode() {
     super.explode();
     this.hitboxWidth = BLAST_WIDTH;
     this.hitboxHeight = BLAST_HEIGHT;
   }
 
+  /**
+   * Prüft, ob der Feuerball oder seine Explosion noch Schaden macht.
+   * @returns {boolean} `true` im Flug und in den ersten Frames der Explosion.
+   */
   isHitting() {
     if (this.isExploding()) return this.frameIndex <= LAST_BLAST_FRAME;
     return super.isHitting();

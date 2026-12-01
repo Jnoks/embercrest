@@ -8,6 +8,11 @@ const WAKE_RANGE = 170;
 const BRANCH_HEIGHT = 40;
 
 export default class Ent extends Enemy {
+  /**
+   * Erstellt einen Ent.
+   * @param {number} centerX - X-Position der Mitte.
+   * @param {number} y - Y-Position der Fußlinie.
+   */
   constructor(centerX, y) {
     super(centerX - 117, y, ENT_SIZE, ENT_SIZE);
     this.setBody();
@@ -19,6 +24,7 @@ export default class Ent extends Enemy {
     this.setAnimation(this.animations.idle);
   }
 
+  /** Setzt Anker, Hitbox und Blickrichtung. */
   setBody() {
     this.anchorX = 117;
     this.anchorY = 180;
@@ -27,6 +33,7 @@ export default class Ent extends Enemy {
     this.facingLeft = true;
   }
 
+  /** Setzt Leben, Tempo, Schaden und Reichweiten. */
   setStats() {
     this.maxHealth = 80;
     this.health = this.maxHealth;
@@ -40,6 +47,10 @@ export default class Ent extends Enemy {
     this.hurtDuration = 0.2;
   }
 
+  /**
+   * Lädt alle Animationen des Ent.
+   * @returns {Object} Die Animationen, abgelegt unter ihrem Namen.
+   */
   createAnimations() {
     const once = { loop: false };
     return {
@@ -51,6 +62,10 @@ export default class Ent extends Enemy {
     };
   }
 
+  /**
+   * Berechnet die Box des Angriffs, die nur bis zur Höhe des Asts reicht.
+   * @returns {Object} Die niedrige Box in Blickrichtung.
+   */
   attackBox() {
     const box = super.attackBox();
     box.top = this.y - BRANCH_HEIGHT;

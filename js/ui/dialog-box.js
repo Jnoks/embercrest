@@ -14,6 +14,13 @@ const LAYOUT = {
 const NO_DIM = "rgba(0, 0, 0, 0)";
 
 export default class DialogBox extends TextBox {
+  /**
+   * Erstellt ein kleines Dialogfenster am oberen Rand, das Spiel bleibt
+   * sichtbar.
+   * @param {string} title - Name des Sprechers.
+   * @param {string[]} pages - Die Seiten des Textes.
+   * @param {string} portrait - Pfad zum Porträt des Sprechers.
+   */
   constructor(title, pages, portrait) {
     super(title, pages, portrait);
     this.title = new Label(title, 266, 177, 16, "white", "black");

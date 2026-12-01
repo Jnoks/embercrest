@@ -19,6 +19,12 @@ const TUFT = { name: "grass", count: 8, width: 32, height: 32, y: 50 };
 const TUFT_SHARE = 2;
 const TUFT_SHIFT = 8;
 
+/**
+ * Erstellt die Pflanzen mehrerer Arten an ihren Stellen in der Karte.
+ * @param {Object} map - Die Karte des Levels.
+ * @param {Object[]} kinds - Die Arten mit Zeichen, Bildname und Maßen.
+ * @returns {Plant[]} Die Pflanzen.
+ */
 export function createPlants(map, kinds) {
   const plants = [];
   for (let i = 0; i < kinds.length; i++) {
@@ -30,6 +36,11 @@ export function createPlants(map, kinds) {
   return plants;
 }
 
+/**
+ * Erstellt Efeu: groß vor Fels, klein an freien Kanten.
+ * @param {Object} map - Die Karte des Levels.
+ * @returns {Plant[]} Der Efeu.
+ */
 export function createIvy(map) {
   const plants = [];
   const spots = map.spots(IVY);
@@ -42,6 +53,11 @@ export function createIvy(map) {
   return plants;
 }
 
+/**
+ * Verteilt Grasbüschel auf einem Teil der freien Stellen.
+ * @param {Object} map - Die Karte des Levels.
+ * @returns {Plant[]} Die Grasbüschel.
+ */
 export function createTufts(map) {
   const tufts = [];
   const spots = map.stands();
@@ -52,12 +68,24 @@ export function createTufts(map) {
   return tufts;
 }
 
+/**
+ * Erstellt ein Grasbüschel mit Bild und Versatz nach einem festen Muster.
+ * @param {Object} spot - Die Stelle in der Karte.
+ * @param {number} mix - Zahl aus Spalte und Zeile, bestimmt Bild und Versatz.
+ * @returns {Plant} Das Grasbüschel.
+ */
 function createTuft(spot, mix) {
   const number = ((mix / TUFT_SHARE) % TUFT.count) + 1;
   const shift = ((mix % 5) - 2) * TUFT_SHIFT;
   return new Plant(spot.x + shift, spot.y + TUFT.y, TUFT, number);
 }
 
+/**
+ * Erstellt eine Pflanze und wählt ihr Bild nach der Stelle.
+ * @param {Object} spot - Die Stelle in der Karte.
+ * @param {Object} kind - Die Art mit Bildname und Maßen.
+ * @returns {Plant} Die Pflanze.
+ */
 function createPlant(spot, kind) {
   const number = ((spot.column + spot.row) % kind.count) + 1;
   return new Plant(spot.x, spot.y + kind.y, kind, number);

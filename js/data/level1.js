@@ -44,6 +44,15 @@ const FLYERS = [
   { char: "o", type: Beholder },
 ];
 
+/**
+ * Erstellt alles, was zur Landschaft gehört, in der Reihenfolge von hinten nach
+ * vorn.
+ * @param {TileMap} map - Die Karte des Levels.
+ * @param {Gate} gate - Das Tor.
+ * @param {Npc} latch - Der NPC Latch.
+ * @returns {Object[]} Hintergrund-Fels, Tor, Bäume, Boden, Efeu, Ranken, Büsche
+ *   und Latch.
+ */
 function createTiles(map, gate, latch) {
   const backdrop = map.createTiles(BACKDROP);
   const trees = createPlants(map, TREES);
@@ -54,6 +63,11 @@ function createTiles(map, gate, latch) {
   return backdrop.concat([gate], trees, ground, ivy, vines, bushes, [latch]);
 }
 
+/**
+ * Erstellt die Ebenen des Hintergrunds von hinten nach vorn.
+ * @param {Rain} rain - Der Regen, nach dem sich die Sonne richtet.
+ * @returns {Object[]} Himmel, Sonne, Wolken, Berge und Bäume.
+ */
 function createBackground(rain) {
   const path = BACKGROUND_PATH;
   return [
@@ -67,6 +81,14 @@ function createBackground(rain) {
   ];
 }
 
+/**
+ * Erstellt für jedes Vorkommen eines Zeichens in der Karte ein Objekt.
+ * @param {TileMap} map - Die Karte des Levels.
+ * @param {string} char - Das Zeichen in der Karte.
+ * @param {Function} create - Funktion, die aus einer Fundstelle ein Objekt
+ *   baut.
+ * @returns {Object[]} Die erstellten Objekte.
+ */
 function createObjects(map, char, create) {
   const objects = [];
   const spots = map.spots(char);
@@ -76,6 +98,12 @@ function createObjects(map, char, create) {
   return objects;
 }
 
+/**
+ * Erstellt die Gegner einer Art, die am Boden laufen.
+ * @param {TileMap} map - Die Karte des Levels.
+ * @param {Object} kind - Die Art mit Zeichen `char` und Klasse `type`.
+ * @returns {Object[]} Die Gegner, jeder mit seiner Plattform als Zone.
+ */
 function createWalkers(map, kind) {
   const walkers = [];
   const spots = map.spots(kind.char);
@@ -87,6 +115,12 @@ function createWalkers(map, kind) {
   return walkers;
 }
 
+/**
+ * Erstellt die Gegner einer Art, die fliegen.
+ * @param {TileMap} map - Die Karte des Levels.
+ * @param {Object} kind - Die Art mit Zeichen `char` und Klasse `type`.
+ * @returns {Object[]} Die fliegenden Gegner.
+ */
 function createFlyers(map, kind) {
   const flyers = [];
   const spots = map.spots(kind.char);
@@ -96,6 +130,12 @@ function createFlyers(map, kind) {
   return flyers;
 }
 
+/**
+ * Erstellt alle Gegner des Levels und hängt den Boss an.
+ * @param {TileMap} map - Die Karte des Levels.
+ * @param {Boss} boss - Der Boss.
+ * @returns {Object[]} Alle Gegner, der Boss zuletzt.
+ */
 function createEnemies(map, boss) {
   let enemies = [];
   for (let i = 0; i < WALKERS.length; i++) {
@@ -107,18 +147,39 @@ function createEnemies(map, boss) {
   return enemies.concat([boss]);
 }
 
+/**
+ * Erstellt einen Ember Shard über dem Boden.
+ * @param {Object} spot - Die Fundstelle in der Karte.
+ * @returns {EmberShard} Der Shard.
+ */
 function createShard(spot) {
   return new EmberShard(spot.x, spot.floor - SHARD_HEIGHT);
 }
 
+/**
+ * Erstellt ein Herz in der Mitte einer Zelle.
+ * @param {Object} spot - Die Fundstelle in der Karte.
+ * @returns {Heart} Das Herz.
+ */
 function createHeart(spot) {
   return new Heart(spot.x, spot.y + TILE_SIZE / 2);
 }
 
+/**
+ * Erstellt einen Kontrollpunkt auf dem Boden.
+ * @param {Object} spot - Die Fundstelle in der Karte.
+ * @returns {Checkpoint} Der Kontrollpunkt.
+ */
 function createCheckpoint(spot) {
   return new Checkpoint(spot.x, spot.floor);
 }
 
+/**
+ * Erstellt eine Schnapp-Pflanze und rückt sie in ihrer Grube zur Mitte.
+ * @param {Object} spot - Die Fundstelle in der Karte.
+ * @param {TileMap} map - Die Karte des Levels.
+ * @returns {TrapPlant} Die Schnapp-Pflanze.
+ */
 function createTrapPlant(spot, map) {
   const zone = map.zone(spot.column, spot.row);
   const middle = (zone.left + zone.right) / 2;
@@ -127,11 +188,22 @@ function createTrapPlant(spot, map) {
   return new TrapPlant(x, spot.floor);
 }
 
+/**
+ * Erstellt einen Felsdorn, der bis zum Boden darunter fällt.
+ * @param {Object} spot - Die Fundstelle in der Karte.
+ * @param {TileMap} map - Die Karte des Levels.
+ * @returns {FallingSpike} Der Felsdorn.
+ */
 function createSpike(spot, map) {
   const floor = map.floorBelow(spot.column, spot.row);
   return new FallingSpike(spot.x, spot.y, floor);
 }
 
+/**
+ * Erstellt Tor, Latch, Boss und alle Gegner.
+ * @param {TileMap} map - Die Karte des Levels.
+ * @returns {Object} Die Figuren zusammen mit der Karte.
+ */
 function createFigures(map) {
   const gate = new Gate(9440, GROUND_Y);
   const latch = new Npc("latch", 17, 480, GROUND_Y);
@@ -143,6 +215,10 @@ function createFigures(map) {
   return { map, gate, latch, boss, enemies };
 }
 
+/**
+ * Ergänzt die Level-Daten um Shards, Herzen, Kontrollpunkte und Fallen.
+ * @param {Object} data - Die Level-Daten, die ergänzt werden.
+ */
 function addObjects(data) {
   data.shards = createObjects(data.map, "s", createShard);
   data.hearts = createObjects(data.map, "h", createHeart);
@@ -151,6 +227,10 @@ function addObjects(data) {
   data.traps = plants.concat(createObjects(data.map, "!", createSpike));
 }
 
+/**
+ * Baut das erste Level aus Karte, Figuren, Hintergrund und Objekten.
+ * @returns {Level} Das fertige Level.
+ */
 export default function createLevel1() {
   const map = new TileMap(LEVEL1_SCREENS, LEVEL_HEIGHT);
   const data = createFigures(map);

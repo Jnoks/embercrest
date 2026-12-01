@@ -32,6 +32,7 @@ const LIGHT_COLOR = "#ffc300";
 const DIM_COLOR = "rgba(0, 0, 0, 0.6)";
 
 export default class ControlsScreen {
+  /** Erstellt die Übersicht der Steuerung mit einer Zeile je Aktion. */
   constructor() {
     const title = UI_TEXT.controls;
     this.rows = ROWS;
@@ -44,6 +45,11 @@ export default class ControlsScreen {
     for (let i = 0; i < this.rows.length; i++) this.addRow(this.rows[i], i);
   }
 
+  /**
+   * Legt die Tasten einer Zeile an.
+   * @param {Object} row - Die Zeile mit `keys` und `text`.
+   * @param {number} index - Stelle der Zeile, bestimmt Spalte und Höhe.
+   */
   addRow(row, index) {
     let x = FIRST_X + Math.floor(index / ROWS_PER_COLUMN) * COLUMN_STEP;
     const y = FIRST_Y + (index % ROWS_PER_COLUMN) * ROW_STEP;
@@ -54,13 +60,26 @@ export default class ControlsScreen {
     }
   }
 
+  /**
+   * Bestimmt die Breite einer Taste.
+   * @param {string} key - Beschriftung der Taste.
+   * @returns {number} Breite in Pixeln.
+   */
   keyWidth(key) {
     if (IS_TOUCH) return KEY_SIZE;
     return KEY_WIDTHS[key] || KEY_SIZE;
   }
 
+  /**
+   * Bleibt leer, weil sich in der Übersicht nichts bewegt.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   update(delta) {}
 
+  /**
+   * Dunkelt das Spiel ab und zeichnet Fenster, Tasten und Texte.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   */
   draw(ctx) {
     ctx.fillStyle = DIM_COLOR;
     ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
@@ -69,6 +88,10 @@ export default class ControlsScreen {
     this.drawTexts(ctx);
   }
 
+  /**
+   * Schreibt neben jede Zeile, was die Tasten tun.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   */
   drawTexts(ctx) {
     ctx.font = "16px Silkscreen, monospace";
     ctx.fillStyle = TEXT_COLOR;

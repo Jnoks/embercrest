@@ -11,6 +11,10 @@ const TEXT_COLOR = "#52402b";
 const DIM_COLOR = "rgba(0, 0, 0, 0.6)";
 
 export default class QuestLog {
+  /**
+   * Erstellt das Questlog mit Fenster, Shard-Bild und Zähler.
+   * @param {Object} data - Die Daten der Quest mit Titel und Ziel.
+   */
   constructor(data) {
     this.data = data;
     this.text = UI_TEXT.noQuest;
@@ -25,19 +29,35 @@ export default class QuestLog {
     this.count.weight = "normal";
   }
 
+  /**
+   * Bestimmt die Taste zum Schließen.
+   * @returns {string} `Esc` am Touch-Gerät, sonst `Q`.
+   */
   closeKey() {
     if (IS_TOUCH) return "Esc";
     return "Q";
   }
 
+  /**
+   * Übernimmt Zähler und Ziel aus dem Stand der Quest.
+   * @param {Object} quest - Die Quest.
+   */
   refresh(quest) {
     this.count.text = `${quest.shards}/${quest.amount}`;
     this.text = this.data.objective;
     if (quest.state === "new") this.text = UI_TEXT.noQuest;
   }
 
+  /**
+   * Bleibt leer, weil sich im Questlog nichts bewegt.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   update(delta) {}
 
+  /**
+   * Dunkelt das Spiel ab und zeichnet das Questlog.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   */
   draw(ctx) {
     ctx.fillStyle = DIM_COLOR;
     ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
@@ -48,6 +68,10 @@ export default class QuestLog {
     this.drawText(ctx);
   }
 
+  /**
+   * Schreibt Titel und Ziel der Quest.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   */
   drawText(ctx) {
     ctx.fillStyle = TEXT_COLOR;
     ctx.textBaseline = "middle";

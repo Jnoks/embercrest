@@ -9,6 +9,11 @@ const EYE_REACH = 24;
 const RING_HEIGHT = 14;
 
 export default class Beholder extends Enemy {
+  /**
+   * Erstellt einen Beholder, der in der Luft schwebt.
+   * @param {number} centerX - X-Position der Mitte.
+   * @param {number} centerY - Y-Position der Mitte.
+   */
   constructor(centerX, centerY) {
     super(centerX - 50, centerY + 25, BEHOLDER_SIZE, BEHOLDER_SIZE);
     this.setBody();
@@ -24,6 +29,7 @@ export default class Beholder extends Enemy {
     this.setAnimation(this.animations.idle);
   }
 
+  /** Setzt Anker, Hitbox und Blickrichtung. */
   setBody() {
     this.anchorX = 50;
     this.anchorY = 87;
@@ -32,6 +38,10 @@ export default class Beholder extends Enemy {
     this.facingLeft = true;
   }
 
+  /**
+   * Lädt alle Animationen des Beholder.
+   * @returns {Object} Die Animationen, abgelegt unter ihrem Namen.
+   */
   createAnimations() {
     const once = { loop: false };
     return {
@@ -42,12 +52,20 @@ export default class Beholder extends Enemy {
     };
   }
 
+  /**
+   * Dreht den Beholder zur Figur und schießt, statt sich zu bewegen.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   chase(delta) {
     if (this.seesTarget()) this.facingLeft = this.targetX < this.centerX();
     if (this.seesTarget() && !this.isOnCooldown()) this.shoot();
     else this.setAnimation(this.animations.idle);
   }
 
+  /**
+   * Erstellt einen Feuerring am Auge, der auf die Figur zielt.
+   * @returns {FireRing} Der Feuerring.
+   */
   createShot() {
     let x = this.centerX() + EYE_REACH;
     if (this.facingLeft) x = this.centerX() - EYE_REACH;
@@ -57,12 +75,22 @@ export default class Beholder extends Enemy {
     return ring;
   }
 
+  /** Bleibt leer, der Beholder greift nur aus der Ferne an. */
   attack() {}
 
+  /**
+   * Meldet, dass der Beholder nie im Nahkampf trifft.
+   * @returns {boolean} Immer `false`.
+   */
   isHitting() {
     return false;
   }
 
+  /**
+   * Blendet den Beholder aus, sobald er gestorben und verschwunden ist.
+   * @returns {boolean} `false` nach der Death-Animation, sonst wie beim
+   *   Blinken.
+   */
   isVisible() {
     if (this.isGone()) return false;
     return super.isVisible();

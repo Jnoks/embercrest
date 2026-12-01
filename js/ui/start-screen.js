@@ -12,6 +12,10 @@ const TOGGLE_Y = 330;
 const DIM_COLOR = "rgba(0, 0, 0, 0.35)";
 
 export default class StartScreen extends Menu {
+  /**
+   * Erstellt den Startbildschirm mit Titel, Figuren, Knöpfen und Schaltern.
+   * @param {boolean} hasSave - `true`, wenn es einen Speicherstand gibt.
+   */
   constructor(hasSave) {
     super();
     this.background = new HudImage(0, 0, 960, 540, BACKGROUND);
@@ -26,12 +30,20 @@ export default class StartScreen extends Menu {
     this.select(0);
   }
 
+  /**
+   * Animiert die beiden Figuren und hält die Schalter aktuell.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   update(delta) {
     this.mage.update(delta);
     this.knight.update(delta);
     this.updateToggle(delta);
   }
 
+  /**
+   * Zeichnet Hintergrund, Figuren, Titel und Knöpfe.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   */
   draw(ctx) {
     this.background.draw(ctx);
     this.mage.draw(ctx);

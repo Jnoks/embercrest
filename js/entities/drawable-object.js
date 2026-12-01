@@ -1,6 +1,13 @@
 import { loader } from "../loader.js";
 
 export default class DrawableObject {
+  /**
+   * Erstellt ein Objekt, das ein Bild an einer Position zeichnet.
+   * @param {number} x - Linke Kante in Pixeln.
+   * @param {number} y - Y-Position: die Oberkante, bei Figuren die Fußlinie.
+   * @param {number} width - Breite in Pixeln.
+   * @param {number} height - Höhe in Pixeln.
+   */
   constructor(x, y, width, height) {
     this.img = null;
     this.x = x;
@@ -15,10 +22,18 @@ export default class DrawableObject {
     this.currentAnimation = null;
   }
 
+  /**
+   * Lädt ein einzelnes Bild für das Objekt.
+   * @param {string} path - Pfad der Bilddatei.
+   */
   loadImage(path) {
     this.img = loader.createImage(path);
   }
 
+  /**
+   * Wechselt die Animation und beginnt sie von vorn.
+   * @param {Object} animation - Die neue Animation.
+   */
   setAnimation(animation) {
     if (this.currentAnimation === animation) return;
     this.currentAnimation = animation;
@@ -27,6 +42,10 @@ export default class DrawableObject {
     this.img = animation.frames[0];
   }
 
+  /**
+   * Schaltet nach Ablauf der Frame-Dauer zum nächsten Frame.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   animate(delta) {
     if (this.isAnimationFinished()) return;
     this.frameTimer += delta;
@@ -40,20 +59,37 @@ export default class DrawableObject {
     }
   }
 
+  /**
+   * Prüft, ob eine Animation ohne Schleife ihr letztes Frame erreicht hat.
+   * @returns {boolean} `true`, wenn die Animation am Ende steht.
+   */
   isAnimationFinished() {
     const lastIndex = this.currentAnimation.frames.length - 1;
     return !this.currentAnimation.loop && this.frameIndex === lastIndex;
   }
 
+  /**
+   * Gibt den leeren Rand der aktuellen Animation zurück.
+   * @returns {number} Rand in Pixeln, ohne Animation 0.
+   */
   framePadding() {
     if (!this.currentAnimation) return 0;
     return this.currentAnimation.padding;
   }
 
+  /**
+   * Zeichnet das Objekt an seiner Position.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   */
   draw(ctx) {
     this.drawAt(ctx, this.x);
   }
 
+  /**
+   * Zeichnet das Objekt an einer X-Position, bei Blick nach links gespiegelt.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * @param {number} x - Linke Kante, an der gezeichnet wird.
+   */
   drawAt(ctx, x) {
     if (!this.img) return;
     const padding = this.framePadding();
@@ -67,10 +103,18 @@ export default class DrawableObject {
     ctx.restore();
   }
 
+  /**
+   * Spiegelt die Zeichnung um die Mitte der Figur.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   */
   mirror(ctx) {
     ctx.translate(2 * this.anchorX, 0);
     ctx.scale(-1, 1);
   }
 
+  /**
+   * Bleibt leer, Unterklassen bewegen sich hier.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   update(delta) {}
 }

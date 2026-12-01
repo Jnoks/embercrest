@@ -9,6 +9,12 @@ const SHARD_ANIMATIONS = {
 };
 
 export default class IceShard extends Projectile {
+  /**
+   * Erstellt einen Eissplitter des Bosses und spielt den Ton dazu.
+   * @param {number} centerX - X-Position der Mitte.
+   * @param {number} y - Y-Position der Unterkante der Hitbox.
+   * @param {boolean} facingLeft - `true`, wenn er nach links fliegt.
+   */
   constructor(centerX, y, facingLeft) {
     super(centerX, y, 136, 128, facingLeft);
     this.anchorY = 84;

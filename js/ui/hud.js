@@ -9,6 +9,10 @@ const ENERGY = {
 };
 
 export default class Hud {
+  /**
+   * Erstellt Porträt, Balken und Zähler für den gewählten Helden.
+   * @param {string} hero - Der Held: `mage` oder `knight`.
+   */
   constructor(hero) {
     const energy = ENERGY[hero];
     const frame = HUD_PATH + "small-bar.png";
@@ -22,6 +26,12 @@ export default class Hud {
     this.tracker = new QuestTracker();
   }
 
+  /**
+   * Erstellt die festen Bilder des HUD.
+   * @param {string} hero - Der Held, bestimmt das Porträt.
+   * @returns {HudImage[]} Hintergrund, Porträt, Rahmen und Rahmen des
+   *   Lebensbalkens.
+   */
   createImages(hero) {
     return [
       new HudImage(9, 10, 70, 66, HUD_PATH + "portrait-background.png"),
@@ -31,11 +41,27 @@ export default class Hud {
     ];
   }
 
+  /**
+   * Erstellt einen Balken mit Füllung und Beschriftung.
+   * @param {number} x - Linke Kante der Füllung.
+   * @param {number} y - Obere Kante der Füllung.
+   * @param {number} width - Breite der vollen Füllung.
+   * @param {number} height - Höhe der Füllung.
+   * @param {string} name - Name der Füllung, Anfang des Dateinamens.
+   * @param {string} label - Beschriftung im Balken.
+   * @returns {StatusBar} Der fertige Balken.
+   */
   createBar(x, y, width, height, name, label) {
     const path = HUD_PATH + name + "-fill.png";
     return new StatusBar(x, y, width, height, path, label);
   }
 
+  /**
+   * Überträgt Leben, Energie, Boss und Quest in die Anzeige.
+   * @param {Object} character - Die Spielfigur.
+   * @param {Object} boss - Der Boss des Levels.
+   * @param {Object} quest - Die Quest mit dem Stand der Shards.
+   */
   update(character, boss, quest) {
     this.healthBar.setValue(character.health, character.maxHealth);
     this.energyBar.setValue(character.energy, character.maxEnergy);
@@ -45,6 +71,10 @@ export default class Hud {
     this.tracker.update(quest);
   }
 
+  /**
+   * Zeichnet das HUD.
+   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   */
   draw(ctx) {
     for (let i = 0; i < this.images.length; i++) {
       this.images[i].draw(ctx);

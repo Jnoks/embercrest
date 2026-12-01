@@ -5,6 +5,11 @@ import { updateObjects, updateProjectiles } from "./update.js";
 const ANSWER_DELAY = 0.9;
 
 export default class Battle {
+  /**
+   * Erstellt den Kampf zwischen Spielfigur und Gegnern eines Levels.
+   * @param {Object} level - Das Level mit Gegnern und Karte.
+   * @param {Object} character - Die Spielfigur.
+   */
   constructor(level, character) {
     this.level = level;
     this.character = character;
@@ -12,12 +17,20 @@ export default class Battle {
     this.spells = [];
   }
 
+  /**
+   * Aktualisiert Gegner, Zauber der Figur und Zauber der Gegner.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   update(delta) {
     this.updateEnemies(delta);
     this.updateBolts(delta);
     this.updateSpells(delta);
   }
 
+  /**
+   * Aktualisiert die Gegner und prüft Treffer in beide Richtungen.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   updateEnemies(delta) {
     this.updateTargets();
     updateObjects(this.level.enemies, delta);
@@ -25,6 +38,7 @@ export default class Battle {
     this.checkSwordHits();
   }
 
+  /** Sagt jedem Gegner, wo die Figur ist und ob er sie sehen kann. */
   updateTargets() {
     for (let i = 0; i < this.level.enemies.length; i++) {
       const enemy = this.level.enemies[i];
@@ -35,6 +49,11 @@ export default class Battle {
     }
   }
 
+  /**
+   * Prüft, ob Fels die Sicht eines Gegners auf die Figur verdeckt.
+   * @param {Object} enemy - Der Gegner.
+   * @returns {boolean} `true`, wenn die Sichtlinie blockiert ist.
+   */
   isHidden(enemy) {
     const character = this.character;
     const eye = { x: enemy.centerX(), y: enemy.centerY() };
@@ -42,6 +61,10 @@ export default class Battle {
     return this.level.map.blocksView(eye, target);
   }
 
+  /**
+   * Lässt einen Gegner rufen und, wenn möglich, einen zweiten antworten.
+   * @param {Object} enemy - Der Gegner, der die Figur bemerkt hat.
+   */
   startChat(enemy) {
     const partner = this.findPartner(enemy);
     if (enemy.cry) sound.play(enemy.cry);
@@ -55,6 +78,11 @@ export default class Battle {
     partner.greeted = true;
   }
 
+  /**
+   * Sucht einen anderen Gegner, der antworten kann.
+   * @param {Object} enemy - Der Gegner, der zuerst spricht.
+   * @returns {Object|null} Der Partner oder `null`.
+   */
   findPartner(enemy) {
     for (let i = 0; i < this.level.enemies.length; i++) {
       const other = this.level.enemies[i];
@@ -63,6 +91,7 @@ export default class Battle {
     return null;
   }
 
+  /** Lässt Gegner angreifen, wenn die Figur in ihrer Reichweite steht. */
   checkCollisions() {
     if (this.character.isDead() || this.level.scene.isRunning()) return;
     for (let i = 0; i < this.level.enemies.length; i++) {
@@ -74,11 +103,16 @@ export default class Battle {
     }
   }
 
+  /**
+   * Verletzt die Figur oder lässt den Gegner am Block abprallen.
+   * @param {Object} enemy - Der Gegner, der zuschlägt.
+   */
   strikeCharacter(enemy) {
     if (this.blockHit(enemy.centerX())) enemy.recoil();
     else this.character.takeDamage(enemy.damage);
   }
 
+  /** Verletzt alle Gegner, die ein Schwerthieb trifft. */
   checkSwordHits() {
     if (!this.character.takeSwing()) return;
     const box = this.character.attackBox();
@@ -90,12 +124,21 @@ export default class Battle {
     }
   }
 
+  /**
+   * Zieht einem Gegner Leben ab und spielt den passenden Ton.
+   * @param {Object} enemy - Der getroffene Gegner.
+   * @param {number} damage - Höhe des Schadens.
+   */
   hurtEnemy(enemy, damage) {
     enemy.takeDamage(damage);
     if (enemy.isDead()) sound.play("defeat");
     else sound.play("hit");
   }
 
+  /**
+   * Übernimmt neue Zauber der Figur, bewegt sie und prüft Treffer.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   updateBolts(delta) {
     const bolt = this.character.takeBolt();
     if (bolt) this.bolts.push(bolt);
@@ -103,6 +146,10 @@ export default class Battle {
     this.checkBoltHits();
   }
 
+  /**
+   * Bewegt die Zauber der Gegner und prüft Treffer auf Figur und Fels.
+   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   */
   updateSpells(delta) {
     this.collectSpells();
     this.spells = updateProjectiles(this.spells, delta);
@@ -112,6 +159,7 @@ export default class Battle {
     }
   }
 
+  /** Sammelt neue Zauber von allen Gegnern ein. */
   collectSpells() {
     for (let i = 0; i < this.level.enemies.length; i++) {
       const spell = this.level.enemies[i].takeSpell();
@@ -119,6 +167,7 @@ export default class Battle {
     }
   }
 
+  /** Prüft jeden Zauber der Figur gegen Fels und Gegner. */
   checkBoltHits() {
     for (let i = 0; i < this.bolts.length; i++) {
       this.hitRock(this.bolts[i]);
@@ -128,11 +177,20 @@ export default class Battle {
     }
   }
 
+  /**
+   * Lässt ein Projektil zerplatzen, wenn es Fels trifft.
+   * @param {Object} projectile - Das Projektil.
+   */
   hitRock(projectile) {
     if (!projectile.isHitting()) return;
     if (this.level.map.hitsRock(projectile.hitbox())) projectile.explode();
   }
 
+  /**
+   * Verletzt einen Gegner, wenn ein Zauber der Figur ihn trifft.
+   * @param {Object} bolt - Der Zauber der Figur.
+   * @param {Object} enemy - Der Gegner.
+   */
   hitEnemy(bolt, enemy) {
     if (!bolt.isHitting() || enemy.isDead()) return;
     if (!bolt.isColliding(enemy)) return;
@@ -140,6 +198,11 @@ export default class Battle {
     bolt.explode();
   }
 
+  /**
+   * Lässt einen Zauber an der Figur zerplatzen und verletzt sie, wenn sie nicht
+   * blockt.
+   * @param {Object} spell - Der Zauber eines Gegners.
+   */
   hitCharacter(spell) {
     if (!spell.isHitting()) return;
     if (!spell.isColliding(this.character)) return;
@@ -147,11 +210,20 @@ export default class Battle {
     spell.explode();
   }
 
+  /**
+   * Zieht der Figur Leben ab und verlangsamt sie, wenn der Zauber das kann.
+   * @param {Object} spell - Der Zauber, der getroffen hat.
+   */
   hurtBySpell(spell) {
     this.character.takeDamage(spell.damage);
     if (spell.slowTime > 0) this.character.slow(spell.slowTime);
   }
 
+  /**
+   * Prüft, ob die Figur einen Treffer blockt, und führt den Block aus.
+   * @param {number} x - X-Position, von der der Treffer kommt.
+   * @returns {boolean} `true`, wenn der Treffer geblockt wurde.
+   */
   blockHit(x) {
     const character = this.character;
     if (character.isInvincible() || !character.blocks(x)) return false;
