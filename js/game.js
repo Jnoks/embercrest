@@ -245,6 +245,7 @@ export default class Game {
   handleKeys() {
     if (this.keyboard.take("confirm")) this.confirm();
     if (this.keyboard.take("cancel")) this.cancel();
+    if (this.keyboard.take("menu")) this.pressMenu();
     if (this.isReading() && this.keyboard.take("attack")) this.turnPage();
     this.moveSelection();
     if (this.keyboard.take("log")) this.toggleLog();
@@ -387,6 +388,15 @@ export default class Game {
     else if (overlay === this.pauseMenu) this.menu = null;
     else if (overlay === this.questLog) this.menu = null;
     else if (overlay === null) this.openPause();
+  }
+
+  /**
+   * Öffnet mit dem Zahnrad im Spiel und im Dialog das Pause-Menü, in den
+   * anderen Menüs geht es wie mit Esc einen Schritt zurück.
+   */
+  pressMenu() {
+    if (this.isReading() || this.overlay() === null) this.openPause();
+    else this.cancel();
   }
 
   /** Öffnet das Pause-Menü mit der Auswahl auf dem ersten Knopf. */

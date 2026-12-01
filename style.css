@@ -118,7 +118,6 @@ footer a {
 }
 
 .touch-controls,
-.touch-menu,
 .touch-talk,
 .rotate-hint {
   display: none;
@@ -153,6 +152,14 @@ footer a {
   pointer-events: none;
 }
 
+.touch-menu {
+  position: absolute;
+  top: 8%;
+  right: 8px;
+  height: 7.5%;
+  cursor: pointer;
+}
+
 @media (pointer: coarse) {
   .screen {
     touch-action: none;
@@ -160,23 +167,17 @@ footer a {
 
   .touch-controls,
   .touch-menu {
-    position: absolute;
     height: 10.5%;
   }
 
   .touch-controls {
+    position: absolute;
     left: 8px;
     right: 8px;
     bottom: 0.5%;
     display: flex;
     justify-content: space-between;
     pointer-events: none;
-  }
-
-  .touch-menu {
-    display: block;
-    top: 8%;
-    right: 8px;
   }
 
   .touch-talk {
@@ -186,8 +187,7 @@ footer a {
     bottom: calc(100% + 16px);
   }
 
-  .reading .touch-controls,
-  .reading .touch-menu {
+  .reading .touch-controls {
     visibility: hidden;
   }
 }

@@ -10,7 +10,7 @@ const KEY_MAP = {
   KeyQ: "log",
 };
 
-const TOUCH_KEYS = ["jump", "attack", "block", "talk", "cancel"];
+const TOUCH_KEYS = ["jump", "attack", "block", "talk", "menu"];
 const PAD_EVENTS = ["touchstart", "touchmove", "touchend", "touchcancel"];
 
 export default class Keyboard {
@@ -27,6 +27,7 @@ export default class Keyboard {
       this.bindTouch(TOUCH_KEYS[i]);
     }
     this.bindPad();
+    this.bindMenu();
   }
 
   /**
@@ -103,6 +104,22 @@ export default class Keyboard {
     return "right";
   }
 
+  /** Macht das Zahnrad auch mit der Maus klickbar. */
+  bindMenu() {
+    const button = document.getElementById("touch-menu");
+    button.addEventListener("click", () => this.clickMenu(button));
+  }
+
+  /**
+   * Merkt sich den Klick auf das Zahnrad und nimmt ihm den Fokus, damit die
+   * Tasten weiter an das Spiel gehen.
+   * @param {HTMLElement} button - Das Zahnrad.
+   */
+  clickMenu(button) {
+    this.menu = true;
+    button.blur();
+  }
+
   /**
    * Übersetzt eine Taste der Tastatur in ihre Aktion.
    * @param {KeyboardEvent} e - Das Tastatur-Ereignis.
@@ -137,6 +154,7 @@ export default class Keyboard {
     this.talk = false;
     this.confirm = false;
     this.cancel = false;
+    this.menu = false;
     this.log = false;
   }
 }
