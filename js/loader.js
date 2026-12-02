@@ -1,3 +1,5 @@
+const RETRIES = 3;
+
 export default class Loader {
   /** Erstellt den Zähler für geladene Bilder. */
   constructor() {
@@ -14,9 +16,34 @@ export default class Loader {
     const img = new Image();
     this.total += 1;
     img.addEventListener("load", () => this.count());
-    img.addEventListener("error", () => this.count());
-    img.src = path;
+    this.load(img, path, RETRIES);
     return img;
+  }
+
+  /**
+   * Starts loading an image and sets what happens if it fails.
+   * @param {HTMLImageElement} img - The image to load.
+   * @param {string} path - Path of the image file.
+   * @param {number} retries - Attempts that are left after a failure.
+   */
+  load(img, path, retries) {
+    img.onerror = () => this.retry(img, path, retries);
+    img.src = path;
+  }
+
+  /**
+   * Loads a failed image again. The source is removed first: Safari only
+   * fetches the file again after that, and drawing a failed image would stop
+   * the game. With no attempt left the image counts as done, so that loading
+   * does not hang.
+   * @param {HTMLImageElement} img - The image that failed to load.
+   * @param {string} path - Path of the image file.
+   * @param {number} retries - Attempts that are left.
+   */
+  retry(img, path, retries) {
+    img.removeAttribute("src");
+    if (retries === 0) this.count();
+    else this.load(img, path, retries - 1);
   }
 
   /** Zählt ein fertig geladenes Bild. */
