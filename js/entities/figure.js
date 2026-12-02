@@ -6,11 +6,11 @@ const FIGURE_SIZE = 128;
 
 export default class Figure extends MovableObject {
   /**
-   * Erstellt eine Figur, die nur in ihrer Idle-Animation dasteht.
-   * @param {string} name - Name der Figur, zugleich Ordner der Bilder.
-   * @param {number} frames - Anzahl der Frames der Idle-Animation.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Fußlinie.
+   * Creates a figure that only stands there in its idle animation.
+   * @param {string} name - Name of the figure, also the folder of its images.
+   * @param {number} frames - Number of frames of the idle animation.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the foot line.
    */
   constructor(name, frames, centerX, y) {
     super(centerX - 47, y, FIGURE_SIZE, FIGURE_SIZE);
@@ -26,8 +26,8 @@ export default class Figure extends MovableObject {
   }
 
   /**
-   * Spielt die Animation ab.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Plays the animation.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.animate(delta);

@@ -8,9 +8,9 @@ const TURN_TIME = 0.7;
 
 export default class Dino extends Enemy {
   /**
-   * Erstellt einen Dino.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Fußlinie.
+   * Creates a dino.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the foot line.
    */
   constructor(centerX, y) {
     super(centerX - 52, y, DINO_SIZE, DINO_SIZE);
@@ -23,7 +23,7 @@ export default class Dino extends Enemy {
     this.setAnimation(this.animations.idle);
   }
 
-  /** Setzt Anker, Hitbox und Blickrichtung. */
+  /** Sets anchor, hitbox and facing direction. */
   setBody() {
     this.anchorX = 52;
     this.anchorY = 87;
@@ -32,7 +32,7 @@ export default class Dino extends Enemy {
     this.facingLeft = true;
   }
 
-  /** Setzt Leben, Tempo, Schaden und Reichweiten. */
+  /** Sets health, speed, damage and ranges. */
   setStats() {
     this.maxHealth = 40;
     this.health = this.maxHealth;
@@ -48,8 +48,8 @@ export default class Dino extends Enemy {
   }
 
   /**
-   * Lädt alle Animationen des Dino.
-   * @returns {Object} Die Animationen, abgelegt unter ihrem Namen.
+   * Loads all animations of the dino.
+   * @returns {Object} The animations, stored under their names.
    */
   createAnimations() {
     const once = { loop: false };
@@ -63,8 +63,8 @@ export default class Dino extends Enemy {
   }
 
   /**
-   * Dreht sich erst langsam um, wenn die Figur hinter dem Dino steht.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * First turns around slowly when the hero is behind the dino.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   chase(delta) {
     if (this.isBehind()) {
@@ -76,9 +76,8 @@ export default class Dino extends Enemy {
   }
 
   /**
-   * Prüft, ob die Figur hinter dem Dino steht.
-   * @returns {boolean} `true`, wenn er sie sieht und in die andere Richtung
-   *   schaut.
+   * Checks whether the hero is behind the dino.
+   * @returns {boolean} `true` if it sees the hero and faces the other way.
    */
   isBehind() {
     const left = this.targetX < this.centerX();
@@ -86,8 +85,8 @@ export default class Dino extends Enemy {
   }
 
   /**
-   * Wartet kurz und dreht den Dino dann um.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Waits a moment and then turns the dino around.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   turn(delta) {
     this.setAnimation(this.animations.idle);

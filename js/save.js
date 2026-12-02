@@ -1,8 +1,8 @@
 const SAVE_KEY = "embercrest-save";
 
 /**
- * Liest den Speicherstand aus dem `localStorage`.
- * @returns {Object|null} Der Speicherstand oder `null`, wenn es keinen gibt.
+ * Reads the save from `localStorage`.
+ * @returns {Object|null} The save, or `null` if there is none.
  */
 export function loadSave() {
   const text = localStorage.getItem(SAVE_KEY);
@@ -11,14 +11,14 @@ export function loadSave() {
 }
 
 /**
- * Schreibt den Speicherstand in den `localStorage`.
- * @param {Object} progress - Fortschritt, Schwierigkeit und Held.
+ * Writes the save to `localStorage`.
+ * @param {Object} progress - Progress, difficulty and hero.
  */
 export function storeSave(progress) {
   localStorage.setItem(SAVE_KEY, JSON.stringify(progress));
 }
 
-/** Löscht den Speicherstand. */
+/** Deletes the save. */
 export function clearSave() {
   localStorage.removeItem(SAVE_KEY);
 }

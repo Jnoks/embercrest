@@ -39,7 +39,9 @@ const EFFECTS = [
 ];
 
 export default class Sound {
-  /** Lädt alle Töne und liest aus dem `localStorage`, ob der Ton aus ist. */
+  /**
+   * Loads all sounds and reads from `localStorage` whether the sound is off.
+   */
   constructor() {
     this.muted = localStorage.getItem(MUTE_KEY) === "true";
     this.effects = this.load(SFX_PATH, ".wav", EFFECTS, EFFECT_VOLUME, false);
@@ -48,13 +50,13 @@ export default class Sound {
   }
 
   /**
-   * Lädt eine Gruppe von Audio-Dateien.
-   * @param {string} path - Ordner der Dateien.
-   * @param {string} type - Dateiendung mit Punkt, zum Beispiel `.wav`.
-   * @param {string[]} names - Namen der Dateien ohne Endung.
-   * @param {number} volume - Lautstärke von 0 bis 1.
-   * @param {boolean} loop - `true`, wenn der Ton in Schleife laufen soll.
-   * @returns {Object} Die Audio-Objekte, abgelegt unter ihrem Namen.
+   * Loads a group of audio files.
+   * @param {string} path - Folder of the files.
+   * @param {string} type - File extension with the dot, for example `.wav`.
+   * @param {string[]} names - Names of the files without extension.
+   * @param {number} volume - Volume from 0 to 1.
+   * @param {boolean} loop - `true` if the sound should loop.
+   * @returns {Object} The audio objects, stored under their names.
    */
   load(path, type, names, volume, loop) {
     const sounds = {};
@@ -68,16 +70,16 @@ export default class Sound {
   }
 
   /**
-   * Spielt ein Audio-Objekt ab und fängt Fehler des Browsers ab.
-   * @param {HTMLAudioElement} audio - Das Audio-Objekt.
+   * Plays an audio object and catches errors of the browser.
+   * @param {HTMLAudioElement} audio - The audio object.
    */
   start(audio) {
     audio.play().catch(() => {});
   }
 
   /**
-   * Spielt einen Effekt von vorn ab, wenn der Ton an ist.
-   * @param {string} name - Name des Effekts.
+   * Plays an effect from the beginning if the sound is on.
+   * @param {string} name - Name of the effect.
    */
   play(name) {
     if (this.muted) return;
@@ -86,8 +88,8 @@ export default class Sound {
   }
 
   /**
-   * Wechselt zu einem Musikstück und startet es von vorn.
-   * @param {string} name - Name des Musikstücks.
+   * Switches to a music track and starts it from the beginning.
+   * @param {string} name - Name of the track.
    */
   playMusic(name) {
     const track = this.tracks[name];
@@ -98,24 +100,24 @@ export default class Sound {
     this.resume();
   }
 
-  /** Setzt die Musik fort, wenn der Ton an ist. */
+  /** Continues the music if the sound is on. */
   resume() {
     if (this.muted || !this.track) return;
     this.start(this.track);
   }
 
-  /** Hält die laufende Musik an. */
+  /** Pauses the music that is playing. */
   pause() {
     if (this.track) this.track.pause();
   }
 
-  /** Stoppt die Musik und vergisst das Musikstück. */
+  /** Stops the music and forgets the track. */
   stopMusic() {
     this.pause();
     this.track = null;
   }
 
-  /** Schaltet den Ton um und merkt sich die Wahl im `localStorage`. */
+  /** Toggles the sound and remembers the choice in `localStorage`. */
   toggle() {
     this.muted = !this.muted;
     localStorage.setItem(MUTE_KEY, String(this.muted));

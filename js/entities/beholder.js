@@ -10,9 +10,9 @@ const RING_HEIGHT = 14;
 
 export default class Beholder extends Enemy {
   /**
-   * Erstellt einen Beholder, der in der Luft schwebt.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} centerY - Y-Position der Mitte.
+   * Creates a beholder that hovers in the air.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} centerY - Y position of the centre.
    */
   constructor(centerX, centerY) {
     super(centerX - 50, centerY + 25, BEHOLDER_SIZE, BEHOLDER_SIZE);
@@ -29,7 +29,7 @@ export default class Beholder extends Enemy {
     this.setAnimation(this.animations.idle);
   }
 
-  /** Setzt Anker, Hitbox und Blickrichtung. */
+  /** Sets anchor, hitbox and facing direction. */
   setBody() {
     this.anchorX = 50;
     this.anchorY = 87;
@@ -39,8 +39,8 @@ export default class Beholder extends Enemy {
   }
 
   /**
-   * Lädt alle Animationen des Beholder.
-   * @returns {Object} Die Animationen, abgelegt unter ihrem Namen.
+   * Loads all animations of the beholder.
+   * @returns {Object} The animations, stored under their names.
    */
   createAnimations() {
     const once = { loop: false };
@@ -53,8 +53,8 @@ export default class Beholder extends Enemy {
   }
 
   /**
-   * Dreht den Beholder zur Figur und schießt, statt sich zu bewegen.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Turns the beholder towards the hero and shoots instead of moving.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   chase(delta) {
     if (this.seesTarget()) this.facingLeft = this.targetX < this.centerX();
@@ -63,8 +63,8 @@ export default class Beholder extends Enemy {
   }
 
   /**
-   * Erstellt einen Feuerring am Auge, der auf die Figur zielt.
-   * @returns {FireRing} Der Feuerring.
+   * Creates a fire ring at the eye that aims at the hero.
+   * @returns {FireRing} The fire ring.
    */
   createShot() {
     let x = this.centerX() + EYE_REACH;
@@ -75,21 +75,21 @@ export default class Beholder extends Enemy {
     return ring;
   }
 
-  /** Bleibt leer, der Beholder greift nur aus der Ferne an. */
+  /** Does nothing. The beholder only attacks from a distance. */
   attack() {}
 
   /**
-   * Meldet, dass der Beholder nie im Nahkampf trifft.
-   * @returns {boolean} Immer `false`.
+   * Reports that the beholder never hits in close combat.
+   * @returns {boolean} Always `false`.
    */
   isHitting() {
     return false;
   }
 
   /**
-   * Blendet den Beholder aus, sobald er gestorben und verschwunden ist.
-   * @returns {boolean} `false` nach der Death-Animation, sonst wie beim
-   *   Blinken.
+   * Hides the beholder once it has died and vanished.
+   * @returns {boolean} `false` after the death animation, otherwise the same as
+   *   for blinking.
    */
   isVisible() {
     if (this.isGone()) return false;

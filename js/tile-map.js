@@ -20,10 +20,9 @@ const AIR = ".";
 
 export default class TileMap {
   /**
-   * Baut die Karte des Levels aus den Text-Karten der Bildschirme.
-   * @param {string[][]} screens - Die Bildschirme, jeder als Liste von
-   *   Textzeilen.
-   * @param {number} height - Höhe des Canvas in Pixeln.
+   * Builds the map of the level from the text maps of the screens.
+   * @param {string[][]} screens - The screens, each as a list of text lines.
+   * @param {number} height - Height of the canvas in pixels.
    */
   constructor(screens, height) {
     this.rows = this.joinScreens(screens);
@@ -31,9 +30,9 @@ export default class TileMap {
   }
 
   /**
-   * Hängt die Zeilen aller Bildschirme nebeneinander.
-   * @param {string[][]} screens - Die Bildschirme.
-   * @returns {string[]} Die Zeilen der ganzen Karte.
+   * Joins the rows of all screens side by side.
+   * @param {string[][]} screens - The screens.
+   * @returns {string[]} The rows of the whole map.
    */
   joinScreens(screens) {
     const rows = [];
@@ -46,18 +45,18 @@ export default class TileMap {
   }
 
   /**
-   * Berechnet die Breite der Karte.
-   * @returns {number} Breite in Pixeln.
+   * Calculates the width of the map.
+   * @returns {number} Width in pixels.
    */
   width() {
     return this.rows[0].length * TILE_SIZE;
   }
 
   /**
-   * Liest das Zeichen einer Zelle, außerhalb der Karte das am Rand.
-   * @param {number} column - Spalte der Zelle.
-   * @param {number} row - Zeile der Zelle.
-   * @returns {string} Das Zeichen der Zelle, Efeu zählt als Boden.
+   * Reads the symbol of a cell, outside the map the one at the edge.
+   * @param {number} column - Column of the cell.
+   * @param {number} row - Row of the cell.
+   * @returns {string} The symbol of the cell, ivy counts as ground.
    */
   cell(column, row) {
     const line = this.rows[this.clamp(row, this.rows.length - 1)];
@@ -67,21 +66,21 @@ export default class TileMap {
   }
 
   /**
-   * Begrenzt einen Wert auf den Bereich von 0 bis `max`.
-   * @param {number} value - Der Wert.
-   * @param {number} max - Die obere Grenze.
-   * @returns {number} Der begrenzte Wert.
+   * Limits a value to the range from 0 to `max`.
+   * @param {number} value - The value.
+   * @param {number} max - The upper limit.
+   * @returns {number} The limited value.
    */
   clamp(value, max) {
     return Math.min(Math.max(value, 0), max);
   }
 
   /**
-   * Prüft, ob eine Zelle zu einer Tile-Art gehört.
-   * @param {number} column - Spalte der Zelle.
-   * @param {number} row - Zeile der Zelle.
-   * @param {string} kind - Das Zeichen der Art, `GROUND` oder `BACKDROP`.
-   * @returns {boolean} `true`, wenn die Zelle dazugehört.
+   * Checks whether a cell belongs to a tile kind.
+   * @param {number} column - Column of the cell.
+   * @param {number} row - Row of the cell.
+   * @param {string} kind - The symbol of the kind, `GROUND` or `BACKDROP`.
+   * @returns {boolean} `true` if the cell belongs to it.
    */
   isKind(column, row, kind) {
     if (row >= this.rows.length) return true;
@@ -92,10 +91,10 @@ export default class TileMap {
   }
 
   /**
-   * Prüft, ob an einem Punkt fester Boden liegt.
-   * @param {number} x - X-Position in der Welt.
-   * @param {number} y - Y-Position in der Welt.
-   * @returns {boolean} `true`, wenn dort Boden ist.
+   * Checks whether there is solid ground at a point.
+   * @param {number} x - X position in the world.
+   * @param {number} y - Y position in the world.
+   * @returns {boolean} `true` if there is ground.
    */
   isSolid(x, y) {
     const column = Math.floor(x / TILE_SIZE);
@@ -104,18 +103,19 @@ export default class TileMap {
   }
 
   /**
-   * Prüft, ob die oberen Ecken einer Box im Boden stecken.
-   * @param {Object} box - Die Box mit `left`, `right`, `top` und `bottom`.
-   * @returns {boolean} `true`, wenn eine obere Ecke im Boden steckt.
+   * Checks whether the top corners of a box are stuck in the ground.
+   * @param {Object} box - The box with `left`, `right`, `top` and `bottom`.
+   * @returns {boolean} `true` if a top corner is stuck in the ground.
    */
   hitsTop(box) {
     return this.isSolid(box.left, box.top) || this.isSolid(box.right, box.top);
   }
 
   /**
-   * Prüft, ob eine Box seitlich in einer Wand steckt.
-   * @param {Object} box - Die Box mit `left`, `right`, `top` und `bottom`.
-   * @returns {boolean} `true`, wenn oben oder knapp über den Füßen Boden ist.
+   * Checks whether a box is stuck sideways in a wall.
+   * @param {Object} box - The box with `left`, `right`, `top` and `bottom`.
+   * @returns {boolean} `true` if there is ground at the top or just above the
+   *   feet.
    */
   hitsWall(box) {
     const bottom = box.bottom - STEP;
@@ -124,9 +124,9 @@ export default class TileMap {
   }
 
   /**
-   * Prüft, ob eine der vier Ecken einer Box im Boden steckt.
-   * @param {Object} box - Die Box mit `left`, `right`, `top` und `bottom`.
-   * @returns {boolean} `true`, wenn eine Ecke im Boden steckt.
+   * Checks whether one of the four corners of a box is stuck in the ground.
+   * @param {Object} box - The box with `left`, `right`, `top` and `bottom`.
+   * @returns {boolean} `true` if a corner is stuck in the ground.
    */
   hitsRock(box) {
     const bottom = this.isSolid(box.left, box.bottom);
@@ -134,10 +134,10 @@ export default class TileMap {
   }
 
   /**
-   * Prüft, ob zwischen zwei Punkten Boden die Sicht versperrt.
-   * @param {Object} from - Der Startpunkt mit `x` und `y`.
-   * @param {Object} to - Der Zielpunkt mit `x` und `y`.
-   * @returns {boolean} `true`, wenn die Sichtlinie durch Boden geht.
+   * Checks whether ground blocks the view between two points.
+   * @param {Object} from - The start point with `x` and `y`.
+   * @param {Object} to - The end point with `x` and `y`.
+   * @returns {boolean} `true` if the line of sight passes through ground.
    */
   blocksView(from, to) {
     const distanceX = to.x - from.x;
@@ -153,11 +153,11 @@ export default class TileMap {
   }
 
   /**
-   * Sucht den Boden, auf dem eine fallende Box landet.
-   * @param {Object} box - Die Box der Figur.
-   * @param {number} lastBottom - Y-Position der Füße vor der Bewegung.
-   * @returns {number|null} Y-Position des Bodens oder `null`, wenn keiner
-   *   erreicht wird.
+   * Looks for the floor on which a falling box lands.
+   * @param {Object} box - The box of the figure.
+   * @param {number} lastBottom - Y position of the feet before the move.
+   * @returns {number|null} Y position of the floor, or `null` if none is
+   *   reached.
    */
   floorUnder(box, lastBottom) {
     const start = lastBottom - STEP - SURFACE - this.top;
@@ -170,10 +170,10 @@ export default class TileMap {
   }
 
   /**
-   * Prüft, ob unter einer Box in einer Zeile eine Oberkante liegt.
-   * @param {Object} box - Die Box der Figur.
-   * @param {number} row - Zeile der Karte.
-   * @returns {boolean} `true`, wenn links oder rechts eine Oberkante liegt.
+   * Checks whether there is a top edge under a box in a row.
+   * @param {Object} box - The box of the figure.
+   * @param {number} row - Row of the map.
+   * @returns {boolean} `true` if there is a top edge on the left or right.
    */
   isFloor(box, row) {
     const left = Math.floor(box.left / TILE_SIZE);
@@ -182,10 +182,10 @@ export default class TileMap {
   }
 
   /**
-   * Prüft, ob eine Zelle Boden mit freier Oberseite ist.
-   * @param {number} column - Spalte der Zelle.
-   * @param {number} row - Zeile der Zelle.
-   * @returns {boolean} `true`, wenn darüber kein Boden liegt.
+   * Checks whether a cell is ground with a free top side.
+   * @param {number} column - Column of the cell.
+   * @param {number} row - Row of the cell.
+   * @returns {boolean} `true` if there is no ground above it.
    */
   isTop(column, row) {
     const above = this.cell(column, row - 1);
@@ -193,9 +193,9 @@ export default class TileMap {
   }
 
   /**
-   * Sucht alle Zellen mit einem bestimmten Zeichen.
-   * @param {string} char - Das gesuchte Zeichen.
-   * @returns {Object[]} Die Fundstellen mit Spalte, Zeile und Position.
+   * Looks for all cells with a certain symbol.
+   * @param {string} char - The symbol to look for.
+   * @returns {Object[]} The spots with column, row and position.
    */
   spots(char) {
     const spots = [];
@@ -208,8 +208,8 @@ export default class TileMap {
   }
 
   /**
-   * Sucht alle freien Zellen, die direkt auf Boden stehen.
-   * @returns {Object[]} Die Stellen, an denen etwas stehen kann.
+   * Looks for all free cells that stand directly on ground.
+   * @returns {Object[]} The places where something can stand.
    */
   stands() {
     const spots = [];
@@ -225,11 +225,10 @@ export default class TileMap {
   }
 
   /**
-   * Beschreibt eine Zelle mit ihrer Position in der Welt.
-   * @param {number} column - Spalte der Zelle.
-   * @param {number} row - Zeile der Zelle.
-   * @returns {Object} Spalte, Zeile, Mitte `x`, Oberkante `y` und Boden
-   *   `floor`.
+   * Describes a cell with its position in the world.
+   * @param {number} column - Column of the cell.
+   * @param {number} row - Row of the cell.
+   * @returns {Object} Column, row, centre `x`, top edge `y` and floor `floor`.
    */
   spot(column, row) {
     const x = column * TILE_SIZE + TILE_SIZE / 2;
@@ -239,10 +238,10 @@ export default class TileMap {
   }
 
   /**
-   * Sucht den Boden unter einer Zelle.
-   * @param {number} column - Spalte der Zelle.
-   * @param {number} row - Zeile der Zelle.
-   * @returns {number} Y-Position des Bodens.
+   * Looks for the floor under a cell.
+   * @param {number} column - Column of the cell.
+   * @param {number} row - Row of the cell.
+   * @returns {number} Y position of the floor.
    */
   floorBelow(column, row) {
     let last = row;
@@ -251,10 +250,10 @@ export default class TileMap {
   }
 
   /**
-   * Bestimmt, wie weit die Plattform um eine Zelle reicht.
-   * @param {number} column - Spalte der Zelle.
-   * @param {number} row - Zeile der Zelle.
-   * @returns {Object} Linke und rechte Kante der Plattform in Pixeln.
+   * Determines how far the platform around a cell reaches.
+   * @param {number} column - Column of the cell.
+   * @param {number} row - Row of the cell.
+   * @returns {Object} Left and right edge of the platform in pixels.
    */
   zone(column, row) {
     let first = column;
@@ -265,10 +264,10 @@ export default class TileMap {
   }
 
   /**
-   * Prüft, ob eine Zelle frei ist und auf Boden steht.
-   * @param {number} column - Spalte der Zelle.
-   * @param {number} row - Zeile der Zelle.
-   * @returns {boolean} `true`, wenn dort etwas stehen kann.
+   * Checks whether a cell is free and stands on ground.
+   * @param {number} column - Column of the cell.
+   * @param {number} row - Row of the cell.
+   * @returns {boolean} `true` if something can stand there.
    */
   isStand(column, row) {
     if (column < 0 || column >= this.rows[0].length) return false;
@@ -277,9 +276,9 @@ export default class TileMap {
   }
 
   /**
-   * Erstellt alle Tiles einer Art.
-   * @param {string} kind - Das Zeichen der Art.
-   * @returns {Tile[]} Die Tiles mit passendem Bild.
+   * Creates all tiles of one kind.
+   * @param {string} kind - The symbol of the kind.
+   * @returns {Tile[]} The tiles with the matching image.
    */
   createTiles(kind) {
     const tiles = [];
@@ -294,11 +293,11 @@ export default class TileMap {
   }
 
   /**
-   * Erstellt das Tile einer Zelle.
-   * @param {number} column - Spalte der Zelle.
-   * @param {number} row - Zeile der Zelle.
-   * @param {string} kind - Das Zeichen der Art.
-   * @returns {Tile} Das Tile mit passendem Bild.
+   * Creates the tile of a cell.
+   * @param {number} column - Column of the cell.
+   * @param {number} row - Row of the cell.
+   * @param {string} kind - The symbol of the kind.
+   * @returns {Tile} The tile with the matching image.
    */
   createTile(column, row, kind) {
     const name = this.tileName(column, row, kind);
@@ -308,11 +307,11 @@ export default class TileMap {
   }
 
   /**
-   * Bestimmt den Bildnamen einer Zelle aus ihren Nachbarn.
-   * @param {number} column - Spalte der Zelle.
-   * @param {number} row - Zeile der Zelle.
-   * @param {string} kind - Das Zeichen der Art.
-   * @returns {string} Der Name der Bilddatei ohne Endung.
+   * Determines the image name of a cell from its neighbours.
+   * @param {number} column - Column of the cell.
+   * @param {number} row - Row of the cell.
+   * @param {string} kind - The symbol of the kind.
+   * @returns {string} The name of the image file without extension.
    */
   tileName(column, row, kind) {
     const name = this.shape(column, row, kind) + this.side(column, row, kind);
@@ -322,11 +321,11 @@ export default class TileMap {
   }
 
   /**
-   * Bestimmt die Form nach den Nachbarn darüber und darunter.
-   * @param {number} column - Spalte der Zelle.
-   * @param {number} row - Zeile der Zelle.
-   * @param {string} kind - Das Zeichen der Art.
-   * @returns {string} `rock`, `under`, `grass-top` oder `island`.
+   * Determines the shape by the neighbours above and below.
+   * @param {number} column - Column of the cell.
+   * @param {number} row - Row of the cell.
+   * @param {string} kind - The symbol of the kind.
+   * @returns {string} `rock`, `under`, `grass-top` or `island`.
    */
   shape(column, row, kind) {
     const above = this.isKind(column, row - 1, kind);
@@ -338,11 +337,11 @@ export default class TileMap {
   }
 
   /**
-   * Bestimmt die Seite nach den Nachbarn links und rechts.
-   * @param {number} column - Spalte der Zelle.
-   * @param {number} row - Zeile der Zelle.
-   * @param {string} kind - Das Zeichen der Art.
-   * @returns {string} `-middle`, `-right`, `-left` oder `-single`.
+   * Determines the side by the neighbours on the left and right.
+   * @param {number} column - Column of the cell.
+   * @param {number} row - Row of the cell.
+   * @param {string} kind - The symbol of the kind.
+   * @returns {string} `-middle`, `-right`, `-left` or `-single`.
    */
   side(column, row, kind) {
     const left = this.isKind(column - 1, row, kind);
@@ -354,11 +353,11 @@ export default class TileMap {
   }
 
   /**
-   * Sammelt die inneren Ecken einer Zelle.
-   * @param {number} column - Spalte der Zelle.
-   * @param {number} row - Zeile der Zelle.
-   * @param {string} kind - Das Zeichen der Art.
-   * @returns {string} Kürzel der Ecken, zum Beispiel `-tl-br`.
+   * Collects the inner corners of a cell.
+   * @param {number} column - Column of the cell.
+   * @param {number} row - Row of the cell.
+   * @param {string} kind - The symbol of the kind.
+   * @returns {string} Abbreviations of the corners, for example `-tl-br`.
    */
   corners(column, row, kind) {
     let corners = "";
@@ -370,14 +369,14 @@ export default class TileMap {
   }
 
   /**
-   * Prüft, ob in einer Richtung eine innere Ecke liegt.
-   * @param {number} column - Spalte der Zelle.
-   * @param {number} row - Zeile der Zelle.
-   * @param {string} kind - Das Zeichen der Art.
-   * @param {number} dx - Richtung waagerecht: `-1` oder `1`.
-   * @param {number} dy - Richtung senkrecht: `-1` oder `1`.
-   * @returns {boolean} `true`, wenn beide Nachbarn dazugehören, die Diagonale
-   *   aber nicht.
+   * Checks whether there is an inner corner in one direction.
+   * @param {number} column - Column of the cell.
+   * @param {number} row - Row of the cell.
+   * @param {string} kind - The symbol of the kind.
+   * @param {number} dx - Horizontal direction: `-1` or `1`.
+   * @param {number} dy - Vertical direction: `-1` or `1`.
+   * @returns {boolean} `true` if both neighbours belong to it but the diagonal
+   *   does not.
    */
   isCorner(column, row, kind, dx, dy) {
     const horizontal = this.isKind(column + dx, row, kind);

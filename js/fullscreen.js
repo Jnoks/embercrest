@@ -1,20 +1,20 @@
 export const CAN_FULLSCREEN = document.fullscreenEnabled === true;
 
 /**
- * Prüft, ob die Seite gerade im Vollbild läuft.
- * @returns {boolean} `true` im Vollbild.
+ * Checks whether the page is running in fullscreen right now.
+ * @returns {boolean} `true` in fullscreen.
  */
 export function isFullscreen() {
   return document.fullscreenElement !== null;
 }
 
-/** Schaltet das Vollbild ein oder aus. */
+/** Switches fullscreen on or off. */
 export function toggleFullscreen() {
   if (isFullscreen()) document.exitFullscreen();
   else enterFullscreen();
 }
 
-/** Schaltet das Element `.stage` mit dem Spiel ins Vollbild. */
+/** Puts the element `.stage` with the game into fullscreen. */
 function enterFullscreen() {
   const stage = document.querySelector(".stage");
   stage.requestFullscreen().catch(() => {});

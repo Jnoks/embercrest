@@ -2,12 +2,12 @@ import DrawableObject from "./drawable-object.js";
 
 export default class BackgroundLayer extends DrawableObject {
   /**
-   * Erstellt eine Ebene des Hintergrunds, die langsamer wandert als die Kamera.
-   * @param {number} x - Linke Kante in Pixeln.
-   * @param {number} y - Obere Kante in Pixeln.
-   * @param {string} imagePath - Pfad der Bilddatei.
-   * @param {number} parallax - Anteil der Kamerabewegung, den die Ebene
-   *   mitmacht, bei 0 steht sie still.
+   * Creates a layer of the background that moves more slowly than the camera.
+   * @param {number} x - Left edge in pixels.
+   * @param {number} y - Top edge in pixels.
+   * @param {string} imagePath - Path of the image file.
+   * @param {number} parallax - Share of the camera movement the layer follows,
+   *   at 0 it stands still.
    */
   constructor(x, y, imagePath, parallax) {
     super(x, y, 960, 540);
@@ -17,16 +17,16 @@ export default class BackgroundLayer extends DrawableObject {
   }
 
   /**
-   * Verschiebt die Ebene passend zur Kamera.
-   * @param {number} cameraX - X-Position der Kamera.
+   * Shifts the layer to match the camera.
+   * @param {number} cameraX - X position of the camera.
    */
   scrollTo(cameraX) {
     this.scroll = cameraX * this.parallax;
   }
 
   /**
-   * Zeichnet das Bild zweimal nebeneinander, damit es nahtlos durchläuft.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the image twice side by side so that it scrolls without a seam.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     const offset = (this.x - this.scroll) % this.width;

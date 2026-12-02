@@ -1,16 +1,16 @@
 const RETRIES = 3;
 
 export default class Loader {
-  /** Erstellt den Zähler für geladene Bilder. */
+  /** Creates the counter for loaded images. */
   constructor() {
     this.total = 0;
     this.loaded = 0;
   }
 
   /**
-   * Erstellt ein Bild und zählt mit, sobald es geladen ist.
-   * @param {string} path - Pfad der Bilddatei.
-   * @returns {HTMLImageElement} Das Bild, das gerade lädt.
+   * Creates an image and counts it as soon as it has loaded.
+   * @param {string} path - Path of the image file.
+   * @returns {HTMLImageElement} The image that is loading.
    */
   createImage(path) {
     const img = new Image();
@@ -46,14 +46,14 @@ export default class Loader {
     else this.load(img, path, retries - 1);
   }
 
-  /** Zählt ein fertig geladenes Bild. */
+  /** Counts an image that has finished loading. */
   count() {
     this.loaded += 1;
   }
 
   /**
-   * Prüft, ob alle Bilder geladen sind.
-   * @returns {boolean} `true`, wenn nichts mehr lädt.
+   * Checks whether all images have loaded.
+   * @returns {boolean} `true` if nothing is loading anymore.
    */
   isDone() {
     return this.loaded === this.total;

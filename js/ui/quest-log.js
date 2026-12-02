@@ -12,8 +12,8 @@ const DIM_COLOR = "rgba(0, 0, 0, 0.6)";
 
 export default class QuestLog {
   /**
-   * Erstellt das Questlog mit Fenster, Shard-Bild und Zähler.
-   * @param {Object} data - Die Daten der Quest mit Titel und Ziel.
+   * Creates the quest log with window, shard image and counter.
+   * @param {Object} data - The data of the quest with title and objective.
    */
   constructor(data) {
     this.data = data;
@@ -30,8 +30,8 @@ export default class QuestLog {
   }
 
   /**
-   * Bestimmt die Taste zum Schließen.
-   * @returns {string} `Esc` am Touch-Gerät, sonst `Q`.
+   * Determines the key for closing.
+   * @returns {string} `Esc` on a touch device, otherwise `Q`.
    */
   closeKey() {
     if (IS_TOUCH) return "Esc";
@@ -39,8 +39,8 @@ export default class QuestLog {
   }
 
   /**
-   * Übernimmt Zähler und Ziel aus dem Stand der Quest.
-   * @param {Object} quest - Die Quest.
+   * Reads counter and objective from the state of the quest.
+   * @param {Object} quest - The quest.
    */
   refresh(quest) {
     this.count.text = `${quest.shards}/${quest.amount}`;
@@ -49,14 +49,14 @@ export default class QuestLog {
   }
 
   /**
-   * Bleibt leer, weil sich im Questlog nichts bewegt.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Does nothing, because nothing moves in the quest log.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {}
 
   /**
-   * Dunkelt das Spiel ab und zeichnet das Questlog.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Darkens the game and draws the quest log.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     ctx.fillStyle = DIM_COLOR;
@@ -69,8 +69,8 @@ export default class QuestLog {
   }
 
   /**
-   * Schreibt Titel und Ziel der Quest.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Writes title and objective of the quest.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   drawText(ctx) {
     ctx.fillStyle = TEXT_COLOR;

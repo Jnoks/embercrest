@@ -10,10 +10,10 @@ const SHARD_ANIMATIONS = {
 
 export default class IceShard extends Projectile {
   /**
-   * Erstellt einen Eissplitter des Bosses und spielt den Ton dazu.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Unterkante der Hitbox.
-   * @param {boolean} facingLeft - `true`, wenn er nach links fliegt.
+   * Creates an ice shard of the boss and plays the sound for it.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the bottom edge of the hitbox.
+   * @param {boolean} facingLeft - `true` if it flies to the left.
    */
   constructor(centerX, y, facingLeft) {
     super(centerX, y, 136, 128, facingLeft);

@@ -26,9 +26,8 @@ const WORLD = WORLDS[0];
 
 export default class Game {
   /**
-   * Erstellt das Spiel, lädt den Speicherstand und startet die Spielschleife.
-   * @param {Object} canvas - Das Canvas-Element, auf dem das Spiel gezeichnet
-   *   wird.
+   * Creates the game, loads the save and starts the game loop.
+   * @param {Object} canvas - The canvas element the game is drawn on.
    */
   constructor(canvas) {
     this.canvas = canvas;
@@ -45,7 +44,7 @@ export default class Game {
     requestAnimationFrame((time) => this.loop(time));
   }
 
-  /** Legt den Startbildschirm und die Overlays für Game Over und Sieg an. */
+  /** Creates the start screen and the overlays for game over and victory. */
   createOverlays() {
     const retry = ["tryAgain", "toStart"];
     const again = ["playAgain", "toStart"];
@@ -55,7 +54,8 @@ export default class Game {
   }
 
   /**
-   * Legt Ladebildschirm, Menüs und Questlog an und zeigt den Startbildschirm.
+   * Creates the loading screen, the menus and the quest log and shows the start
+   * screen.
    */
   createControls() {
     this.loading = new LoadingScreen();
@@ -70,7 +70,7 @@ export default class Game {
     this.shown = null;
   }
 
-  /** Beginnt ein neues Spiel mit frischer Quest, Intro und Schluss-Texten. */
+  /** Begins a new game with a fresh quest, intro and closing texts. */
   newGame() {
     this.quest = new Quest(WORLD.quest, WORLD.boss);
     this.texts = this.createTexts();
@@ -79,8 +79,8 @@ export default class Game {
   }
 
   /**
-   * Erstellt die Texte, die vor dem Spiel gezeigt werden.
-   * @returns {TextBox[]} Intro und Ankunft in der Welt.
+   * Creates the texts that are shown before the game.
+   * @returns {TextBox[]} Intro and arrival in the world.
    */
   createTexts() {
     const intro = new TextBox(TITLE, INTRO_PAGES);
@@ -89,8 +89,8 @@ export default class Game {
   }
 
   /**
-   * Erstellt die Texte, die nach dem Sieg gezeigt werden.
-   * @returns {TextBox[]} Abschluss der Welt, Ende der Geschichte und Roadmap.
+   * Creates the texts that are shown after the victory.
+   * @returns {TextBox[]} Completion of the world, end of the story and roadmap.
    */
   createFinale() {
     const cleared = new TextBox(UI_TEXT.worldCleared, WORLD.cleared);
@@ -98,7 +98,7 @@ export default class Game {
     return [cleared, ending, new RoadmapScreen()];
   }
 
-  /** Baut Level und Welt neu auf und startet die Musik. */
+  /** Rebuilds level and world and starts the music. */
   start() {
     const level = createLevel1();
     this.quest.restart();
@@ -109,7 +109,7 @@ export default class Game {
     sound.playMusic("forest");
   }
 
-  /** Zeigt den Touch-Knopf für Block nur beim Knight. */
+  /** Shows the touch button for block only for the knight. */
   updateBlockButton() {
     const button = document.getElementById("touch-block");
     button.hidden = this.hero !== "knight";
@@ -125,7 +125,7 @@ export default class Game {
     button.hidden = !this.showsMenuButton();
   }
 
-  /** Führt die Auswahl im Startbildschirm aus. */
+  /** Carries out the choice on the start screen. */
   chooseStart() {
     const choice = this.startScreen.choice();
     sound.resume();
@@ -136,20 +136,20 @@ export default class Game {
     else this.menu = this.difficultyMenu;
   }
 
-  /** Übernimmt die gewählte Schwierigkeit und öffnet die Heldenwahl. */
+  /** Stores the chosen difficulty and opens the hero selection. */
   chooseDifficulty() {
     this.difficulty = this.difficultyMenu.choice();
     this.menu = this.heroScreen;
   }
 
-  /** Übernimmt den gewählten Helden und startet das Spiel. */
+  /** Stores the chosen hero and starts the game. */
   takeRoad() {
     this.hero = this.heroScreen.hero();
     this.menu = null;
     this.start();
   }
 
-  /** Setzt das Spiel mit dem Speicherstand fort. */
+  /** Continues the game from the save. */
   resume() {
     this.difficulty = this.saved.difficulty;
     this.hero = this.saved.hero || "mage";
@@ -159,7 +159,7 @@ export default class Game {
     this.start();
   }
 
-  /** Speichert Fortschritt, Schwierigkeit und Held. */
+  /** Saves progress, difficulty and hero. */
   save() {
     const progress = this.quest.progress();
     progress.difficulty = this.difficulty;
@@ -169,8 +169,8 @@ export default class Game {
   }
 
   /**
-   * Rechnet einen Klick in Canvas-Koordinaten um und gibt ihn weiter.
-   * @param {MouseEvent} e - Das Klick-Ereignis des Canvas.
+   * Converts a click to canvas coordinates and passes it on.
+   * @param {MouseEvent} e - The click event of the canvas.
    */
   click(e) {
     const rect = this.canvas.getBoundingClientRect();
@@ -183,10 +183,10 @@ export default class Game {
   }
 
   /**
-   * Schaltet das Questlog um, wenn der Klick den Zähler im HUD trifft.
-   * @param {number} x - X-Position des Klicks im Canvas.
-   * @param {number} y - Y-Position des Klicks im Canvas.
-   * @returns {boolean} `true`, wenn der Klick den Zähler getroffen hat.
+   * Toggles the quest log when the click hits the counter in the HUD.
+   * @param {number} x - X position of the click in the canvas.
+   * @param {number} y - Y position of the click in the canvas.
+   * @returns {boolean} `true` if the click hit the counter.
    */
   clickHud(x, y) {
     if (!this.world.hud.tracker.contains(x, y)) return false;
@@ -195,8 +195,8 @@ export default class Game {
   }
 
   /**
-   * Läuft einmal pro Frame und fordert den nächsten Frame an.
-   * @param {number} time - Zeitstempel des Browsers in Millisekunden.
+   * Runs once per frame and requests the next frame.
+   * @param {number} time - Timestamp of the browser in milliseconds.
    */
   loop(time) {
     const delta = Math.min((time - this.lastTime) / 1000, 0.1);
@@ -206,8 +206,8 @@ export default class Game {
   }
 
   /**
-   * Verarbeitet Eingaben, aktualisiert Spiel oder Overlay und zeichnet.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Handles input, updates the game or the overlay and draws.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   step(delta) {
     if (loader.isDone()) this.ready = true;
@@ -222,22 +222,22 @@ export default class Game {
     this.draw(overlay);
   }
 
-  /** Hängt einen neuen Text der Quest an die Warteschlange. */
+  /** Appends a new text of the quest to the queue. */
   collectText() {
     const text = this.quest.takeText();
     if (text) this.texts.push(text);
   }
 
   /**
-   * Zeichnet die Welt und darüber das offene Overlay.
-   * @param {Object|null} overlay - Das offene Overlay oder `null`.
+   * Draws the world and the open overlay on top of it.
+   * @param {Object|null} overlay - The open overlay or `null`.
    */
   draw(overlay) {
     this.world.draw();
     if (overlay) overlay.draw(this.ctx);
   }
 
-  /** Startet nach dem Sieg einmal den Schluss mit Ton und Texten. */
+  /** Starts the ending once after the victory, with sound and texts. */
   checkEnding() {
     if (!this.world.isWon() || this.finale.length === 0) return;
     sound.stopMusic();
@@ -246,7 +246,7 @@ export default class Game {
     while (this.finale.length > 0) this.texts.push(this.finale.shift());
   }
 
-  /** Wertet die Tasten für Bestätigen, Abbrechen, Blättern und Questlog aus. */
+  /** Evaluates the keys for confirm, cancel, page turning and quest log. */
   handleKeys() {
     if (this.keyboard.take("confirm")) this.confirm();
     if (this.keyboard.take("cancel")) this.cancel();
@@ -256,19 +256,19 @@ export default class Game {
     if (this.keyboard.take("log")) this.toggleLog();
   }
 
-  /** Öffnet oder schließt das Questlog. */
+  /** Opens or closes the quest log. */
   toggleLog() {
     if (this.menu === this.questLog) this.menu = null;
     else if (this.overlay() === null) this.openLog();
   }
 
-  /** Füllt das Questlog mit dem Stand der Quest und öffnet es. */
+  /** Fills the quest log with the state of the quest and opens it. */
   openLog() {
     this.questLog.refresh(this.quest);
     this.menu = this.questLog;
   }
 
-  /** Bewegt die Auswahl im offenen Menü nach links oder rechts. */
+  /** Moves the selection in the open menu to the left or right. */
   moveSelection() {
     const overlay = this.overlay();
     const opened = overlay !== this.shown && this.isMenu(overlay);
@@ -280,9 +280,9 @@ export default class Game {
   }
 
   /**
-   * Prüft, ob ein Overlay ein Menü mit Knöpfen ist.
-   * @param {Object|null} overlay - Das Overlay, das geprüft wird.
-   * @returns {boolean} `true`, wenn es ein Menü ist.
+   * Checks whether an overlay is a menu with buttons.
+   * @param {Object|null} overlay - The overlay to check.
+   * @returns {boolean} `true` if it is a menu.
    */
   isMenu(overlay) {
     const menus = [
@@ -297,16 +297,17 @@ export default class Game {
   }
 
   /**
-   * Prüft, ob gerade ein Text offen ist.
-   * @returns {boolean} `true`, solange der vorderste Text angezeigt wird.
+   * Checks whether a text is open right now.
+   * @returns {boolean} `true` while the frontmost text is shown.
    */
   isReading() {
     return this.overlay() === this.texts[0];
   }
 
   /**
-   * Ermittelt, was gerade über dem Spiel liegt.
-   * @returns {Object|null} Das offene Overlay oder `null` im laufenden Spiel.
+   * Finds out what currently lies on top of the game.
+   * @returns {Object|null} The open overlay, or `null` while the game is
+   *   running.
    */
   overlay() {
     if (!this.ready) return this.loading;
@@ -317,7 +318,10 @@ export default class Game {
     return null;
   }
 
-  /** Bestätigt im offenen Overlay: blättert im Text oder wählt im Menü. */
+  /**
+   * Confirms in the open overlay: turns the page in a text or chooses in a
+   * menu.
+   */
   confirm() {
     const overlay = this.overlay();
     if (overlay === this.loading) return;
@@ -326,8 +330,8 @@ export default class Game {
   }
 
   /**
-   * Führt die Auswahl im offenen Overlay aus.
-   * @param {Object} overlay - Das Overlay, in dem gewählt wurde.
+   * Carries out the choice in the open overlay.
+   * @param {Object} overlay - The overlay in which the choice was made.
    */
   choose(overlay) {
     sound.play("click");
@@ -341,8 +345,8 @@ export default class Game {
   }
 
   /**
-   * Führt die Auswahl nach Game Over oder Sieg aus.
-   * @param {Object} overlay - Das Overlay für Game Over oder Sieg.
+   * Carries out the choice after game over or victory.
+   * @param {Object} overlay - The overlay for game over or victory.
    */
   chooseEnd(overlay) {
     const choice = overlay.choice();
@@ -352,7 +356,7 @@ export default class Game {
     else this.start();
   }
 
-  /** Führt die Auswahl im Pause-Menü aus. */
+  /** Carries out the choice in the pause menu. */
   choosePause() {
     const choice = this.pauseMenu.choice();
     if (choice === "resume") this.menu = null;
@@ -362,28 +366,26 @@ export default class Game {
     else this.toStart();
   }
 
-  /** Öffnet die Übersicht der Steuerung und merkt sich das Menü davor. */
+  /** Opens the overview of the controls and remembers the menu before it. */
   openControls() {
     this.back = this.menu;
     this.menu = this.controls;
   }
 
-  /**
-   * Blättert im offenen Text weiter und schließt ihn nach der letzten Seite.
-   */
+  /** Turns the page in the open text and closes it after the last page. */
   turnPage() {
     sound.play("page");
     this.texts[0].next();
     if (this.texts[0].isDone()) this.closeText();
   }
 
-  /** Schließt den offenen Text und stoppt die Sprachausgabe. */
+  /** Closes the open text and stops the voice. */
   closeText() {
     this.texts.shift();
     voice.stop();
   }
 
-  /** Geht im offenen Overlay einen Schritt zurück oder öffnet die Pause. */
+  /** Goes one step back in the open overlay or opens the pause menu. */
   cancel() {
     const overlay = this.overlay();
     if (overlay === this.texts[0]) this.closeText();
@@ -396,8 +398,8 @@ export default class Game {
   }
 
   /**
-   * Öffnet mit dem Zahnrad im Spiel und im Dialog das Pause-Menü, in den
-   * anderen Menüs geht es wie mit Esc einen Schritt zurück.
+   * Opens the pause menu with the gear in the game and in a dialog. In the
+   * other menus it goes one step back, like Esc.
    */
   pressMenu() {
     if (this.isReading() || this.overlay() === null) this.openPause();
@@ -405,22 +407,22 @@ export default class Game {
   }
 
   /**
-   * Prüft, ob das Zahnrad gerade eine Aufgabe hat. Beim Laden, im
-   * Startbildschirm, bei Game Over und nach dem Sieg hat es keine.
-   * @returns {boolean} `true`, wenn das Zahnrad zu sehen sein soll.
+   * Checks whether the gear has a job right now. It has none while loading, on
+   * the start screen, at game over and after the victory.
+   * @returns {boolean} `true` if the gear should be visible.
    */
   showsMenuButton() {
     const idle = [this.loading, this.startScreen, this.gameOver, this.victory];
     return !idle.includes(this.overlay());
   }
 
-  /** Öffnet das Pause-Menü mit der Auswahl auf dem ersten Knopf. */
+  /** Opens the pause menu with the selection on the first button. */
   openPause() {
     this.pauseMenu.select(0);
     this.menu = this.pauseMenu;
   }
 
-  /** Kehrt zum Startbildschirm zurück und bereitet ein neues Spiel vor. */
+  /** Returns to the start screen and prepares a new game. */
   toStart() {
     voice.stop();
     this.saved = loadSave();
@@ -429,7 +431,7 @@ export default class Game {
     this.newGame();
   }
 
-  /** Schaltet den Ton um und stoppt beim Stummschalten die Sprachausgabe. */
+  /** Toggles the sound and stops the voice when muting. */
   toggleSound() {
     sound.toggle();
     if (sound.muted) voice.stop();

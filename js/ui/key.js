@@ -18,12 +18,12 @@ const TOUCH_ICONS = {
 
 export default class Key extends HudImage {
   /**
-   * Erstellt eine Tasten-Kappe, am Touch-Gerät das Bild des passenden Knopfs.
-   * @param {number} x - Linke Kante in Pixeln.
-   * @param {number} y - Obere Kante in Pixeln.
-   * @param {string} text - Beschriftung der Taste.
-   * @param {number} [width] - Breite der Kappe.
-   * @param {number} [height] - Höhe der Kappe.
+   * Creates a keycap, on a touch device the image of the matching button.
+   * @param {number} x - Left edge in pixels.
+   * @param {number} y - Top edge in pixels.
+   * @param {string} text - Label of the key.
+   * @param {number} [width] - Width of the keycap.
+   * @param {number} [height] - Height of the keycap.
    */
   constructor(x, y, text, width = KEY_SIZE, height = KEY_SIZE) {
     super(x, y, width, height, KEY_PATH + width + ".png");
@@ -36,10 +36,10 @@ export default class Key extends HudImage {
   }
 
   /**
-   * Erstellt am Touch-Gerät das Bild des passenden Touch-Knopfs.
-   * @param {string} name - Name des Touch-Knopfs.
-   * @returns {HudImage|null} Das Bild oder `null`, wenn es keinen passenden
-   *   Knopf gibt.
+   * Creates the image of the matching touch button on a touch device.
+   * @param {string} name - Name of the touch button.
+   * @returns {HudImage|null} The image, or `null` if there is no matching
+   *   button.
    */
   createIcon(name) {
     if (!IS_TOUCH || !name) return null;
@@ -49,8 +49,8 @@ export default class Key extends HudImage {
   }
 
   /**
-   * Zeichnet das Bild des Touch-Knopfs oder die Tasten-Kappe.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the image of the touch button or the keycap.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     if (this.icon) this.drawIcon(ctx);
@@ -58,8 +58,8 @@ export default class Key extends HudImage {
   }
 
   /**
-   * Zeichnet das Bild des Touch-Knopfs geglättet.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the image of the touch button smoothed.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   drawIcon(ctx) {
     ctx.imageSmoothingEnabled = true;
@@ -68,8 +68,8 @@ export default class Key extends HudImage {
   }
 
   /**
-   * Zeichnet die Kappe mit ihrer Beschriftung.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the keycap with its label.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   drawKey(ctx) {
     super.draw(ctx);

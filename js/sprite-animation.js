@@ -2,19 +2,17 @@ import { loader } from "./loader.js";
 
 export default class SpriteAnimation {
   /**
-   * Lädt die Frames einer Animation und merkt sich ihr Tempo.
-   * @param {string} folder - Ordner der Figur.
-   * @param {string} name - Name der Animation, zugleich Unterordner und
-   *   Dateiname.
-   * @param {number} count - Anzahl der Frames.
-   * @param {number} frameDuration - Dauer eines Frames in Sekunden.
-   * @param {Object} [options] - Weitere Einstellungen.
-   * @param {number} [options.loopPause] - Pause nach einem Durchlauf in
-   *   Sekunden.
-   * @param {boolean} [options.loop] - `false`, wenn die Animation am Ende
-   *   stehen bleibt.
-   * @param {number} [options.padding] - Leerer Rand um die Figur im Bild in
-   *   Pixeln.
+   * Loads the frames of an animation and remembers its speed.
+   * @param {string} folder - Folder of the figure.
+   * @param {string} name - Name of the animation, also subfolder and file name.
+   * @param {number} count - Number of frames.
+   * @param {number} frameDuration - Duration of one frame in seconds.
+   * @param {Object} [options] - Further settings.
+   * @param {number} [options.loopPause] - Pause after one run in seconds.
+   * @param {boolean} [options.loop] - `false` if the animation stops at its
+   *   end.
+   * @param {number} [options.padding] - Empty margin around the figure in the
+   *   image in pixels.
    */
   constructor(
     folder,
@@ -31,11 +29,11 @@ export default class SpriteAnimation {
   }
 
   /**
-   * Lädt die nummerierten Bilder einer Animation.
-   * @param {string} folder - Ordner der Figur.
-   * @param {string} name - Name der Animation.
-   * @param {number} count - Anzahl der Frames.
-   * @returns {HTMLImageElement[]} Die Frames in ihrer Reihenfolge.
+   * Loads the numbered images of an animation.
+   * @param {string} folder - Folder of the figure.
+   * @param {string} name - Name of the animation.
+   * @param {number} count - Number of frames.
+   * @returns {HTMLImageElement[]} The frames in their order.
    */
   loadFrames(folder, name, count) {
     const frames = [];
@@ -47,8 +45,8 @@ export default class SpriteAnimation {
   }
 
   /**
-   * Berechnet die Dauer eines Durchlaufs.
-   * @returns {number} Dauer in Sekunden.
+   * Calculates the duration of one run.
+   * @returns {number} Duration in seconds.
    */
   cycleDuration() {
     return this.frames.length * this.frameDuration;

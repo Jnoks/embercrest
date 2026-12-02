@@ -23,10 +23,10 @@ const TOLERANCE = 8;
 
 export default class GateScene {
   /**
-   * Erstellt die Szene, in der Latch das Tor öffnet.
-   * @param {Object} gate - Das Tor.
-   * @param {Object} latch - Der NPC Latch.
-   * @param {Object} texts - Name und Texte des Tors.
+   * Creates the scene in which Latch opens the gate.
+   * @param {Object} gate - The gate.
+   * @param {Object} latch - The NPC Latch.
+   * @param {Object} texts - Name and texts of the gate.
    */
   constructor(gate, latch, texts) {
     this.gate = gate;
@@ -41,17 +41,17 @@ export default class GateScene {
   }
 
   /**
-   * Prüft, ob die Szene gerade läuft.
-   * @returns {boolean} `true`, solange noch Schritte offen sind.
+   * Checks whether the scene is running right now.
+   * @returns {boolean} `true` as long as steps are left.
    */
   isRunning() {
     return this.index < STEPS.length;
   }
 
   /**
-   * Startet die Szene und übergibt die Steuerung der Figur an den Autopilot.
-   * @param {Object} character - Die Spielfigur.
-   * @param {Object} quest - Die Quest.
+   * Starts the scene and hands the controls of the hero to the autopilot.
+   * @param {Object} character - The hero.
+   * @param {Object} quest - The quest.
    */
   start(character, quest) {
     this.character = character;
@@ -62,7 +62,7 @@ export default class GateScene {
     this.index = 0;
   }
 
-  /** Führt den aktuellen Schritt aus und gibt am Ende die Steuerung zurück. */
+  /** Carries out the current step and gives the controls back at the end. */
   update() {
     this.exit();
     if (!this.isRunning()) return;
@@ -71,7 +71,7 @@ export default class GateScene {
     if (!this.isRunning()) this.character.keyboard = this.keyboard;
   }
 
-  /** Lässt die Figur durch das offene Tor gehen und dabei verblassen. */
+  /** Lets the hero walk through the open gate and fade while doing so. */
   exit() {
     if (this.isRunning() || !this.gate.open) return;
     const distance = this.gate.centerX() - this.character.centerX();
@@ -82,8 +82,8 @@ export default class GateScene {
   }
 
   /**
-   * Führt die Figur vor das Tor und Latch an das Schloss.
-   * @returns {boolean} `true`, wenn beide angekommen sind.
+   * Leads the hero in front of the gate and Latch to the lock.
+   * @returns {boolean} `true` when both have arrived.
    */
   gather() {
     const target = this.gate.centerX() - HERO_DISTANCE;
@@ -95,8 +95,8 @@ export default class GateScene {
   }
 
   /**
-   * Dreht beide zueinander und gibt die Shards ab.
-   * @returns {boolean} Immer `true`, der Schritt ist sofort fertig.
+   * Turns both towards each other and hands over the shards.
+   * @returns {boolean} Always `true`, the step is done at once.
    */
   trade() {
     this.character.facingLeft = false;
@@ -106,8 +106,8 @@ export default class GateScene {
   }
 
   /**
-   * Dreht Latch zum Schloss und lässt ihn daran arbeiten.
-   * @returns {boolean} Immer `true`, der Schritt ist sofort fertig.
+   * Turns Latch towards the lock and starts the work on it.
+   * @returns {boolean} Always `true`, the step is done at once.
    */
   reachLock() {
     this.latch.facingLeft = false;
@@ -116,16 +116,16 @@ export default class GateScene {
   }
 
   /**
-   * Wartet, bis Latch mit seiner Bewegung am Schloss fertig ist.
-   * @returns {boolean} `true`, wenn Latch fertig ist.
+   * Waits until Latch has finished working on the lock.
+   * @returns {boolean} `true` when Latch has finished.
    */
   pickLock() {
     return !this.latch.isAttacking();
   }
 
   /**
-   * Entriegelt das Tor.
-   * @returns {boolean} Immer `true`, der Schritt ist sofort fertig.
+   * Unlocks the gate.
+   * @returns {boolean} Always `true`, the step is done at once.
    */
   unlock() {
     this.gate.unlock();
@@ -133,16 +133,16 @@ export default class GateScene {
   }
 
   /**
-   * Wartet, bis das Tor offen ist.
-   * @returns {boolean} `true`, wenn das Tor offen ist.
+   * Waits until the gate is open.
+   * @returns {boolean} `true` when the gate is open.
    */
   open() {
     return this.gate.open;
   }
 
   /**
-   * Zeigt den Text zum geöffneten Tor.
-   * @returns {boolean} Immer `true`, der Schritt ist sofort fertig.
+   * Shows the text about the opened gate.
+   * @returns {boolean} Always `true`, the step is done at once.
    */
   narrate() {
     this.quest.showOnce(this.opened);
@@ -150,8 +150,8 @@ export default class GateScene {
   }
 
   /**
-   * Lässt Latch neben das Tor treten.
-   * @returns {boolean} `true`, wenn Latch angekommen ist.
+   * Lets Latch step beside the gate.
+   * @returns {boolean} `true` when Latch has arrived.
    */
   stepAside() {
     this.latch.runTo(this.gate.centerX() + SIDE_DISTANCE);
@@ -159,8 +159,8 @@ export default class GateScene {
   }
 
   /**
-   * Dreht Latch zur Figur und zeigt seinen Abschied.
-   * @returns {boolean} Immer `true`, der Schritt ist sofort fertig.
+   * Turns Latch towards the hero and shows the farewell.
+   * @returns {boolean} Always `true`, the step is done at once.
    */
   farewell() {
     this.latch.facingLeft = true;

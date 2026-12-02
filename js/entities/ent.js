@@ -9,9 +9,9 @@ const BRANCH_HEIGHT = 40;
 
 export default class Ent extends Enemy {
   /**
-   * Erstellt einen Ent.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Fußlinie.
+   * Creates an ent.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the foot line.
    */
   constructor(centerX, y) {
     super(centerX - 117, y, ENT_SIZE, ENT_SIZE);
@@ -24,7 +24,7 @@ export default class Ent extends Enemy {
     this.setAnimation(this.animations.idle);
   }
 
-  /** Setzt Anker, Hitbox und Blickrichtung. */
+  /** Sets anchor, hitbox and facing direction. */
   setBody() {
     this.anchorX = 117;
     this.anchorY = 180;
@@ -33,7 +33,7 @@ export default class Ent extends Enemy {
     this.facingLeft = true;
   }
 
-  /** Setzt Leben, Tempo, Schaden und Reichweiten. */
+  /** Sets health, speed, damage and ranges. */
   setStats() {
     this.maxHealth = 80;
     this.health = this.maxHealth;
@@ -48,8 +48,8 @@ export default class Ent extends Enemy {
   }
 
   /**
-   * Lädt alle Animationen des Ent.
-   * @returns {Object} Die Animationen, abgelegt unter ihrem Namen.
+   * Loads all animations of the ent.
+   * @returns {Object} The animations, stored under their names.
    */
   createAnimations() {
     const once = { loop: false };
@@ -63,8 +63,8 @@ export default class Ent extends Enemy {
   }
 
   /**
-   * Berechnet die Box des Angriffs, die nur bis zur Höhe des Asts reicht.
-   * @returns {Object} Die niedrige Box in Blickrichtung.
+   * Calculates the box of the attack, which only reaches as high as the branch.
+   * @returns {Object} The low box in the facing direction.
    */
   attackBox() {
     const box = super.attackBox();

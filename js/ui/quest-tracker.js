@@ -5,7 +5,7 @@ const PANEL = "./assets/images/hud/counter-panel.png";
 const ICON = "./assets/images/hud/shard-icon.png";
 
 export default class QuestTracker {
-  /** Erstellt den Zähler für die Ember Shards oben rechts. */
+  /** Creates the counter for the Ember Shards at the top right. */
   constructor() {
     this.panel = new HudImage(880, 8, 72, 24, PANEL);
     this.icon = new HudImage(887, 11, 16, 16, ICON);
@@ -15,8 +15,8 @@ export default class QuestTracker {
   }
 
   /**
-   * Übernimmt den Stand der Shards und blendet den Zähler ein.
-   * @param {Object} quest - Die Quest mit dem Stand der Shards.
+   * Reads the state of the shards and fades the counter in.
+   * @param {Object} quest - The quest with the state of the shards.
    */
   update(quest) {
     this.visible = quest.state === "running" || quest.shards > 0;
@@ -24,18 +24,18 @@ export default class QuestTracker {
   }
 
   /**
-   * Prüft, ob ein Punkt im Zähler liegt.
-   * @param {number} x - X-Position des Punkts.
-   * @param {number} y - Y-Position des Punkts.
-   * @returns {boolean} `true`, wenn der Punkt im Zähler liegt.
+   * Checks whether a point lies inside the counter.
+   * @param {number} x - X position of the point.
+   * @param {number} y - Y position of the point.
+   * @returns {boolean} `true` if the point lies inside the counter.
    */
   contains(x, y) {
     return this.panel.contains(x, y);
   }
 
   /**
-   * Zeichnet den Zähler, wenn er sichtbar ist.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the counter if it is visible.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     if (!this.visible) return;

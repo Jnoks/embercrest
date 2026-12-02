@@ -11,7 +11,7 @@ const SCREEN_X = 556;
 const SCREEN_WIDTH = 192;
 
 export default class Menu {
-  /** Erstellt ein leeres Menü ohne Knöpfe. */
+  /** Creates an empty menu without buttons. */
   constructor() {
     this.buttons = [];
     this.choices = [];
@@ -21,8 +21,8 @@ export default class Menu {
   }
 
   /**
-   * Wählt einen Knopf aus und hebt ihn hervor.
-   * @param {number} index - Stelle des Knopfs in der Liste.
+   * Selects a button and highlights it.
+   * @param {number} index - Position of the button in the list.
    */
   select(index) {
     this.selected = index;
@@ -32,8 +32,8 @@ export default class Menu {
   }
 
   /**
-   * Bewegt die Auswahl und springt am Ende wieder an den Anfang.
-   * @param {number} step - Schrittweite: `-1` nach links, `1` nach rechts.
+   * Moves the selection and jumps back to the start at the end.
+   * @param {number} step - Step: `-1` to the left, `1` to the right.
    */
   move(step) {
     const count = this.buttons.length;
@@ -41,10 +41,10 @@ export default class Menu {
   }
 
   /**
-   * Wählt den Knopf aus, auf den geklickt wurde.
-   * @param {number} x - X-Position des Klicks.
-   * @param {number} y - Y-Position des Klicks.
-   * @returns {boolean} `true`, wenn ein Knopf getroffen wurde.
+   * Selects the button that was clicked.
+   * @param {number} x - X position of the click.
+   * @param {number} y - Y position of the click.
+   * @returns {boolean} `true` if a button was hit.
    */
   click(x, y) {
     for (let i = 0; i < this.buttons.length; i++) {
@@ -57,9 +57,9 @@ export default class Menu {
   }
 
   /**
-   * Erstellt die Knöpfe zu `choices` in einer zentrierten Reihe.
-   * @param {number} y - Obere Kante der Knöpfe.
-   * @returns {Button[]} Die Knöpfe in der Reihenfolge von `choices`.
+   * Creates the buttons for `choices` in a centred row.
+   * @param {number} y - Top edge of the buttons.
+   * @returns {Button[]} The buttons in the order of `choices`.
    */
   createButtons(y) {
     const buttons = [];
@@ -73,9 +73,8 @@ export default class Menu {
   }
 
   /**
-   * Fügt den Schalter für den Ton hinzu und, wenn möglich, den für das
-   * Vollbild.
-   * @param {number} y - Obere Kante der Schalter.
+   * Adds the toggle for the sound and, if possible, the one for fullscreen.
+   * @param {number} y - Top edge of the toggles.
    */
   addToggle(y) {
     const text = UI_TEXT.soundToggle;
@@ -88,8 +87,8 @@ export default class Menu {
   }
 
   /**
-   * Fügt den Schalter für das Vollbild hinzu.
-   * @param {number} y - Obere Kante des Schalters.
+   * Adds the toggle for fullscreen.
+   * @param {number} y - Top edge of the toggle.
    */
   addScreenToggle(y) {
     const text = UI_TEXT.fullscreen;
@@ -99,8 +98,8 @@ export default class Menu {
   }
 
   /**
-   * Gleicht die Schalter mit Ton und Vollbild ab und bewegt sie.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Syncs the toggles with sound and fullscreen and moves them.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   updateToggle(delta) {
     this.toggle.on = !sound.muted;
@@ -109,8 +108,8 @@ export default class Menu {
   }
 
   /**
-   * Gleicht den Schalter für das Vollbild ab und bewegt ihn.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Syncs the toggle for fullscreen and moves it.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   updateScreenToggle(delta) {
     this.screenToggle.on = isFullscreen();
@@ -118,8 +117,8 @@ export default class Menu {
   }
 
   /**
-   * Gibt zurück, was gerade ausgewählt ist.
-   * @returns {string} Der Schlüssel des ausgewählten Knopfs.
+   * Returns what is currently selected.
+   * @returns {string} The key of the selected button.
    */
   choice() {
     return this.choices[this.selected];

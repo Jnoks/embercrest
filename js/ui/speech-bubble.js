@@ -12,7 +12,7 @@ const TEXT_COLOR = "#2b2118";
 const DURATION = 2.2;
 
 export default class SpeechBubble extends DrawableObject {
-  /** Erstellt eine leere Sprechblase. */
+  /** Creates an empty speech bubble. */
   constructor() {
     super(0, 0, WIDTH, HEIGHTS[0]);
     this.lines = [];
@@ -21,9 +21,10 @@ export default class SpeechBubble extends DrawableObject {
   }
 
   /**
-   * Zeigt Text in der Sprechblase, auf Wunsch mit Verzögerung.
-   * @param {string[]} lines - Die Zeilen, höchstens zwei.
-   * @param {number} [delay] - Wartezeit in Sekunden, bevor die Blase erscheint.
+   * Shows text in the speech bubble, with a delay if wanted.
+   * @param {string[]} lines - The lines, two at most.
+   * @param {number} [delay] - Waiting time in seconds before the bubble
+   *   appears.
    */
   say(lines, delay = 0) {
     this.img = BUBBLES.frames[lines.length - 1];
@@ -34,8 +35,8 @@ export default class SpeechBubble extends DrawableObject {
   }
 
   /**
-   * Zählt erst die Verzögerung und dann die Anzeigezeit herunter.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Counts down the delay first and then the display time.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     if (this.delay > 0) this.delay = Math.max(this.delay - delta, 0);
@@ -43,19 +44,19 @@ export default class SpeechBubble extends DrawableObject {
   }
 
   /**
-   * Prüft, ob die Sprechblase gerade zu sehen ist.
-   * @returns {boolean} `true` nach der Verzögerung, solange die Anzeigezeit
-   *   läuft.
+   * Checks whether the speech bubble is visible right now.
+   * @returns {boolean} `true` after the delay, while the display time is
+   *   running.
    */
   isVisible() {
     return this.delay === 0 && this.timer > 0;
   }
 
   /**
-   * Setzt die Sprechblase an einen Punkt über dem Sprecher.
-   * @param {number} x - X-Position der Spitze.
-   * @param {number} y - Y-Position der Unterkante.
-   * @param {boolean} toLeft - `true`, wenn die Blase nach links zeigt.
+   * Puts the speech bubble at a point above the speaker.
+   * @param {number} x - X position of the tip.
+   * @param {number} y - Y position of the bottom edge.
+   * @param {boolean} toLeft - `true` if the bubble points to the left.
    */
   pointAt(x, y, toLeft) {
     this.facingLeft = toLeft;
@@ -65,8 +66,8 @@ export default class SpeechBubble extends DrawableObject {
   }
 
   /**
-   * Zeichnet die Sprechblase mit ihrem Text, wenn sie sichtbar ist.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the speech bubble with its text if it is visible.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     if (!this.isVisible()) return;
@@ -79,9 +80,9 @@ export default class SpeechBubble extends DrawableObject {
   }
 
   /**
-   * Schreibt eine Zeile mittig in die Sprechblase.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
-   * @param {number} i - Nummer der Zeile.
+   * Writes a line centred in the speech bubble.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
+   * @param {number} i - Number of the line.
    */
   drawLine(ctx, i) {
     const width = ctx.measureText(this.lines[i]).width;

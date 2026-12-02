@@ -10,9 +10,9 @@ const DIVE_PAUSE = 1.5;
 
 export default class Mosquito extends Enemy {
   /**
-   * Erstellt eine Mücke, die an ihrem Platz in der Luft schwebt.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} centerY - Y-Position der Mitte.
+   * Creates a mosquito that hovers in its place in the air.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} centerY - Y position of the centre.
    */
   constructor(centerX, centerY) {
     super(centerX - 62, centerY + 18, MOSQUITO_SIZE, MOSQUITO_SIZE);
@@ -28,7 +28,7 @@ export default class Mosquito extends Enemy {
     this.setAnimation(this.animations.idle);
   }
 
-  /** Setzt Anker, Hitbox und Blickrichtung. */
+  /** Sets anchor, hitbox and facing direction. */
   setBody() {
     this.anchorX = 62;
     this.anchorY = 82;
@@ -38,8 +38,8 @@ export default class Mosquito extends Enemy {
   }
 
   /**
-   * Merkt sich den Heimatplatz und setzt den Sturzflug zurück.
-   * @param {number} centerX - X-Position des Heimatplatzes.
+   * Remembers the home spot and resets the dive.
+   * @param {number} centerX - X position of the home spot.
    */
   setFlight(centerX) {
     this.homeX = centerX;
@@ -50,8 +50,8 @@ export default class Mosquito extends Enemy {
   }
 
   /**
-   * Lädt alle Animationen der Mücke.
-   * @returns {Object} Die Animationen, abgelegt unter ihrem Namen.
+   * Loads all animations of the mosquito.
+   * @returns {Object} The animations, stored under their names.
    */
   createAnimations() {
     const once = { loop: false };
@@ -65,8 +65,8 @@ export default class Mosquito extends Enemy {
   }
 
   /**
-   * Stürzt auf die Figur, beginnt einen Sturzflug oder fliegt zurück.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Keeps diving at the hero, begins a dive or flies back.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   chase(delta) {
     if (this.diving) this.dive(delta);
@@ -75,16 +75,16 @@ export default class Mosquito extends Enemy {
   }
 
   /**
-   * Prüft, ob die Mücke einen Sturzflug beginnen kann.
-   * @returns {boolean} `true`, wenn sie am Heimatplatz ist und die Figur unter
-   *   sich sieht.
+   * Checks whether the mosquito can begin a dive.
+   * @returns {boolean} `true` if it is at its home spot and sees the hero below
+   *   it.
    */
   canDive() {
     const below = this.targetY > this.centerY();
     return below && this.isHome() && this.seesTarget() && !this.isOnCooldown();
   }
 
-  /** Merkt sich das Ziel und beginnt den Sturzflug. */
+  /** Remembers the target and begins the dive. */
   startDive() {
     this.diving = true;
     this.diveX = this.targetX;
@@ -94,8 +94,8 @@ export default class Mosquito extends Enemy {
   }
 
   /**
-   * Fliegt schnell zum Ziel und beendet dort den Sturzflug.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Flies quickly to the target and ends the dive there.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   dive(delta) {
     this.speed = DIVE_SPEED;
@@ -103,21 +103,21 @@ export default class Mosquito extends Enemy {
     if (this.isAt(this.diveX, this.diveY)) this.endDive();
   }
 
-  /** Beendet den Sturzflug und startet die Pause. */
+  /** Ends the dive and starts the pause. */
   endDive() {
     this.diving = false;
     this.cooldownTimer = DIVE_PAUSE;
   }
 
-  /** Zuckt zurück und bricht den Sturzflug ab. */
+  /** Flinches and cancels the dive. */
   recoil() {
     super.recoil();
     this.endDive();
   }
 
   /**
-   * Fliegt langsam zum Heimatplatz zurück.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Flies slowly back to the home spot.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   flyHome(delta) {
     this.speed = RETURN_SPEED;
@@ -127,28 +127,28 @@ export default class Mosquito extends Enemy {
   }
 
   /**
-   * Prüft, ob die Mücke an ihrem Heimatplatz ist.
-   * @returns {boolean} `true` am Heimatplatz.
+   * Checks whether the mosquito is at its home spot.
+   * @returns {boolean} `true` at the home spot.
    */
   isHome() {
     return this.isAt(this.homeX, this.homeY);
   }
 
   /**
-   * Prüft, ob die Mücke einen Punkt erreicht hat.
-   * @param {number} x - X-Position des Punkts.
-   * @param {number} y - Y-Position des Punkts.
-   * @returns {boolean} `true`, wenn sie weniger als einen Pixel entfernt ist.
+   * Checks whether the mosquito has reached a point.
+   * @param {number} x - X position of the point.
+   * @param {number} y - Y position of the point.
+   * @returns {boolean} `true` if it is less than one pixel away.
    */
   isAt(x, y) {
     return Math.abs(this.centerX() - x) < 1 && Math.abs(this.y - y) < 1;
   }
 
   /**
-   * Fliegt ein Stück in gerader Linie auf einen Punkt zu.
-   * @param {number} x - X-Position des Ziels.
-   * @param {number} y - Y-Position des Ziels.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Flies a bit towards a point in a straight line.
+   * @param {number} x - X position of the target.
+   * @param {number} y - Y position of the target.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   flyTo(x, y, delta) {
     const distanceX = x - this.centerX();
@@ -160,21 +160,21 @@ export default class Mosquito extends Enemy {
     this.y += (distanceY / distance) * step;
   }
 
-  /** Bleibt leer, die Mücke greift nur im Sturzflug an. */
+  /** Does nothing. The mosquito only attacks in a dive. */
   attack() {}
 
   /**
-   * Prüft, ob die Mücke gerade stechen kann.
-   * @returns {boolean} `true` im Sturzflug, solange sie lebt.
+   * Checks whether the mosquito can sting right now.
+   * @returns {boolean} `true` in a dive, as long as it is alive.
    */
   isHitting() {
     return this.diving && !this.isDead();
   }
 
   /**
-   * Blendet die Mücke aus, sobald sie gestorben und verschwunden ist.
-   * @returns {boolean} `false` nach der Death-Animation, sonst wie beim
-   *   Blinken.
+   * Hides the mosquito once it has died and vanished.
+   * @returns {boolean} `false` after the death animation, otherwise the same as
+   *   for blinking.
    */
   isVisible() {
     if (this.isGone()) return false;

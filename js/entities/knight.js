@@ -14,10 +14,10 @@ const DEATH = { loop: false, padding: 64 };
 
 export default class Knight extends Character {
   /**
-   * Erstellt den Knight mit Schwert, Rüstung, Stamina und seinen Animationen.
-   * @param {number} x - Linke Kante in Pixeln.
-   * @param {number} y - Y-Position der Fußlinie.
-   * @param {Object} keyboard - Die Eingaben von Tastatur und Touch.
+   * Creates the knight with sword, armour, stamina and its animations.
+   * @param {number} x - Left edge in pixels.
+   * @param {number} y - Y position of the foot line.
+   * @param {Object} keyboard - The input from keyboard and touch.
    */
   constructor(x, y, keyboard) {
     super(x, y, keyboard);
@@ -34,8 +34,8 @@ export default class Knight extends Character {
   }
 
   /**
-   * Lädt alle Animationen des Knight.
-   * @returns {Object} Die Animationen, abgelegt unter ihrem Namen.
+   * Loads all animations of the knight.
+   * @returns {Object} The animations, stored under their names.
    */
   createAnimations() {
     const idle = { loopPause: 2 };
@@ -51,7 +51,7 @@ export default class Knight extends Character {
     };
   }
 
-  /** Startet einen Schwerthieb, wenn der cooldown abgelaufen ist. */
+  /** Starts a sword swing when the cooldown has run out. */
   attack() {
     if (this.isOnCooldown()) return;
     this.cooldownTimer = SWING_COOLDOWN;
@@ -61,8 +61,8 @@ export default class Knight extends Character {
   }
 
   /**
-   * Meldet einmal pro Hieb, dass das Schwert gerade trifft.
-   * @returns {boolean} `true` im Treffer-Frame, danach `false`.
+   * Reports once per swing that the sword is hitting right now.
+   * @returns {boolean} `true` in the hit frame, `false` after that.
    */
   takeSwing() {
     const swinging = this.currentAnimation === this.animations.attack;
@@ -72,9 +72,9 @@ export default class Knight extends Character {
   }
 
   /**
-   * Berechnet die Box, die das Schwert erreicht.
-   * @returns {Object} Die Hitbox, in Blickrichtung um die Reichweite
-   *   verlängert.
+   * Calculates the box the sword reaches.
+   * @returns {Object} The hitbox, extended by the range in the facing
+   *   direction.
    */
   attackBox() {
     const box = this.hitbox();
@@ -84,23 +84,23 @@ export default class Knight extends Character {
   }
 
   /**
-   * Erlaubt im Block nur das Drehen, sonst die normale Steuerung.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Allows only turning while blocking, otherwise the normal controls.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   handleInput(delta) {
     if (this.isBlocking()) this.turn();
     else super.handleInput(delta);
   }
 
-  /** Zeigt im Block die Block-Animation, sonst die normale Wahl. */
+  /** Shows the block animation while blocking, otherwise the normal choice. */
   chooseAnimation() {
     if (this.isBlocking()) this.setAnimation(this.animations.block);
     else super.chooseAnimation();
   }
 
   /**
-   * Zählt zusätzlich den Timer für den Rückstoß herunter.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Also counts down the timer for the recoil.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   updateTimers(delta) {
     super.updateTimers(delta);
@@ -108,17 +108,17 @@ export default class Knight extends Character {
   }
 
   /**
-   * Füllt Stamina nur auf, wenn der Knight nicht blockt.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Refills stamina only while the knight is not blocking.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   regenerate(delta) {
     if (!this.isBlocking()) super.regenerate(delta);
   }
 
   /**
-   * Prüft, ob der Knight gerade blockt.
-   * @returns {boolean} `true`, wenn die Taste gedrückt ist, die Stamina reicht
-   *   und er frei am Boden steht.
+   * Checks whether the knight is blocking right now.
+   * @returns {boolean} `true` if the key is pressed, the stamina is enough and
+   *   the knight stands on the ground, free to act.
    */
   isBlocking() {
     const busy = this.isAttacking() || this.isHurt() || this.isDead();
@@ -127,10 +127,10 @@ export default class Knight extends Character {
   }
 
   /**
-   * Prüft, ob ein Treffer von vorn auf den Schild trifft.
-   * @param {number} x - X-Position, von der der Treffer kommt.
-   * @returns {boolean} `true`, wenn der Knight blockt und der Treffer aus der
-   *   Blickrichtung kommt.
+   * Checks whether a hit from the front lands on the shield.
+   * @param {number} x - X position the hit comes from.
+   * @returns {boolean} `true` if the knight is blocking and the hit comes from
+   *   the facing direction.
    */
   blocks(x) {
     const distance = x - this.centerX();
@@ -139,23 +139,23 @@ export default class Knight extends Character {
     return this.isBlocking() && left === this.facingLeft && outside;
   }
 
-  /** Zieht Stamina für einen geblockten Treffer ab und startet den Rückstoß. */
+  /** Subtracts stamina for a blocked hit and starts the recoil. */
   block() {
     this.energy -= BLOCK_COST;
     this.braceTimer = BRACE_TIME;
   }
 
   /**
-   * Prüft, ob der Knight gerade einen Treffer abfängt.
-   * @returns {boolean} `true` kurz nach einem geblockten Treffer.
+   * Checks whether the knight is absorbing a hit right now.
+   * @returns {boolean} `true` shortly after a blocked hit.
    */
   isBracing() {
     return this.braceTimer > 0 && this.isBlocking();
   }
 
   /**
-   * Berechnet, wie weit der Knight beim Abfangen zurückrutscht.
-   * @returns {number} Versatz in Pixeln entgegen der Blickrichtung.
+   * Calculates how far the knight slides back while absorbing a hit.
+   * @returns {number} Offset in pixels against the facing direction.
    */
   recoilShift() {
     if (!this.isBracing()) return 0;
@@ -165,9 +165,9 @@ export default class Knight extends Character {
   }
 
   /**
-   * Zeichnet den Knight um den Rückstoß versetzt.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
-   * @param {number} x - Linke Kante, an der gezeichnet wird.
+   * Draws the knight shifted by the recoil.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
+   * @param {number} x - Left edge to draw at.
    */
   drawAt(ctx, x) {
     super.drawAt(ctx, x + this.recoilShift());

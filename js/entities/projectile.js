@@ -4,12 +4,12 @@ const FADE_TIME = 0.15;
 
 export default class Projectile extends MovableObject {
   /**
-   * Erstellt ein Projektil, das in eine Richtung fliegt.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Unterkante der Hitbox.
-   * @param {number} width - Breite des Bildes in Pixeln.
-   * @param {number} height - Höhe des Bildes in Pixeln.
-   * @param {boolean} facingLeft - `true`, wenn es nach links fliegt.
+   * Creates a projectile that flies in one direction.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the bottom edge of the hitbox.
+   * @param {number} width - Width of the image in pixels.
+   * @param {number} height - Height of the image in pixels.
+   * @param {boolean} facingLeft - `true` if it flies to the left.
    */
   constructor(centerX, y, width, height, facingLeft) {
     super(centerX - width / 2, y, width, height);
@@ -23,8 +23,8 @@ export default class Projectile extends MovableObject {
   }
 
   /**
-   * Lässt das Projektil fliegen, verblassen oder zerplatzen.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Makes the projectile fly, fade or burst.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.animate(delta);
@@ -34,8 +34,8 @@ export default class Projectile extends MovableObject {
   }
 
   /**
-   * Bewegt das Projektil und zählt die geflogene Strecke.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Moves the projectile and counts the distance flown.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   fly(delta) {
     if (this.facingLeft) this.moveLeft(delta);
@@ -45,16 +45,16 @@ export default class Projectile extends MovableObject {
   }
 
   /**
-   * Prüft, ob das Projektil seine Reichweite überschritten hat.
-   * @returns {boolean} `true`, wenn es verblasst.
+   * Checks whether the projectile has gone beyond its range.
+   * @returns {boolean} `true` if it is fading.
    */
   isFading() {
     return this.distance > this.range && !this.isExploding();
   }
 
   /**
-   * Lässt das Projektil verblassen und entfernt es am Ende.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Makes the projectile fade and removes it at the end.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   fade(delta) {
     this.alpha = Math.max(this.alpha - delta / FADE_TIME, 0);
@@ -62,40 +62,40 @@ export default class Projectile extends MovableObject {
   }
 
   /**
-   * Richtet die Flugbahn so aus, dass das Projektil einen Punkt trifft.
-   * @param {number} x - X-Position des Ziels.
-   * @param {number} y - Y-Position des Ziels.
+   * Sets the flight path so that the projectile hits a point.
+   * @param {number} x - X position of the target.
+   * @param {number} y - Y position of the target.
    */
   aimAt(x, y) {
     const time = Math.abs(x - this.centerX()) / this.speed;
     this.velocityY = (y - this.y) / time;
   }
 
-  /** Startet die Animation des Zerplatzens. */
+  /** Starts the burst animation. */
   explode() {
     this.alpha = 1;
     this.setAnimation(this.animations.hit);
   }
 
   /**
-   * Prüft, ob das Projektil gerade zerplatzt.
-   * @returns {boolean} `true`, solange die Hit-Animation läuft.
+   * Checks whether the projectile is bursting right now.
+   * @returns {boolean} `true` while the hit animation is running.
    */
   isExploding() {
     return this.currentAnimation === this.animations.hit;
   }
 
   /**
-   * Prüft, ob das Projektil noch Schaden machen kann.
-   * @returns {boolean} `true`, solange es fliegt und nicht verblasst.
+   * Checks whether the projectile can still deal damage.
+   * @returns {boolean} `true` as long as it flies and is not fading.
    */
   isHitting() {
     return !this.isExploding() && !this.isFading();
   }
 
   /**
-   * Zeichnet das Projektil mit seiner Deckkraft.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the projectile with its opacity.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     ctx.save();

@@ -7,9 +7,9 @@ const SHARD_ANIMATION = new SpriteAnimation(SHARD_PATH, "spin", 10, 0.1);
 
 export default class EmberShard extends MovableObject {
   /**
-   * Erstellt einen Ember Shard, der sich dreht.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Unterkante.
+   * Creates an Ember Shard that spins.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the bottom edge.
    */
   constructor(centerX, y) {
     super(centerX - SHARD_SIZE / 2, y, SHARD_SIZE, SHARD_SIZE);
@@ -21,8 +21,8 @@ export default class EmberShard extends MovableObject {
   }
 
   /**
-   * Spielt die Animation ab.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Plays the animation.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.animate(delta);

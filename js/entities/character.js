@@ -10,10 +10,10 @@ const WEB_HEIGHT = 54;
 
 export default class Character extends MovableObject {
   /**
-   * Erstellt die Spielfigur mit Steuerung, Körpermaßen und Fähigkeiten.
-   * @param {number} x - Linke Kante in Pixeln.
-   * @param {number} y - Y-Position der Fußlinie.
-   * @param {Object} keyboard - Die Eingaben von Tastatur und Touch.
+   * Creates the hero with controls, body size and abilities.
+   * @param {number} x - Left edge in pixels.
+   * @param {number} y - Y position of the foot line.
+   * @param {Object} keyboard - The input from keyboard and touch.
    */
   constructor(x, y, keyboard) {
     super(x, y, 128, 128);
@@ -25,7 +25,7 @@ export default class Character extends MovableObject {
     this.web.loadImage(WEB_IMAGE);
   }
 
-  /** Setzt Anker und Hitbox der Figur. */
+  /** Sets anchor and hitbox of the hero. */
   setBody() {
     this.anchorY = 111;
     this.anchorX = 47;
@@ -33,7 +33,7 @@ export default class Character extends MovableObject {
     this.hitboxHeight = 50;
   }
 
-  /** Setzt Tempo, Sprung, Energie und Schadenswerte auf den Anfang. */
+  /** Resets speed, jump, energy and damage values to the start. */
   setPowers() {
     this.speed = RUN_SPEED;
     this.jumpSpeed = 700;
@@ -48,8 +48,8 @@ export default class Character extends MovableObject {
   }
 
   /**
-   * Verarbeitet Eingaben und aktualisiert Animation, Timer, Energie und Fall.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Handles input and updates animation, timers, energy and falling.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.handleInput(delta);
@@ -61,15 +61,15 @@ export default class Character extends MovableObject {
   }
 
   /**
-   * Füllt die Energie langsam wieder auf.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Slowly refills the energy.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   regenerate(delta) {
     const energy = this.energy + this.energyRegen * delta;
     this.energy = Math.min(energy, this.maxEnergy);
   }
 
-  /** Wählt die Animation nach dem Zustand der Figur. */
+  /** Picks the animation by the state of the hero. */
   chooseAnimation() {
     const moving = this.keyboard.left || this.keyboard.right;
     if (this.isDead()) this.setAnimation(this.animations.death);
@@ -81,8 +81,8 @@ export default class Character extends MovableObject {
   }
 
   /**
-   * Zählt die Timer herunter und setzt das Tempo, im Netz langsamer.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Counts down the timers and sets the speed, slower in the web.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   updateTimers(delta) {
     super.updateTimers(delta);
@@ -92,9 +92,8 @@ export default class Character extends MovableObject {
   }
 
   /**
-   * Zieht Schaden ab, verrechnet mit Schwierigkeit und Rüstung, und spielt den
-   * Ton.
-   * @param {number} amount - Höhe des Schadens vor der Verrechnung.
+   * Takes the damage, adjusted for difficulty and armour, and plays the sound.
+   * @param {number} amount - Amount of damage before the adjustment.
    */
   takeDamage(amount) {
     const health = this.health;
@@ -104,7 +103,7 @@ export default class Character extends MovableObject {
     else sound.play("hurt");
   }
 
-  /** Springt und spielt den Ton dazu. */
+  /** Jumps and plays the sound for it. */
   jump() {
     if (!this.canJump()) return;
     super.jump();
@@ -112,24 +111,24 @@ export default class Character extends MovableObject {
   }
 
   /**
-   * Verlangsamt die Figur für eine Zeit.
-   * @param {number} time - Dauer in Sekunden.
+   * Slows the hero down for a while.
+   * @param {number} time - Duration in seconds.
    */
   slow(time) {
     this.slowTimer = time;
   }
 
   /**
-   * Prüft, ob die Figur gerade verlangsamt ist.
-   * @returns {boolean} `true`, solange der Timer läuft.
+   * Checks whether the hero is slowed right now.
+   * @returns {boolean} `true` while the timer is running.
    */
   isSlowed() {
     return this.slowTimer > 0;
   }
 
   /**
-   * Setzt die Eingaben in Drehen, Angriff, Sprung und Laufen um.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Turns the input into turning, attack, jump and walking.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   handleInput(delta) {
     if (this.isDead()) return;
@@ -143,8 +142,8 @@ export default class Character extends MovableObject {
   }
 
   /**
-   * Merkt sich die gewünschte Richtung und dreht die Figur, sobald kein Angriff
-   * läuft.
+   * Remembers the wanted direction and turns the hero as soon as no attack is
+   * running.
    */
   turn() {
     if (this.keyboard.right) this.turnTo = "right";
@@ -155,57 +154,57 @@ export default class Character extends MovableObject {
   }
 
   /**
-   * Wählt die Animation für die Luft.
-   * @returns {Object} `flip` nach einem Luftsprung, sonst `jump`.
+   * Picks the animation for the air.
+   * @returns {Object} `flip` after an air jump, otherwise `jump`.
    */
   airAnimation() {
     if (this.airJumps < this.maxAirJumps) return this.animations.flip;
     return this.animations.jump;
   }
 
-  /** Bleibt leer, jeder Held greift auf seine Art an. */
+  /** Does nothing. Every hero attacks in its own way. */
   attack() {}
 
   /**
-   * Gibt an, ob die Figur einen Treffer blocken würde.
-   * @param {number} x - X-Position, von der der Treffer kommt.
-   * @returns {boolean} Immer `false`, nur der Knight kann blocken.
+   * Tells whether the hero would block a hit.
+   * @param {number} x - X position the hit comes from.
+   * @returns {boolean} Always `false`, only the knight can block.
    */
   blocks(x) {
     return false;
   }
 
-  /** Bleibt leer, nur der Knight führt einen Block aus. */
+  /** Does nothing. Only the knight carries out a block. */
   block() {}
 
   /**
-   * Gibt einen neuen Zauber heraus.
-   * @returns {Object|null} Immer `null`, nur der Mage zaubert.
+   * Hands out a new bolt.
+   * @returns {Object|null} Always `null`, only the mage casts.
    */
   takeBolt() {
     return null;
   }
 
   /**
-   * Meldet, ob gerade ein Schwerthieb trifft.
-   * @returns {boolean} Immer `false`, nur der Knight hat ein Schwert.
+   * Reports whether a sword swing is hitting right now.
+   * @returns {boolean} Always `false`, only the knight has a sword.
    */
   takeSwing() {
     return false;
   }
 
   /**
-   * Prüft, ob die Taste zum Sprechen gedrückt wurde.
-   * @returns {boolean} `true`, wenn gesprochen werden soll.
+   * Checks whether the key for talking was pressed.
+   * @returns {boolean} `true` if the hero should talk.
    */
   wantsToTalk() {
     return this.keyboard.take("talk");
   }
 
   /**
-   * Blendet die Figur aus, sobald sie gestorben und verschwunden ist.
-   * @returns {boolean} `false` nach der Death-Animation, sonst wie beim
-   *   Blinken.
+   * Hides the hero once it has died and vanished.
+   * @returns {boolean} `false` after the death animation, otherwise the same as
+   *   for blinking.
    */
   isVisible() {
     if (this.isGone()) return false;
@@ -213,9 +212,8 @@ export default class Character extends MovableObject {
   }
 
   /**
-   * Zeichnet die Figur mit ihrer Deckkraft und, wenn sie verlangsamt ist, das
-   * Netz.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the hero with its opacity and, if it is slowed, the web.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     if (this.isSlowed()) this.drawWeb(ctx);
@@ -226,8 +224,8 @@ export default class Character extends MovableObject {
   }
 
   /**
-   * Zeichnet das Netz an der Figur.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the web on the hero.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   drawWeb(ctx) {
     this.web.x = this.centerX() - WEB_SIZE / 2;

@@ -14,12 +14,12 @@ const SLIDE_TIME = 0.1;
 
 export default class Toggle {
   /**
-   * Erstellt einen Schalter mit Beschriftung.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Obere Kante.
-   * @param {string} text - Die Beschriftung.
-   * @param {boolean} on - `true`, wenn der Schalter an ist.
-   * @param {number} [width] - Breite samt Beschriftung.
+   * Creates a toggle with a label.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Top edge.
+   * @param {string} text - The label.
+   * @param {boolean} on - `true` if the toggle is on.
+   * @param {number} [width] - Width including the label.
    */
   constructor(centerX, y, text, on, width = WIDTH) {
     const labelX = centerX - LABEL_SHIFT;
@@ -37,9 +37,9 @@ export default class Toggle {
   }
 
   /**
-   * Lädt die Bilder für Schiene und Knopf des Schalters.
-   * @param {number} x - Linke Kante der Schiene.
-   * @param {number} y - Obere Kante der Schiene.
+   * Loads the images for track and knob of the toggle.
+   * @param {number} x - Left edge of the track.
+   * @param {number} y - Top edge of the track.
    */
   createImages(x, y) {
     const path = TOGGLE_PATH;
@@ -50,10 +50,10 @@ export default class Toggle {
   }
 
   /**
-   * Prüft, ob ein Punkt im Schalter oder knapp daneben liegt.
-   * @param {number} x - X-Position des Punkts.
-   * @param {number} y - Y-Position des Punkts.
-   * @returns {boolean} `true`, wenn der Punkt den Schalter trifft.
+   * Checks whether a point lies on the toggle or just next to it.
+   * @param {number} x - X position of the point.
+   * @param {number} y - Y position of the point.
+   * @returns {boolean} `true` if the point hits the toggle.
    */
   contains(x, y) {
     const inside = x >= this.x - PADDING && x <= this.x + this.width + PADDING;
@@ -61,8 +61,8 @@ export default class Toggle {
   }
 
   /**
-   * Schiebt den Knopf schrittweise auf die Seite des Zustands.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Slides the knob step by step to the side that matches the state.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     const step = delta / SLIDE_TIME;
@@ -72,8 +72,8 @@ export default class Toggle {
   }
 
   /**
-   * Zeichnet Schiene, Knopf und Beschriftung.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws track, knob and label.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     this.label.color = "white";

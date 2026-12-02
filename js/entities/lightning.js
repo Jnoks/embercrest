@@ -16,9 +16,9 @@ const LIGHTNING_ANIMATIONS = {
 
 export default class Lightning extends MovableObject {
   /**
-   * Erstellt einen Blitz, der erst warnt und dann einschlägt.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position des Bodens.
+   * Creates a lightning strike that first warns and then hits.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the floor.
    */
   constructor(centerX, y) {
     super(0, y, LIGHTNING_SIZE, LIGHTNING_SIZE);
@@ -35,9 +35,9 @@ export default class Lightning extends MovableObject {
   }
 
   /**
-   * Zählt die Warnzeit herunter, lässt den Blitz einschlagen und entfernt ihn
-   * am Ende.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Counts down the warning time, lets the lightning strike and removes it at
+   * the end.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.animate(delta);
@@ -46,23 +46,23 @@ export default class Lightning extends MovableObject {
     if (this.isStriking() && this.isAnimationFinished()) this.done = true;
   }
 
-  /** Startet den Einschlag mit Donner. */
+  /** Starts the strike with thunder. */
   strike() {
     this.setAnimation(this.animations.strike);
     sound.play("thunder");
   }
 
   /**
-   * Prüft, ob der Blitz gerade einschlägt.
-   * @returns {boolean} `true`, solange die Strike-Animation läuft.
+   * Checks whether the lightning is striking right now.
+   * @returns {boolean} `true` while the strike animation is running.
    */
   isStriking() {
     return this.currentAnimation === this.animations.strike;
   }
 
   /**
-   * Prüft, ob der Blitz gerade Schaden macht.
-   * @returns {boolean} `true` in den mittleren Frames des Einschlags.
+   * Checks whether the lightning deals damage right now.
+   * @returns {boolean} `true` in the middle frames of the strike.
    */
   isHitting() {
     return (
@@ -72,6 +72,6 @@ export default class Lightning extends MovableObject {
     );
   }
 
-  /** Bleibt leer, ein Blitz zerplatzt nicht. */
+  /** Does nothing. A lightning strike does not burst. */
   explode() {}
 }

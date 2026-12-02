@@ -32,7 +32,7 @@ const LIGHT_COLOR = "#ffc300";
 const DIM_COLOR = "rgba(0, 0, 0, 0.6)";
 
 export default class ControlsScreen {
-  /** Erstellt die Übersicht der Steuerung mit einer Zeile je Aktion. */
+  /** Creates the overview of the controls with one row per action. */
   constructor() {
     const title = UI_TEXT.controls;
     this.rows = ROWS;
@@ -46,9 +46,9 @@ export default class ControlsScreen {
   }
 
   /**
-   * Legt die Tasten einer Zeile an.
-   * @param {Object} row - Die Zeile mit `keys` und `text`.
-   * @param {number} index - Stelle der Zeile, bestimmt Spalte und Höhe.
+   * Creates the keys of a row.
+   * @param {Object} row - The row with `keys` and `text`.
+   * @param {number} index - Position of the row, decides column and height.
    */
   addRow(row, index) {
     let x = FIRST_X + Math.floor(index / ROWS_PER_COLUMN) * COLUMN_STEP;
@@ -61,9 +61,9 @@ export default class ControlsScreen {
   }
 
   /**
-   * Bestimmt die Breite einer Taste.
-   * @param {string} key - Beschriftung der Taste.
-   * @returns {number} Breite in Pixeln.
+   * Determines the width of a key.
+   * @param {string} key - Label of the key.
+   * @returns {number} Width in pixels.
    */
   keyWidth(key) {
     if (IS_TOUCH) return KEY_SIZE;
@@ -71,14 +71,14 @@ export default class ControlsScreen {
   }
 
   /**
-   * Bleibt leer, weil sich in der Übersicht nichts bewegt.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Does nothing, because nothing moves in the overview.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {}
 
   /**
-   * Dunkelt das Spiel ab und zeichnet Fenster, Tasten und Texte.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Darkens the game and draws window, keys and texts.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     ctx.fillStyle = DIM_COLOR;
@@ -89,8 +89,8 @@ export default class ControlsScreen {
   }
 
   /**
-   * Schreibt neben jede Zeile, was die Tasten tun.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Writes next to each row what the keys do.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   drawTexts(ctx) {
     ctx.font = "16px Silkscreen, monospace";

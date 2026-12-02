@@ -20,10 +20,10 @@ const TUFT_SHARE = 2;
 const TUFT_SHIFT = 8;
 
 /**
- * Erstellt die Pflanzen mehrerer Arten an ihren Stellen in der Karte.
- * @param {Object} map - Die Karte des Levels.
- * @param {Object[]} kinds - Die Arten mit Zeichen, Bildname und Maßen.
- * @returns {Plant[]} Die Pflanzen.
+ * Creates the plants of several kinds at their spots in the map.
+ * @param {Object} map - The map of the level.
+ * @param {Object[]} kinds - The kinds with symbol, image name and size.
+ * @returns {Plant[]} The plants.
  */
 export function createPlants(map, kinds) {
   const plants = [];
@@ -37,9 +37,9 @@ export function createPlants(map, kinds) {
 }
 
 /**
- * Erstellt Efeu: groß vor Fels, klein an freien Kanten.
- * @param {Object} map - Die Karte des Levels.
- * @returns {Plant[]} Der Efeu.
+ * Creates ivy: large in front of rock, small on free edges.
+ * @param {Object} map - The map of the level.
+ * @returns {Plant[]} The ivy.
  */
 export function createIvy(map) {
   const plants = [];
@@ -54,9 +54,9 @@ export function createIvy(map) {
 }
 
 /**
- * Verteilt Grasbüschel auf einem Teil der freien Stellen.
- * @param {Object} map - Die Karte des Levels.
- * @returns {Plant[]} Die Grasbüschel.
+ * Spreads tufts of grass over some of the free spots.
+ * @param {Object} map - The map of the level.
+ * @returns {Plant[]} The tufts of grass.
  */
 export function createTufts(map) {
   const tufts = [];
@@ -69,10 +69,11 @@ export function createTufts(map) {
 }
 
 /**
- * Erstellt ein Grasbüschel mit Bild und Versatz nach einem festen Muster.
- * @param {Object} spot - Die Stelle in der Karte.
- * @param {number} mix - Zahl aus Spalte und Zeile, bestimmt Bild und Versatz.
- * @returns {Plant} Das Grasbüschel.
+ * Creates a tuft of grass with image and offset following a fixed pattern.
+ * @param {Object} spot - The spot in the map.
+ * @param {number} mix - Number made from column and row, decides image and
+ *   offset.
+ * @returns {Plant} The tuft of grass.
  */
 function createTuft(spot, mix) {
   const number = ((mix / TUFT_SHARE) % TUFT.count) + 1;
@@ -81,10 +82,10 @@ function createTuft(spot, mix) {
 }
 
 /**
- * Erstellt eine Pflanze und wählt ihr Bild nach der Stelle.
- * @param {Object} spot - Die Stelle in der Karte.
- * @param {Object} kind - Die Art mit Bildname und Maßen.
- * @returns {Plant} Die Pflanze.
+ * Creates a plant and picks its image by the spot.
+ * @param {Object} spot - The spot in the map.
+ * @param {Object} kind - The kind with image name and size.
+ * @returns {Plant} The plant.
  */
 function createPlant(spot, kind) {
   const number = ((spot.column + spot.row) % kind.count) + 1;

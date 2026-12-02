@@ -5,9 +5,9 @@ const CHIEF_PATH = "./assets/images/goblin-chief/";
 
 export default class GoblinChief extends Goblin {
   /**
-   * Erstellt den Goblin-Anführer, einen stärkeren Goblin.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Fußlinie.
+   * Creates the goblin chief, a stronger goblin.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the foot line.
    */
   constructor(centerX, y) {
     super(centerX, y, CHIEF_PATH);

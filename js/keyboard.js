@@ -14,9 +14,7 @@ const TOUCH_KEYS = ["jump", "attack", "block", "talk", "menu"];
 const PAD_EVENTS = ["touchstart", "touchmove", "touchend", "touchcancel"];
 
 export default class Keyboard {
-  /**
-   * Setzt alle Tasten zurück und meldet die Listener für Tastatur und Touch an.
-   */
+  /** Resets all keys and registers the listeners for keyboard and touch. */
   constructor() {
     this.releaseAll();
     this.steering = null;
@@ -31,8 +29,8 @@ export default class Keyboard {
   }
 
   /**
-   * Verbindet einen Touch-Knopf mit seiner Taste.
-   * @param {string} flag - Name der Taste, zum Beispiel `jump`.
+   * Connects a touch button with its key.
+   * @param {string} flag - Name of the key, for example `jump`.
    */
   bindTouch(flag) {
     const button = document.getElementById("touch-" + flag);
@@ -42,17 +40,17 @@ export default class Keyboard {
   }
 
   /**
-   * Merkt sich, ob ein Touch-Knopf gedrückt ist.
-   * @param {TouchEvent} e - Das Touch-Ereignis des Knopfs.
-   * @param {string} flag - Name der Taste.
-   * @param {boolean} pressed - `true` beim Drücken, `false` beim Loslassen.
+   * Remembers whether a touch button is pressed.
+   * @param {TouchEvent} e - The touch event of the button.
+   * @param {string} flag - Name of the key.
+   * @param {boolean} pressed - `true` on press, `false` on release.
    */
   touch(e, flag, pressed) {
     e.preventDefault();
     this[flag] = pressed;
   }
 
-  /** Meldet die Touch-Ereignisse des Pads mit den beiden Pfeilen an. */
+  /** Registers the touch events of the pad with the two arrows. */
   bindPad() {
     const pad = document.getElementById("touch-pad");
     for (let i = 0; i < PAD_EVENTS.length; i++) {
@@ -61,9 +59,9 @@ export default class Keyboard {
   }
 
   /**
-   * Setzt die Laufrichtung nach der Lage der Finger auf dem Pad.
-   * @param {Object} e - Das Touch-Ereignis des Pads.
-   * @param {HTMLElement} pad - Das Pad mit den beiden Pfeilen.
+   * Sets the walking direction by where the fingers are on the pad.
+   * @param {Object} e - The touch event of the pad.
+   * @param {HTMLElement} pad - The pad with the two arrows.
    */
   steer(e, pad) {
     e.preventDefault();
@@ -75,12 +73,11 @@ export default class Keyboard {
   }
 
   /**
-   * Ermittelt, auf welcher Hälfte des Pads ein Finger liegt.
-   * @param {Object} touches - Die Liste aller Finger, die den Bildschirm
-   *   berühren.
-   * @param {HTMLElement} pad - Das Pad mit den beiden Pfeilen.
-   * @returns {string|null} `left`, `right` oder `null`, wenn kein Finger auf
-   *   dem Pad liegt.
+   * Finds out on which half of the pad a finger lies.
+   * @param {Object} touches - The list of all fingers touching the screen.
+   * @param {HTMLElement} pad - The pad with the two arrows.
+   * @returns {string|null} `left`, `right`, or `null` if no finger is on the
+   *   pad.
    */
   findDirection(touches, pad) {
     const box = pad.getBoundingClientRect();
@@ -94,26 +91,26 @@ export default class Keyboard {
   }
 
   /**
-   * Bestimmt, auf welcher Seite der Mitte ein Punkt liegt.
-   * @param {number} x - X-Position des Fingers.
-   * @param {number} center - X-Position der Mitte des Pads.
-   * @returns {string} `left` oder `right`.
+   * Determines on which side of the centre a point lies.
+   * @param {number} x - X position of the finger.
+   * @param {number} center - X position of the centre of the pad.
+   * @returns {string} `left` or `right`.
    */
   sideOf(x, center) {
     if (x < center) return "left";
     return "right";
   }
 
-  /** Macht das Zahnrad auch mit der Maus klickbar. */
+  /** Makes the gear clickable with the mouse as well. */
   bindMenu() {
     const button = document.getElementById("touch-menu");
     button.addEventListener("click", () => this.clickMenu(button));
   }
 
   /**
-   * Merkt sich den Klick auf das Zahnrad und nimmt ihm den Fokus, damit die
-   * Tasten weiter an das Spiel gehen.
-   * @param {HTMLElement} button - Das Zahnrad.
+   * Remembers the click on the gear and takes the focus away from it, so that
+   * the keys keep going to the game.
+   * @param {HTMLElement} button - The gear.
    */
   clickMenu(button) {
     this.menu = true;
@@ -121,9 +118,9 @@ export default class Keyboard {
   }
 
   /**
-   * Übersetzt eine Taste der Tastatur in ihre Aktion.
-   * @param {KeyboardEvent} e - Das Tastatur-Ereignis.
-   * @param {boolean} pressed - `true` beim Drücken, `false` beim Loslassen.
+   * Translates a key of the keyboard into its action.
+   * @param {KeyboardEvent} e - The keyboard event.
+   * @param {boolean} pressed - `true` on press, `false` on release.
    */
   handleKey(e, pressed) {
     const flag = KEY_MAP[e.code];
@@ -134,9 +131,9 @@ export default class Keyboard {
   }
 
   /**
-   * Liest eine Taste aus und setzt sie zurück.
-   * @param {string} flag - Name der Taste.
-   * @returns {boolean} `true`, wenn die Taste gedrückt war.
+   * Reads a key and resets it.
+   * @param {string} flag - Name of the key.
+   * @returns {boolean} `true` if the key was pressed.
    */
   take(flag) {
     const pressed = this[flag];
@@ -144,7 +141,7 @@ export default class Keyboard {
     return pressed;
   }
 
-  /** Setzt alle Tasten auf nicht gedrückt. */
+  /** Sets all keys to not pressed. */
   releaseAll() {
     this.left = false;
     this.right = false;

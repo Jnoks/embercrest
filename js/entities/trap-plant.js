@@ -10,9 +10,9 @@ const SNAP = new SpriteAnimation(PLANT_PATH, "snap", 6, 0.09);
 
 export default class TrapPlant extends Trap {
   /**
-   * Erstellt eine Schnapp-Pflanze, die bei Berührung zubeißt.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Fußlinie.
+   * Creates a trap plant that bites when touched.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the foot line.
    */
   constructor(centerX, y) {
     super(centerX - PLANT_SIZE / 2, y, PLANT_SIZE, PLANT_SIZE);
@@ -24,7 +24,7 @@ export default class TrapPlant extends Trap {
     this.setAnimation(SNAP);
   }
 
-  /** Startet das Zuschnappen, wenn die Pflanze nicht schon schnappt. */
+  /** Starts the snap unless the plant is already snapping. */
   touch() {
     if (this.snapping) return;
     this.snapping = true;
@@ -35,8 +35,8 @@ export default class TrapPlant extends Trap {
   }
 
   /**
-   * Spielt das Zuschnappen ab und beendet es nach einem Durchlauf.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Plays the snap and ends it after one run.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     if (!this.snapping) return;
@@ -45,8 +45,8 @@ export default class TrapPlant extends Trap {
   }
 
   /**
-   * Prüft, ob die Pflanze gerade zubeißt.
-   * @returns {boolean} `true` in den Frames des Bisses.
+   * Checks whether the plant is biting right now.
+   * @returns {boolean} `true` in the frames of the bite.
    */
   isHitting() {
     return this.snapping && this.frameIndex <= LAST_BITE_FRAME;

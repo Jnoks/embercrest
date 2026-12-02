@@ -8,11 +8,11 @@ const BLINK_INTERVAL = 0.1;
 
 export default class MovableObject extends DrawableObject {
   /**
-   * Erstellt ein Objekt mit Hitbox, Bewegung und Leben.
-   * @param {number} x - Linke Kante in Pixeln.
-   * @param {number} y - Y-Position der Fußlinie.
-   * @param {number} width - Breite des Bildes in Pixeln.
-   * @param {number} height - Höhe des Bildes in Pixeln.
+   * Creates an object with hitbox, movement and health.
+   * @param {number} x - Left edge in pixels.
+   * @param {number} y - Y position of the foot line.
+   * @param {number} width - Width of the image in pixels.
+   * @param {number} height - Height of the image in pixels.
    */
   constructor(x, y, width, height) {
     super(x, y, width, height);
@@ -23,7 +23,7 @@ export default class MovableObject extends DrawableObject {
     this.setHealth();
   }
 
-  /** Setzt die Werte für Laufen und Springen auf den Anfang. */
+  /** Resets the values for walking and jumping to the start. */
   setMotion() {
     this.speed = 0;
     this.velocityY = 0;
@@ -33,7 +33,7 @@ export default class MovableObject extends DrawableObject {
     this.onGround = false;
   }
 
-  /** Setzt Leben und alle Timer auf den Anfang. */
+  /** Resets health and all timers to the start. */
   setHealth() {
     this.maxHealth = 100;
     this.health = this.maxHealth;
@@ -46,24 +46,24 @@ export default class MovableObject extends DrawableObject {
   }
 
   /**
-   * Bewegt das Objekt nach rechts.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Moves the object to the right.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   moveRight(delta) {
     this.x += this.speed * delta;
   }
 
   /**
-   * Bewegt das Objekt nach links.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Moves the object to the left.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   moveLeft(delta) {
     this.x -= this.speed * delta;
   }
 
   /**
-   * Lässt das Objekt mit der Schwerkraft fallen.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Lets the object fall with gravity.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   applyGravity(delta) {
     this.velocityY += GRAVITY * delta;
@@ -71,8 +71,8 @@ export default class MovableObject extends DrawableObject {
   }
 
   /**
-   * Setzt das Objekt auf den Boden und füllt die Luftsprünge auf.
-   * @param {number} groundY - Y-Position des Bodens.
+   * Puts the object on the ground and refills the air jumps.
+   * @param {number} groundY - Y position of the floor.
    */
   land(groundY) {
     this.y = groundY;
@@ -82,14 +82,14 @@ export default class MovableObject extends DrawableObject {
   }
 
   /**
-   * Prüft, ob ein Sprung möglich ist.
-   * @returns {boolean} `true` am Boden oder mit einem freien Luftsprung.
+   * Checks whether a jump is possible.
+   * @returns {boolean} `true` on the ground or with a free air jump.
    */
   canJump() {
     return this.onGround || this.airJumps > 0;
   }
 
-  /** Springt ab und verbraucht in der Luft einen Luftsprung. */
+  /** Jumps off and uses up an air jump while in the air. */
   jump() {
     if (!this.canJump()) return;
     if (!this.onGround) this.airJumps -= 1;
@@ -98,24 +98,24 @@ export default class MovableObject extends DrawableObject {
   }
 
   /**
-   * Berechnet die Mitte der Figur.
-   * @returns {number} X-Position der Mitte.
+   * Calculates the centre of the figure.
+   * @returns {number} X position of the centre.
    */
   centerX() {
     return this.x + this.anchorX;
   }
 
   /**
-   * Berechnet die Mitte der Hitbox.
-   * @returns {number} Y-Position der Mitte.
+   * Calculates the centre of the hitbox.
+   * @returns {number} Y position of the centre.
    */
   centerY() {
     return this.y - this.hitboxHeight / 2;
   }
 
   /**
-   * Berechnet die Hitbox um die Mitte der Figur.
-   * @returns {Object} Die Box mit `left`, `right`, `top` und `bottom`.
+   * Calculates the hitbox around the centre of the figure.
+   * @returns {Object} The box with `left`, `right`, `top` and `bottom`.
    */
   hitbox() {
     const centerX = this.centerX();
@@ -128,9 +128,9 @@ export default class MovableObject extends DrawableObject {
   }
 
   /**
-   * Prüft, ob die Hitbox eine Box überlappt.
-   * @param {Object} box - Die Box mit `left`, `right`, `top` und `bottom`.
-   * @returns {boolean} `true` bei einer Überlappung.
+   * Checks whether the hitbox overlaps a box.
+   * @param {Object} box - The box with `left`, `right`, `top` and `bottom`.
+   * @returns {boolean} `true` on an overlap.
    */
   overlaps(box) {
     const a = this.hitbox();
@@ -143,17 +143,17 @@ export default class MovableObject extends DrawableObject {
   }
 
   /**
-   * Prüft, ob die Hitbox die eines anderen Objekts überlappt.
-   * @param {Object} other - Das andere Objekt.
-   * @returns {boolean} `true` bei einer Kollision.
+   * Checks whether the hitbox overlaps that of another object.
+   * @param {Object} other - The other object.
+   * @returns {boolean} `true` on a collision.
    */
   isColliding(other) {
     return this.overlaps(other.hitbox());
   }
 
   /**
-   * Zieht Leben ab und startet hitstun und invincibility.
-   * @param {number} amount - Höhe des Schadens.
+   * Subtracts health and starts hitstun and invincibility.
+   * @param {number} amount - Amount of damage.
    */
   takeDamage(amount) {
     if (this.isInvincible() || this.isDead()) return;
@@ -163,48 +163,48 @@ export default class MovableObject extends DrawableObject {
   }
 
   /**
-   * Prüft, ob das Objekt geheilt werden kann.
-   * @returns {boolean} `true`, wenn es lebt und Leben fehlt.
+   * Checks whether the object can be healed.
+   * @returns {boolean} `true` if it is alive and health is missing.
    */
   canHeal() {
     return !this.isDead() && this.health < this.maxHealth;
   }
 
   /**
-   * Füllt Leben auf, höchstens bis zum Maximum.
-   * @param {number} amount - Menge an Leben.
+   * Refills health, at most up to the maximum.
+   * @param {number} amount - Amount of health.
    */
   heal(amount) {
     this.health = Math.min(this.health + amount, this.maxHealth);
   }
 
   /**
-   * Prüft, ob das Objekt gerade im hitstun ist.
-   * @returns {boolean} `true`, solange der Timer läuft.
+   * Checks whether the object is in hitstun right now.
+   * @returns {boolean} `true` while the timer is running.
    */
   isHurt() {
     return this.hurtTimer > 0;
   }
 
   /**
-   * Prüft, ob das Objekt gerade unverwundbar ist.
-   * @returns {boolean} `true`, solange der Timer läuft.
+   * Checks whether the object is invincible right now.
+   * @returns {boolean} `true` while the timer is running.
    */
   isInvincible() {
     return this.invincibleTimer > 0;
   }
 
   /**
-   * Prüft, ob das Leben aufgebraucht ist.
-   * @returns {boolean} `true` bei 0 Leben.
+   * Checks whether the health is used up.
+   * @returns {boolean} `true` at 0 health.
    */
   isDead() {
     return this.health === 0;
   }
 
   /**
-   * Prüft, ob die Death-Animation zu Ende ist.
-   * @returns {boolean} `true`, wenn das Objekt gestorben und verschwunden ist.
+   * Checks whether the death animation has ended.
+   * @returns {boolean} `true` if the object has died and vanished.
    */
   isGone() {
     return (
@@ -214,24 +214,24 @@ export default class MovableObject extends DrawableObject {
   }
 
   /**
-   * Prüft, ob gerade ein Angriff läuft.
-   * @returns {boolean} `true`, solange der Timer läuft.
+   * Checks whether an attack is running right now.
+   * @returns {boolean} `true` while the timer is running.
    */
   isAttacking() {
     return this.attackTimer > 0;
   }
 
   /**
-   * Prüft, ob der cooldown noch läuft.
-   * @returns {boolean} `true`, solange kein neuer Angriff möglich ist.
+   * Checks whether the cooldown is still running.
+   * @returns {boolean} `true` as long as no new attack is possible.
    */
   isOnCooldown() {
     return this.cooldownTimer > 0;
   }
 
   /**
-   * Lässt das Objekt blinken, solange es unverwundbar ist.
-   * @returns {boolean} `false` in den dunklen Phasen des Blinkens.
+   * Makes the object blink while it is invincible.
+   * @returns {boolean} `false` in the dark phases of the blinking.
    */
   isVisible() {
     if (!this.isInvincible() || this.isDead()) return true;
@@ -239,8 +239,8 @@ export default class MovableObject extends DrawableObject {
   }
 
   /**
-   * Zählt alle Timer herunter.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Counts down all timers.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   updateTimers(delta) {
     this.hurtTimer = Math.max(this.hurtTimer - delta, 0);
@@ -250,8 +250,8 @@ export default class MovableObject extends DrawableObject {
   }
 
   /**
-   * Zeichnet das Objekt, wenn es sichtbar ist, und zum Testen die Hitbox.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the object if it is visible and, for testing, the hitbox.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     if (this.isVisible()) super.draw(ctx);
@@ -261,8 +261,8 @@ export default class MovableObject extends DrawableObject {
   }
 
   /**
-   * Zeichnet die Hitbox als roten Rahmen.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the hitbox as a red frame.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   drawHitbox(ctx) {
     const box = this.hitbox();

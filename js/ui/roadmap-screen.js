@@ -12,7 +12,7 @@ const READ_TIME = 0.5;
 const TEXT_COLOR = "#52402b";
 
 export default class RoadmapScreen extends TextBox {
-  /** Erstellt die Roadmap mit einem Shard-Symbol vor jeder Zeile. */
+  /** Creates the roadmap with a shard icon in front of every line. */
   constructor() {
     super(UI_TEXT.comingSoon, ROADMAP);
     this.icons = [];
@@ -20,8 +20,8 @@ export default class RoadmapScreen extends TextBox {
   }
 
   /**
-   * Fügt das Symbol für eine Zeile hinzu.
-   * @param {number} index - Nummer der Zeile.
+   * Adds the icon for a line.
+   * @param {number} index - Number of the line.
    */
   addIcon(index) {
     const y = FIRST_Y + index * ROW_STEP;
@@ -29,21 +29,21 @@ export default class RoadmapScreen extends TextBox {
   }
 
   /**
-   * Zählt nur die Zeit, weil der Text sofort ganz dasteht.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Only counts the time, because the whole text is there at once.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.time += delta;
   }
 
-  /** Schließt die Roadmap, sobald die Lesezeit um ist. */
+  /** Closes the roadmap as soon as the reading time is over. */
   next() {
     if (this.time >= READ_TIME) this.page = this.pages.length;
   }
 
   /**
-   * Zeichnet die Symbole und alle Zeilen untereinander.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the icons and all lines one below the other.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   drawText(ctx) {
     this.drawParts(ctx, this.icons);

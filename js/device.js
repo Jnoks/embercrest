@@ -5,8 +5,8 @@ const PORTRAIT = window.matchMedia(
 export const IS_TOUCH = window.matchMedia("(pointer: coarse)").matches;
 
 /**
- * Prüft, ob ein Touch-Gerät im Hochformat gehalten wird.
- * @returns {boolean} `true` im Hochformat.
+ * Checks whether a touch device is held in portrait orientation.
+ * @returns {boolean} `true` in portrait orientation.
  */
 export function isPortrait() {
   return PORTRAIT.matches;

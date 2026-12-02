@@ -18,11 +18,11 @@ const RUN_SPEED = 280;
 
 export default class Npc extends Figure {
   /**
-   * Erstellt einen NPC mit Quest-Zeichen und Hinweis zum Ansprechen.
-   * @param {string} name - Name der Figur, zugleich Ordner der Bilder.
-   * @param {number} frames - Anzahl der Frames der Idle-Animation.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Fußlinie.
+   * Creates an NPC with a quest marker and a talk prompt.
+   * @param {string} name - Name of the figure, also the folder of its images.
+   * @param {number} frames - Number of frames of the idle animation.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the foot line.
    */
   constructor(name, frames, centerX, y) {
     super(name, frames, centerX, y);
@@ -36,7 +36,7 @@ export default class Npc extends Figure {
     this.createPrompt(centerX, y);
   }
 
-  /** Lädt die Animationen für Laufen und Arbeiten. */
+  /** Loads the animations for running and working. */
   createAnimations() {
     this.animations.run = new SpriteAnimation(this.path, "run", 8, 0.08);
     this.animations.attack = new SpriteAnimation(this.path, "attack", 7, 0.1, {
@@ -45,9 +45,9 @@ export default class Npc extends Figure {
   }
 
   /**
-   * Erstellt das Quest-Zeichen über dem Kopf.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Fußlinie.
+   * Creates the quest marker above the head.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the foot line.
    */
   createMarker(centerX, y) {
     const x = centerX - MARKER_WIDTH / 2;
@@ -57,9 +57,9 @@ export default class Npc extends Figure {
   }
 
   /**
-   * Erstellt Taste und Text des Hinweises zum Ansprechen.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Fußlinie.
+   * Creates key and text of the talk prompt.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the foot line.
    */
   createPrompt(centerX, y) {
     const top = y - KEY_Y;
@@ -70,8 +70,8 @@ export default class Npc extends Figure {
   }
 
   /**
-   * Wählt zwischen Arbeiten, Laufen und Stehen.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Chooses between working, running and standing.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.updateTimers(delta);
@@ -82,24 +82,24 @@ export default class Npc extends Figure {
   }
 
   /**
-   * Gibt dem NPC ein Ziel, zu dem er läuft.
-   * @param {number} x - X-Position des Ziels.
+   * Gives the NPC a target to run to.
+   * @param {number} x - X position of the target.
    */
   runTo(x) {
     this.targetX = x;
   }
 
   /**
-   * Prüft, ob der NPC sein Ziel noch nicht erreicht hat.
-   * @returns {boolean} `true`, solange er unterwegs ist.
+   * Checks whether the NPC has not reached its target yet.
+   * @returns {boolean} `true` while it is on its way.
    */
   isMoving() {
     return Math.abs(this.targetX - this.centerX()) > 0.5;
   }
 
   /**
-   * Läuft ein Stück auf das Ziel zu.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Runs a bit towards the target.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   run(delta) {
     const distance = this.targetX - this.centerX();
@@ -109,14 +109,14 @@ export default class Npc extends Figure {
     this.setAnimation(this.animations.run);
   }
 
-  /** Startet die Animation, in der der NPC am Schloss arbeitet. */
+  /** Starts the animation in which the NPC works on the lock. */
   work() {
     this.attackTimer = this.animations.attack.cycleDuration();
   }
 
   /**
-   * Zeichnet den NPC und darüber Quest-Zeichen und Hinweis.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the NPC and above it the quest marker and the talk prompt.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     super.draw(ctx);
@@ -128,8 +128,8 @@ export default class Npc extends Figure {
   }
 
   /**
-   * Zeichnet den Hinweis zum Ansprechen, bei einem Quest-Zeichen darüber.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the talk prompt, above the quest marker if there is one.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   drawPrompt(ctx) {
     if (this.marked) ctx.translate(0, -MARKER_SPACE);

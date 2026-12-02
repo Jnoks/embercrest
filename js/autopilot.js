@@ -1,5 +1,5 @@
 export default class Autopilot {
-  /** Erstellt eine Steuerung ohne gedrückte Tasten für Szenen ohne Spieler. */
+  /** Creates controls with no key pressed, for scenes without a player. */
   constructor() {
     this.left = false;
     this.right = false;
@@ -8,8 +8,8 @@ export default class Autopilot {
   }
 
   /**
-   * Meldet immer, dass keine Taste gedrückt ist.
-   * @returns {boolean} Immer `false`.
+   * Always reports that no key is pressed.
+   * @returns {boolean} Always `false`.
    */
   take() {
     return false;

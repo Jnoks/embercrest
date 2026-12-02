@@ -7,7 +7,7 @@ import { TITLE, UI_TEXT } from "../data/story.js";
 const HUD_PATH = "./assets/images/hud/";
 
 export default class LoadingScreen {
-  /** Erstellt den Ladebildschirm mit Titel und Ladebalken. */
+  /** Creates the loading screen with title and loading bar. */
   constructor() {
     this.title = new Label(TITLE, 480, 203, 64, TITLE_COLOR, SHADOW_COLOR);
     this.frame = new HudImage(308, 262, 344, 28, HUD_PATH + "boss-bar.png");
@@ -16,16 +16,16 @@ export default class LoadingScreen {
   }
 
   /**
-   * Überträgt die Zahl der geladenen Bilder in den Ladebalken.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Transfers the number of loaded images to the loading bar.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.bar.setValue(loader.loaded, loader.total);
   }
 
   /**
-   * Zeichnet Titel und Ladebalken auf schwarzem Grund.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws title and loading bar on a black background.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     ctx.fillStyle = "black";

@@ -1,7 +1,7 @@
 export default class Level {
   /**
-   * Übernimmt alle Teile eines Levels aus den Level-Daten.
-   * @param {Object} data - Die Level-Daten mit Karte, Figuren und Objekten.
+   * Stores all parts of a level from the level data.
+   * @param {Object} data - The level data with map, figures and objects.
    */
   constructor(data) {
     this.width = data.width;
@@ -16,8 +16,8 @@ export default class Level {
   }
 
   /**
-   * Übernimmt Gegner, Boss, Tor und Latch.
-   * @param {Object} data - Die Level-Daten.
+   * Stores enemies, boss, gate and Latch.
+   * @param {Object} data - The level data.
    */
   setFigures(data) {
     this.enemies = data.enemies;
@@ -27,8 +27,8 @@ export default class Level {
   }
 
   /**
-   * Übernimmt Shards, Herzen, Kontrollpunkte und Fallen.
-   * @param {Object} data - Die Level-Daten.
+   * Stores shards, hearts, checkpoints and traps.
+   * @param {Object} data - The level data.
    */
   setObjects(data) {
     this.shards = data.shards;

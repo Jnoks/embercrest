@@ -14,7 +14,7 @@ const DIM_COLOR = "rgba(0, 0, 0, 0.35)";
 const FADED = 0.4;
 
 export default class HeroScreen {
-  /** Erstellt die Heldenwahl mit beiden Figuren und ihren Karten. */
+  /** Creates the hero selection with both figures and their cards. */
   constructor() {
     this.background = new HudImage(0, 0, 960, 540, BACKGROUND);
     this.figures = [
@@ -28,9 +28,9 @@ export default class HeroScreen {
   }
 
   /**
-   * Erstellt die Karte eines Helden mit Porträt und Beschreibung.
-   * @param {Object} hero - Die Daten des Helden aus `HEROES`.
-   * @returns {DialogBox} Die Karte ohne Tasten-Hinweise.
+   * Creates the card of a hero with portrait and description.
+   * @param {Object} hero - The data of the hero from `HEROES`.
+   * @returns {DialogBox} The card without key hints.
    */
   createCard(hero) {
     const portrait = PORTRAIT_PATH + hero.id + ".png";
@@ -40,8 +40,8 @@ export default class HeroScreen {
   }
 
   /**
-   * Erstellt Titel, Hinweis, Tasten und den Knopf zum Bestätigen.
-   * @returns {Object[]} Die festen Teile des Bildschirms.
+   * Creates title, hint, keys and the button to confirm.
+   * @returns {Object[]} The fixed parts of the screen.
    */
   createParts() {
     const title = UI_TEXT.chooseHero;
@@ -56,16 +56,16 @@ export default class HeroScreen {
   }
 
   /**
-   * Gibt den gewählten Helden zurück.
-   * @returns {string} `mage` oder `knight`.
+   * Returns the chosen hero.
+   * @returns {string} `mage` or `knight`.
    */
   hero() {
     return HEROES[this.selected].id;
   }
 
   /**
-   * Wählt einen Helden und zeigt seine Karte von vorn.
-   * @param {number} index - Stelle des Helden in `HEROES`.
+   * Selects a hero and shows its card from the beginning.
+   * @param {number} index - Position of the hero in `HEROES`.
    */
   select(index) {
     if (index === this.selected) return;
@@ -74,8 +74,8 @@ export default class HeroScreen {
   }
 
   /**
-   * Wechselt zum anderen Helden.
-   * @param {number} step - Schrittweite: `-1` nach links, `1` nach rechts.
+   * Switches to the other hero.
+   * @param {number} step - Step: `-1` to the left, `1` to the right.
    */
   move(step) {
     const count = this.cards.length;
@@ -83,10 +83,10 @@ export default class HeroScreen {
   }
 
   /**
-   * Wählt mit einem Klick links oder rechts einen Helden.
-   * @param {number} x - X-Position des Klicks.
-   * @param {number} y - Y-Position des Klicks.
-   * @returns {boolean} `true`, wenn der Knopf zum Bestätigen getroffen wurde.
+   * Selects a hero with a click on the left or right.
+   * @param {number} x - X position of the click.
+   * @param {number} y - Y position of the click.
+   * @returns {boolean} `true` if the button to confirm was hit.
    */
   click(x, y) {
     if (this.button.contains(x, y)) return true;
@@ -96,8 +96,8 @@ export default class HeroScreen {
   }
 
   /**
-   * Aktualisiert die Karte des gewählten Helden und beide Figuren.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Updates the card of the chosen hero and both figures.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.cards[this.selected].update(delta);
@@ -107,8 +107,8 @@ export default class HeroScreen {
   }
 
   /**
-   * Zeichnet Hintergrund, Figuren, Karte und die festen Teile.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws background, figures, card and the fixed parts.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     this.background.draw(ctx);
@@ -120,9 +120,9 @@ export default class HeroScreen {
   }
 
   /**
-   * Zeichnet eine Figur, die nicht gewählte blasser.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
-   * @param {number} index - Stelle der Figur.
+   * Draws a figure, the one not chosen paler.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
+   * @param {number} index - Position of the figure.
    */
   drawFigure(ctx, index) {
     ctx.save();

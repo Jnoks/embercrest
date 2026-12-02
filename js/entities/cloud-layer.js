@@ -2,13 +2,12 @@ import BackgroundLayer from "./background-layer.js";
 
 export default class CloudLayer extends BackgroundLayer {
   /**
-   * Erstellt eine Wolken-Ebene, die von selbst nach links zieht.
-   * @param {number} x - Linke Kante in Pixeln.
-   * @param {number} y - Obere Kante in Pixeln.
-   * @param {string} imagePath - Pfad der Bilddatei.
-   * @param {number} parallax - Anteil der Kamerabewegung, den die Ebene
-   *   mitmacht.
-   * @param {number} speed - Tempo der Wolken in Pixeln pro Sekunde.
+   * Creates a cloud layer that drifts to the left by itself.
+   * @param {number} x - Left edge in pixels.
+   * @param {number} y - Top edge in pixels.
+   * @param {string} imagePath - Path of the image file.
+   * @param {number} parallax - Share of the camera movement the layer follows.
+   * @param {number} speed - Speed of the clouds in pixels per second.
    */
   constructor(x, y, imagePath, parallax, speed) {
     super(x, y, imagePath, parallax);
@@ -16,8 +15,8 @@ export default class CloudLayer extends BackgroundLayer {
   }
 
   /**
-   * Lässt die Wolken nach links ziehen.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Lets the clouds drift to the left.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.x -= this.speed * delta;

@@ -13,9 +13,9 @@ const STAR_HEIGHT = 40;
 
 export default class Checkpoint extends MovableObject {
   /**
-   * Erstellt einen Kontrollpunkt, der zuerst nicht aktiv ist.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Fußlinie.
+   * Creates a checkpoint that is not active at first.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the foot line.
    */
   constructor(centerX, y) {
     super(centerX - SIGN_SIZE / 2, y, SIGN_SIZE, SIGN_SIZE);
@@ -26,8 +26,8 @@ export default class Checkpoint extends MovableObject {
   }
 
   /**
-   * Schaltet den Kontrollpunkt um und zeigt das passende Schild.
-   * @param {boolean} active - `true`, wenn die Figur hier neu startet.
+   * Switches the checkpoint and shows the matching sign.
+   * @param {boolean} active - `true` if the hero restarts here.
    */
   setActive(active) {
     this.active = active;
@@ -36,8 +36,8 @@ export default class Checkpoint extends MovableObject {
   }
 
   /**
-   * Erstellt den Stern, der beim Aktivieren aufblitzt.
-   * @returns {Effect} Der Effekt über dem Schild.
+   * Creates the star that flashes on activation.
+   * @returns {Effect} The effect above the sign.
    */
   createEffect() {
     const centerY = this.y - STAR_HEIGHT;

@@ -2,11 +2,11 @@ import { loader } from "../loader.js";
 
 export default class DrawableObject {
   /**
-   * Erstellt ein Objekt, das ein Bild an einer Position zeichnet.
-   * @param {number} x - Linke Kante in Pixeln.
-   * @param {number} y - Y-Position: die Oberkante, bei Figuren die Fußlinie.
-   * @param {number} width - Breite in Pixeln.
-   * @param {number} height - Höhe in Pixeln.
+   * Creates an object that draws an image at a position.
+   * @param {number} x - Left edge in pixels.
+   * @param {number} y - Y position: the top edge, for figures the foot line.
+   * @param {number} width - Width in pixels.
+   * @param {number} height - Height in pixels.
    */
   constructor(x, y, width, height) {
     this.img = null;
@@ -23,16 +23,16 @@ export default class DrawableObject {
   }
 
   /**
-   * Lädt ein einzelnes Bild für das Objekt.
-   * @param {string} path - Pfad der Bilddatei.
+   * Loads a single image for the object.
+   * @param {string} path - Path of the image file.
    */
   loadImage(path) {
     this.img = loader.createImage(path);
   }
 
   /**
-   * Wechselt die Animation und beginnt sie von vorn.
-   * @param {Object} animation - Die neue Animation.
+   * Switches the animation and starts it from the beginning.
+   * @param {Object} animation - The new animation.
    */
   setAnimation(animation) {
     if (this.currentAnimation === animation) return;
@@ -43,8 +43,8 @@ export default class DrawableObject {
   }
 
   /**
-   * Schaltet nach Ablauf der Frame-Dauer zum nächsten Frame.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Switches to the next frame once the frame duration has passed.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   animate(delta) {
     if (this.isAnimationFinished()) return;
@@ -60,8 +60,8 @@ export default class DrawableObject {
   }
 
   /**
-   * Prüft, ob eine Animation ohne Schleife ihr letztes Frame erreicht hat.
-   * @returns {boolean} `true`, wenn die Animation am Ende steht.
+   * Checks whether an animation without a loop has reached its last frame.
+   * @returns {boolean} `true` if the animation is at its end.
    */
   isAnimationFinished() {
     const lastIndex = this.currentAnimation.frames.length - 1;
@@ -69,8 +69,8 @@ export default class DrawableObject {
   }
 
   /**
-   * Gibt den leeren Rand der aktuellen Animation zurück.
-   * @returns {number} Rand in Pixeln, ohne Animation 0.
+   * Returns the empty margin of the current animation.
+   * @returns {number} Margin in pixels, 0 without an animation.
    */
   framePadding() {
     if (!this.currentAnimation) return 0;
@@ -78,8 +78,8 @@ export default class DrawableObject {
   }
 
   /**
-   * Zeichnet das Objekt an seiner Position.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the object at its position.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     this.drawAt(ctx, this.x);
@@ -105,8 +105,8 @@ export default class DrawableObject {
   }
 
   /**
-   * Spiegelt die Zeichnung um die Mitte der Figur.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Mirrors the drawing around the centre of the figure.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   mirror(ctx) {
     ctx.translate(2 * this.anchorX, 0);
@@ -114,8 +114,8 @@ export default class DrawableObject {
   }
 
   /**
-   * Bleibt leer, Unterklassen bewegen sich hier.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Does nothing here. Subclasses move in this method.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {}
 }

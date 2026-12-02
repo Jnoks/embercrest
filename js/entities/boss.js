@@ -34,9 +34,9 @@ const RAGE_EFFECTS = [
 
 export default class Boss extends Enemy {
   /**
-   * Erstellt den Boss Hob.
-   * @param {number} x - Linke Kante in Pixeln.
-   * @param {number} y - Y-Position der Fußlinie.
+   * Creates the boss Hob.
+   * @param {number} x - Left edge in pixels.
+   * @param {number} y - Y position of the foot line.
    */
   constructor(x, y) {
     super(x, y, 256, 256);
@@ -49,7 +49,7 @@ export default class Boss extends Enemy {
     this.setAnimation(this.animations.idle);
   }
 
-  /** Setzt Anker, Hitbox und Blickrichtung. */
+  /** Sets anchor, hitbox and facing direction. */
   setBody() {
     this.anchorY = 207;
     this.anchorX = 99;
@@ -58,7 +58,7 @@ export default class Boss extends Enemy {
     this.facingLeft = true;
   }
 
-  /** Setzt Leben, Tempo, Schaden und Reichweiten der ersten Phase. */
+  /** Sets health, speed, damage and ranges of the first phase. */
   setStats() {
     this.maxHealth = 240;
     this.health = this.maxHealth;
@@ -72,7 +72,7 @@ export default class Boss extends Enemy {
     this.hurtDuration = 0.2;
   }
 
-  /** Setzt Zauber, Phase und Wutanfall auf den Anfang. */
+  /** Resets spells, phase and rage to the start. */
   setSpells() {
     this.castTimer = 0;
     this.spellTimer = 0;
@@ -87,8 +87,8 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Lädt alle Animationen des Bosses.
-   * @returns {Object} Die Animationen, abgelegt unter ihrem Namen.
+   * Loads all animations of the boss.
+   * @returns {Object} The animations, stored under their names.
    */
   createAnimations() {
     return {
@@ -106,8 +106,8 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Wählt zwischen Wutanfall, Zaubern und normalem Verhalten.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Chooses between rage, casting and normal behaviour.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     if (this.isRaging()) this.rage(delta);
@@ -116,8 +116,8 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Spielt den Wutanfall ab.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Plays the rage animation.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   rage(delta) {
     this.updateTimers(delta);
@@ -126,8 +126,8 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Spielt die Zauber-Animation ab und löst den Zauber aus.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Plays the cast animation and releases the spell.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   cast(delta) {
     this.updateTimers(delta);
@@ -137,8 +137,8 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Zählt zusätzlich die Timer für Zauber und Wutanfall herunter.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Also counts down the timers for spells and rage.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   updateTimers(delta) {
     super.updateTimers(delta);
@@ -148,24 +148,24 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Prüft, ob der Boss gerade tobt.
-   * @returns {boolean} `true`, solange der Wutanfall läuft.
+   * Checks whether the boss is raging right now.
+   * @returns {boolean} `true` while the rage is running.
    */
   isRaging() {
     return this.rageTimer > 0;
   }
 
   /**
-   * Prüft, ob der Boss gerade zaubert.
-   * @returns {boolean} `true`, solange die Zauber-Animation läuft.
+   * Checks whether the boss is casting right now.
+   * @returns {boolean} `true` while the cast animation is running.
    */
   isCasting() {
     return this.castTimer > 0;
   }
 
   /**
-   * Zieht Leben ab und startet an den Schwellen die nächste Phase.
-   * @param {number} amount - Höhe des Schadens.
+   * Subtracts health and starts the next phase at the thresholds.
+   * @param {number} amount - Amount of damage.
    */
   takeDamage(amount) {
     if (this.isRaging()) return;
@@ -175,14 +175,14 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Berechnet, bei wie viel Leben die nächste Phase beginnt.
-   * @returns {number} Die Schwelle des Lebens.
+   * Calculates at how much health the next phase begins.
+   * @returns {number} The health threshold.
    */
   nextPhaseAt() {
     return (this.maxHealth * (PHASES - this.phase)) / PHASES;
   }
 
-  /** Wechselt in die nächste Phase und startet den Wutanfall. */
+  /** Switches to the next phase and starts the rage. */
   startRage() {
     if (this.isDead()) return;
     this.phase += 1;
@@ -196,7 +196,7 @@ export default class Boss extends Enemy {
     sound.play("roar");
   }
 
-  /** Stellt Tempo und cooldowns der aktuellen Phase ein. */
+  /** Sets speed and cooldowns of the current phase. */
   applyPhase() {
     this.attackCooldown = ATTACK_COOLDOWNS[this.phase - 1];
     this.spellCooldown = SPELL_COOLDOWNS[this.phase - 1];
@@ -206,8 +206,8 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Erstellt den Effekt, der den Wutanfall begleitet.
-   * @returns {Effect} Der Effekt über dem Boss.
+   * Creates the effect that goes with the rage.
+   * @returns {Effect} The effect above the boss.
    */
   createRageEffect() {
     const centerY = this.y - RAGE_HEIGHTS[this.phase - 1];
@@ -216,8 +216,8 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Gibt den neuen Effekt heraus und leert die Vormerkung.
-   * @returns {Effect|null} Der Effekt oder `null`.
+   * Hands out the new effect and clears the stored one.
+   * @returns {Effect|null} The effect or `null`.
    */
   takeEffect() {
     const effect = this.pendingEffect;
@@ -225,7 +225,7 @@ export default class Boss extends Enemy {
     return effect;
   }
 
-  /** Dreht den Boss zur Figur und beginnt einen Zauber. */
+  /** Turns the boss towards the hero and begins a spell. */
   startCast() {
     this.facingLeft = this.targetX < this.centerX();
     this.chooseSpell();
@@ -235,7 +235,7 @@ export default class Boss extends Enemy {
     this.shout();
   }
 
-  /** Wählt reihum einen der Zauber, die der Boss in dieser Phase kennt. */
+  /** Picks in turn one of the spells the boss knows in this phase. */
   chooseSpell() {
     const known = Math.min(this.phase, SPELLS.length);
     this.spellName = SPELLS[this.spellCount % known];
@@ -243,9 +243,9 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Prüft, ob der Boss zaubern kann.
-   * @returns {boolean} `true`, wenn der cooldown um ist und die Figur weit
-   *   genug weg steht.
+   * Checks whether the boss can cast.
+   * @returns {boolean} `true` if the cooldown is over and the hero is far
+   *   enough away.
    */
   canCast() {
     const distance = Math.abs(this.targetX - this.centerX());
@@ -255,8 +255,8 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Zaubert aus der Ferne, sonst läuft der Boss auf die Figur zu.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Casts from a distance, otherwise the boss walks towards the hero.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   chase(delta) {
     if (this.canCast()) this.startCast();
@@ -264,9 +264,9 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Prüft, ob die Zauber-Animation das Frame erreicht hat, in dem der Zauber
-   * losfliegt.
-   * @returns {boolean} `true` im Frame des Zaubers.
+   * Checks whether the cast animation has reached the frame in which the spell
+   * flies off.
+   * @returns {boolean} `true` in the frame of the spell.
    */
   isReleasing() {
     return (
@@ -275,7 +275,7 @@ export default class Boss extends Enemy {
     );
   }
 
-  /** Erstellt den geladenen Zauber im passenden Frame. */
+  /** Creates the prepared spell in the matching frame. */
   releaseSpell() {
     if (!this.spellLoaded || !this.isReleasing()) return;
     this.pendingSpell = this.createSpell();
@@ -283,8 +283,8 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Erstellt den gewählten Zauber.
-   * @returns {Object} Blitz, Feuerball oder Eissplitter.
+   * Creates the chosen spell.
+   * @returns {Object} Lightning, fireball or ice shard.
    */
   createSpell() {
     if (this.spellName === "lightning") return this.createLightning();
@@ -293,16 +293,16 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Erstellt einen Blitz an der Stelle der Figur.
-   * @returns {Lightning} Der Blitz.
+   * Creates a lightning strike at the hero's position.
+   * @returns {Lightning} The lightning.
    */
   createLightning() {
     return new Lightning(this.targetX, this.y);
   }
 
   /**
-   * Erstellt einen Feuerball vor dem Boss, der auf die Figur zielt.
-   * @returns {Fireball} Der Feuerball.
+   * Creates a fireball in front of the boss that aims at the hero.
+   * @returns {Fireball} The fireball.
    */
   createFireball() {
     const x = this.frontX(FLAME_REACH);
@@ -312,8 +312,8 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Erstellt einen Eissplitter an der Hand, der auf die Figur zielt.
-   * @returns {IceShard} Der Eissplitter.
+   * Creates an ice shard at the hand that aims at the hero.
+   * @returns {IceShard} The ice shard.
    */
   createShard() {
     const x = this.frontX(HAND_REACH);
@@ -323,9 +323,9 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Berechnet einen Punkt vor dem Boss.
-   * @param {number} reach - Abstand von der Mitte in Pixeln.
-   * @returns {number} X-Position in Blickrichtung.
+   * Calculates a point in front of the boss.
+   * @param {number} reach - Distance from the centre in pixels.
+   * @returns {number} X position in the facing direction.
    */
   frontX(reach) {
     if (this.facingLeft) return this.centerX() - reach;
@@ -333,14 +333,14 @@ export default class Boss extends Enemy {
   }
 
   /**
-   * Bleibt leer, das Leben des Bosses zeigt der Balken im HUD.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Does nothing. The health of the boss is shown by the bar in the HUD.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   drawHealth(ctx) {}
 
   /**
-   * Gibt nach dem Tod einmal den Ember Shard des Bosses heraus.
-   * @returns {EmberShard|null} Der Shard oder `null`.
+   * Hands out the boss's Ember Shard once after its death.
+   * @returns {EmberShard|null} The shard or `null`.
    */
   takeLoot() {
     if (!this.isGone() || this.lootTaken) return null;

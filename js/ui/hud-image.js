@@ -2,12 +2,12 @@ import DrawableObject from "../entities/drawable-object.js";
 
 export default class HudImage extends DrawableObject {
   /**
-   * Erstellt ein Bild an einer festen Stelle im Canvas.
-   * @param {number} x - Linke Kante in Pixeln.
-   * @param {number} y - Obere Kante in Pixeln.
-   * @param {number} width - Breite in Pixeln.
-   * @param {number} height - Höhe in Pixeln.
-   * @param {string} imagePath - Pfad der Bilddatei.
+   * Creates an image at a fixed place in the canvas.
+   * @param {number} x - Left edge in pixels.
+   * @param {number} y - Top edge in pixels.
+   * @param {number} width - Width in pixels.
+   * @param {number} height - Height in pixels.
+   * @param {string} imagePath - Path of the image file.
    */
   constructor(x, y, width, height, imagePath) {
     super(x, y, width, height);
@@ -15,10 +15,10 @@ export default class HudImage extends DrawableObject {
   }
 
   /**
-   * Prüft, ob ein Punkt im Bild liegt.
-   * @param {number} x - X-Position des Punkts.
-   * @param {number} y - Y-Position des Punkts.
-   * @returns {boolean} `true`, wenn der Punkt im Bild liegt.
+   * Checks whether a point lies inside the image.
+   * @param {number} x - X position of the point.
+   * @param {number} y - Y position of the point.
+   * @returns {boolean} `true` if the point lies inside the image.
    */
   contains(x, y) {
     const inside = x >= this.x && x <= this.x + this.width;

@@ -13,8 +13,8 @@ const DIM_COLOR = "rgba(0, 0, 0, 0.35)";
 
 export default class StartScreen extends Menu {
   /**
-   * Erstellt den Startbildschirm mit Titel, Figuren, Knöpfen und Schaltern.
-   * @param {boolean} hasSave - `true`, wenn es einen Speicherstand gibt.
+   * Creates the start screen with title, figures, buttons and toggles.
+   * @param {boolean} hasSave - `true` if there is a save.
    */
   constructor(hasSave) {
     super();
@@ -31,8 +31,8 @@ export default class StartScreen extends Menu {
   }
 
   /**
-   * Animiert die beiden Figuren und hält die Schalter aktuell.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Animates the two figures and keeps the toggles up to date.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.mage.update(delta);
@@ -41,8 +41,8 @@ export default class StartScreen extends Menu {
   }
 
   /**
-   * Zeichnet Hintergrund, Figuren, Titel und Knöpfe.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws background, figures, title and buttons.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     this.background.draw(ctx);

@@ -11,10 +11,10 @@ const RING_ANIMATIONS = {
 
 export default class FireRing extends Projectile {
   /**
-   * Erstellt einen Feuerring des Beholder und spielt den Ton dazu.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Unterkante der Hitbox.
-   * @param {boolean} facingLeft - `true`, wenn er nach links fliegt.
+   * Creates a fire ring of the beholder and plays the sound for it.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the bottom edge of the hitbox.
+   * @param {boolean} facingLeft - `true` if it flies to the left.
    */
   constructor(centerX, y, facingLeft) {
     super(centerX, y, RING_SIZE, RING_SIZE, facingLeft);
@@ -30,9 +30,9 @@ export default class FireRing extends Projectile {
   }
 
   /**
-   * Richtet den Feuerring in gerader Linie auf einen Punkt aus.
-   * @param {number} x - X-Position des Ziels.
-   * @param {number} y - Y-Position des Ziels.
+   * Aims the fire ring at a point in a straight line.
+   * @param {number} x - X position of the target.
+   * @param {number} y - Y position of the target.
    */
   aimAt(x, y) {
     const distanceX = x - this.centerX();

@@ -6,10 +6,10 @@ const DIM_COLOR = "rgba(0, 0, 0, 0.6)";
 
 export default class Overlay extends Menu {
   /**
-   * Erstellt ein Overlay mit Titel, Text und Knöpfen.
-   * @param {string} title - Der Titel.
-   * @param {string} message - Der Text unter dem Titel.
-   * @param {string[]} choices - Schlüssel der Knöpfe.
+   * Creates an overlay with title, text and buttons.
+   * @param {string} title - The title.
+   * @param {string} message - The text below the title.
+   * @param {string[]} choices - Keys of the buttons.
    */
   constructor(title, message, choices) {
     super();
@@ -21,14 +21,14 @@ export default class Overlay extends Menu {
   }
 
   /**
-   * Bleibt leer, weil sich im Overlay nichts bewegt.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Does nothing, because nothing moves in the overlay.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {}
 
   /**
-   * Dunkelt das Spiel ab und zeichnet Titel, Text und Knöpfe.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Darkens the game and draws title, text and buttons.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     ctx.fillStyle = DIM_COLOR;

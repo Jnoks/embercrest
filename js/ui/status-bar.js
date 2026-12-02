@@ -4,13 +4,13 @@ const LABEL_FONT = "8px Silkscreen, monospace";
 
 export default class StatusBar extends HudImage {
   /**
-   * Erstellt einen Balken, dessen Füllung mit dem Wert wächst.
-   * @param {number} x - Linke Kante der Füllung.
-   * @param {number} y - Obere Kante der Füllung.
-   * @param {number} width - Breite der vollen Füllung.
-   * @param {number} height - Höhe der Füllung.
-   * @param {string} imagePath - Pfad zum Bild der Füllung.
-   * @param {string} name - Name, der im Balken steht.
+   * Creates a bar whose fill grows with the value.
+   * @param {number} x - Left edge of the fill.
+   * @param {number} y - Top edge of the fill.
+   * @param {number} width - Width of the full fill.
+   * @param {number} height - Height of the fill.
+   * @param {string} imagePath - Path to the image of the fill.
+   * @param {string} name - Name that is written in the bar.
    */
   constructor(x, y, width, height, imagePath, name) {
     super(x, y, width, height, imagePath);
@@ -20,9 +20,9 @@ export default class StatusBar extends HudImage {
   }
 
   /**
-   * Passt Breite und Beschriftung an einen Wert an.
-   * @param {number} value - Der aktuelle Wert.
-   * @param {number} max - Der höchste Wert.
+   * Adjusts width and label to a value.
+   * @param {number} value - The current value.
+   * @param {number} max - The highest value.
    */
   setValue(value, max) {
     this.width = Math.round((this.fullWidth * value) / max);
@@ -30,8 +30,8 @@ export default class StatusBar extends HudImage {
   }
 
   /**
-   * Zeichnet die Füllung und mittig Name und Wert.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the fill and, centred, name and value.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     super.draw(ctx);

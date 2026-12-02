@@ -7,7 +7,7 @@ const DRIFT_SPEED = 80;
 const STOP_TIME = 2;
 
 export default class Rain {
-  /** Erstellt den Regen mit zufällig verteilten Tropfen. */
+  /** Creates the rain with randomly placed drops. */
   constructor() {
     this.amount = 1;
     this.stopping = false;
@@ -18,8 +18,8 @@ export default class Rain {
   }
 
   /**
-   * Erstellt einen Tropfen an einer zufälligen Stelle.
-   * @returns {Object} Der Tropfen mit `x`, `y` und `length`.
+   * Creates a drop at a random place.
+   * @returns {Object} The drop with `x`, `y` and `length`.
    */
   createDrop() {
     return {
@@ -29,14 +29,14 @@ export default class Rain {
     };
   }
 
-  /** Lässt den Regen langsam aufhören. */
+  /** Lets the rain stop slowly. */
   stop() {
     this.stopping = true;
   }
 
   /**
-   * Dünnt den Regen aus, wenn er aufhört, und bewegt alle Tropfen.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Thins out the rain when it stops, and moves all drops.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.thinOut(delta);
@@ -46,8 +46,8 @@ export default class Rain {
   }
 
   /**
-   * Verringert die Menge des Regens, sobald er aufhören soll.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Reduces the amount of rain once it is supposed to stop.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   thinOut(delta) {
     if (!this.stopping) return;
@@ -55,9 +55,9 @@ export default class Rain {
   }
 
   /**
-   * Lässt einen Tropfen schräg fallen und setzt ihn am Rand wieder ein.
-   * @param {Object} drop - Der Tropfen.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Lets a drop fall at an angle and puts it back in at the edge.
+   * @param {Object} drop - The drop.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   moveDrop(drop, delta) {
     drop.y += FALL_SPEED * delta;
@@ -67,8 +67,8 @@ export default class Rain {
   }
 
   /**
-   * Zeichnet so viele Tropfen, wie es gerade regnet.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the number of drops that matches the current amount of rain.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     const visible = this.drops.length * this.amount;
@@ -79,9 +79,9 @@ export default class Rain {
   }
 
   /**
-   * Zeichnet einen Tropfen als zwei versetzte Striche.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
-   * @param {Object} drop - Der Tropfen.
+   * Draws a drop as two offset strokes.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
+   * @param {Object} drop - The drop.
    */
   drawDrop(ctx, drop) {
     const x = Math.round(drop.x);

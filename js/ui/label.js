@@ -4,13 +4,13 @@ const FONT = "Silkscreen, monospace";
 
 export default class Label {
   /**
-   * Erstellt einen Text mit Schatten, der um einen Punkt zentriert ist.
-   * @param {string} text - Der Text.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} centerY - Y-Position der Mitte.
-   * @param {number} size - Schriftgröße in Pixeln.
-   * @param {string} color - Farbe der Schrift.
-   * @param {string} shadowColor - Farbe des Schattens.
+   * Creates a text with a shadow that is centred around a point.
+   * @param {string} text - The text.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} centerY - Y position of the centre.
+   * @param {number} size - Font size in pixels.
+   * @param {string} color - Colour of the font.
+   * @param {string} shadowColor - Colour of the shadow.
    */
   constructor(text, centerX, centerY, size, color, shadowColor) {
     this.text = text;
@@ -23,8 +23,8 @@ export default class Label {
   }
 
   /**
-   * Zeichnet erst den Schatten und dann den Text.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the shadow first and then the text.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     const pixel = this.size / 8;

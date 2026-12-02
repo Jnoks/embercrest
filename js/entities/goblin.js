@@ -7,10 +7,10 @@ const GOBLIN_SIZE = 128;
 
 export default class Goblin extends Enemy {
   /**
-   * Erstellt einen Goblin.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Fußlinie.
-   * @param {string} [path] - Ordner der Bilder.
+   * Creates a goblin.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the foot line.
+   * @param {string} [path] - Folder of the images.
    */
   constructor(centerX, y, path = GOBLIN_PATH) {
     super(centerX - GOBLIN_SIZE / 2, y, GOBLIN_SIZE, GOBLIN_SIZE);
@@ -24,7 +24,7 @@ export default class Goblin extends Enemy {
     this.frameTimer = -Math.random() * this.currentAnimation.cycleDuration();
   }
 
-  /** Setzt Anker, Hitbox und Blickrichtung. */
+  /** Sets anchor, hitbox and facing direction. */
   setBody() {
     this.anchorY = 89;
     this.hitboxWidth = 36;
@@ -32,7 +32,7 @@ export default class Goblin extends Enemy {
     this.facingLeft = true;
   }
 
-  /** Setzt Leben, Tempo, Schaden und Reichweiten. */
+  /** Sets health, speed, damage and ranges. */
   setStats() {
     this.maxHealth = 40;
     this.health = this.maxHealth;
@@ -47,9 +47,9 @@ export default class Goblin extends Enemy {
   }
 
   /**
-   * Lädt alle Animationen aus einem Ordner.
-   * @param {string} path - Ordner der Bilder.
-   * @returns {Object} Die Animationen, abgelegt unter ihrem Namen.
+   * Loads all animations from a folder.
+   * @param {string} path - Folder of the images.
+   * @returns {Object} The animations, stored under their names.
    */
   createAnimations(path) {
     const once = { loop: false };

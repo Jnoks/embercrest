@@ -152,11 +152,11 @@ Hitboxes are plain rectangles. Every frame the world moves the hero and then ask
 
 ```js
 /**
- * Sucht den Boden, auf dem eine fallende Box landet.
- * @param {Object} box - Die Box der Figur.
- * @param {number} lastBottom - Y-Position der Füße vor der Bewegung.
- * @returns {number|null} Y-Position des Bodens oder `null`, wenn keiner
- *   erreicht wird.
+ * Looks for the floor on which a falling box lands.
+ * @param {Object} box - The box of the figure.
+ * @param {number} lastBottom - Y position of the feet before the move.
+ * @returns {number|null} Y position of the floor, or `null` if none is
+ *   reached.
  */
 floorUnder(box, lastBottom) {
   const start = lastBottom - STEP - SURFACE - this.top;
@@ -168,8 +168,6 @@ floorUnder(box, lastBottom) {
   return null;
 }
 ```
-
-The comments are German because that is the language of my course. Names, commits and everything on screen are English.
 
 ### Enemies that see
 

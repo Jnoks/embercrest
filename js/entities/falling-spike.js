@@ -15,10 +15,10 @@ const SPIKE_ANIMATIONS = {
 
 export default class FallingSpike extends Trap {
   /**
-   * Erstellt einen Felsdorn, der an der Decke hängt.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} top - Y-Position der Decke.
-   * @param {number} floor - Y-Position des Bodens, auf dem er zerbricht.
+   * Creates a rock spike that hangs from the ceiling.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} top - Y position of the ceiling.
+   * @param {number} floor - Y position of the floor on which it breaks.
    */
   constructor(centerX, top, floor) {
     super(centerX - SPIKE_SIZE / 2, top + HANG_HEIGHT, SPIKE_SIZE, SPIKE_SIZE);
@@ -35,8 +35,8 @@ export default class FallingSpike extends Trap {
   }
 
   /**
-   * Lässt den Felsdorn wackeln, fallen oder zerbrechen.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Makes the rock spike shake, fall or break.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     if (this.isBroken()) this.crumble(delta);
@@ -45,8 +45,8 @@ export default class FallingSpike extends Trap {
   }
 
   /**
-   * Prüft, ob die Figur unter dem Felsdorn in Reichweite steht.
-   * @returns {boolean} `true`, wenn sie nah genug darunter ist.
+   * Checks whether the hero stands below the rock spike within range.
+   * @returns {boolean} `true` if the hero is close enough below it.
    */
   isTriggered() {
     const distance = Math.abs(this.targetX - this.centerX());
@@ -55,8 +55,8 @@ export default class FallingSpike extends Trap {
   }
 
   /**
-   * Lässt den Felsdorn kurz wackeln, bevor er fällt.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Makes the rock spike shake for a moment before it falls.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   shake(delta) {
     if (!this.loose) sound.play("crack");
@@ -66,8 +66,8 @@ export default class FallingSpike extends Trap {
   }
 
   /**
-   * Lässt den Felsdorn fallen und am Boden zerbrechen.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Makes the rock spike fall and break on the floor.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   fall(delta) {
     this.x = this.homeX;
@@ -80,8 +80,8 @@ export default class FallingSpike extends Trap {
   }
 
   /**
-   * Spielt das Zerbrechen ab und entfernt den Felsdorn am Ende.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Plays the breaking and removes the rock spike at the end.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   crumble(delta) {
     this.animate(delta);
@@ -89,16 +89,16 @@ export default class FallingSpike extends Trap {
   }
 
   /**
-   * Prüft, ob der Felsdorn schon am Boden zerbricht.
-   * @returns {boolean} `true`, solange die Break-Animation läuft.
+   * Checks whether the rock spike is already breaking on the floor.
+   * @returns {boolean} `true` while the break animation is running.
    */
   isBroken() {
     return this.currentAnimation === this.animations.break;
   }
 
   /**
-   * Prüft, ob der Felsdorn gerade fällt.
-   * @returns {boolean} `true`, solange er nach unten fällt.
+   * Checks whether the rock spike is falling right now.
+   * @returns {boolean} `true` while it is falling down.
    */
   isHitting() {
     return this.velocityY > 0;

@@ -8,7 +8,7 @@ const CENTER_X = 480;
 const DIM_COLOR = "rgba(0, 0, 0, 0.35)";
 
 export default class DifficultyMenu extends Menu {
-  /** Erstellt das Menü für die Wahl der Schwierigkeit. */
+  /** Creates the menu for choosing the difficulty. */
   constructor() {
     super();
     const title = UI_TEXT.chooseDifficulty;
@@ -20,14 +20,14 @@ export default class DifficultyMenu extends Menu {
   }
 
   /**
-   * Bleibt leer, weil sich im Menü nichts bewegt.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Does nothing, because nothing moves in the menu.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {}
 
   /**
-   * Zeichnet Hintergrund, Titel und Knöpfe.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws background, title and buttons.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     this.background.draw(ctx);

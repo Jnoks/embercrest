@@ -4,11 +4,11 @@ const PLANT_PATH = "./assets/images/forest/plants/";
 
 export default class Plant extends DrawableObject {
   /**
-   * Erstellt eine Pflanze der Landschaft.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Obere Kante in Pixeln.
-   * @param {Object} kind - Die Art mit Bildname und Maßen.
-   * @param {number} number - Nummer des Bildes dieser Art.
+   * Creates a plant of the landscape.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Top edge in pixels.
+   * @param {Object} kind - The kind with image name and size.
+   * @param {number} number - Number of the image of this kind.
    */
   constructor(centerX, y, kind, number) {
     super(centerX - kind.width / 2, y, kind.width, kind.height);

@@ -10,8 +10,8 @@ const ENERGY = {
 
 export default class Hud {
   /**
-   * Erstellt Porträt, Balken und Zähler für den gewählten Helden.
-   * @param {string} hero - Der Held: `mage` oder `knight`.
+   * Creates portrait, bars and counter for the chosen hero.
+   * @param {string} hero - The hero: `mage` or `knight`.
    */
   constructor(hero) {
     const energy = ENERGY[hero];
@@ -27,10 +27,10 @@ export default class Hud {
   }
 
   /**
-   * Erstellt die festen Bilder des HUD.
-   * @param {string} hero - Der Held, bestimmt das Porträt.
-   * @returns {HudImage[]} Hintergrund, Porträt, Rahmen und Rahmen des
-   *   Lebensbalkens.
+   * Creates the fixed images of the HUD.
+   * @param {string} hero - The hero, decides the portrait.
+   * @returns {HudImage[]} Background, portrait, frame and the frame of the
+   *   health bar.
    */
   createImages(hero) {
     return [
@@ -42,14 +42,14 @@ export default class Hud {
   }
 
   /**
-   * Erstellt einen Balken mit Füllung und Beschriftung.
-   * @param {number} x - Linke Kante der Füllung.
-   * @param {number} y - Obere Kante der Füllung.
-   * @param {number} width - Breite der vollen Füllung.
-   * @param {number} height - Höhe der Füllung.
-   * @param {string} name - Name der Füllung, Anfang des Dateinamens.
-   * @param {string} label - Beschriftung im Balken.
-   * @returns {StatusBar} Der fertige Balken.
+   * Creates a bar with fill and label.
+   * @param {number} x - Left edge of the fill.
+   * @param {number} y - Top edge of the fill.
+   * @param {number} width - Width of the full fill.
+   * @param {number} height - Height of the fill.
+   * @param {string} name - Name of the fill, start of the file name.
+   * @param {string} label - Label inside the bar.
+   * @returns {StatusBar} The finished bar.
    */
   createBar(x, y, width, height, name, label) {
     const path = HUD_PATH + name + "-fill.png";
@@ -57,10 +57,10 @@ export default class Hud {
   }
 
   /**
-   * Überträgt Leben, Energie, Boss und Quest in die Anzeige.
-   * @param {Object} character - Die Spielfigur.
-   * @param {Object} boss - Der Boss des Levels.
-   * @param {Object} quest - Die Quest mit dem Stand der Shards.
+   * Transfers health, energy, boss and quest to the display.
+   * @param {Object} character - The hero.
+   * @param {Object} boss - The boss of the level.
+   * @param {Object} quest - The quest with the state of the shards.
    */
   update(character, boss, quest) {
     this.healthBar.setValue(character.health, character.maxHealth);
@@ -72,8 +72,8 @@ export default class Hud {
   }
 
   /**
-   * Zeichnet das HUD.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the HUD.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     for (let i = 0; i < this.images.length; i++) {

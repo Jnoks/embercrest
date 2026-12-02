@@ -4,9 +4,9 @@ const PORTRAIT_PATH = "./assets/images/portraits/";
 
 export default class Quest {
   /**
-   * Erstellt die Quest mit ihren Dialogen und leerem Fortschritt.
-   * @param {Object} data - Die Daten der Quest aus der Welt.
-   * @param {Object} boss - Die Daten des Bosses mit seinen Texten.
+   * Creates the quest with its dialogs and empty progress.
+   * @param {Object} data - The data of the quest from the world.
+   * @param {Object} boss - The data of the boss including the texts.
    */
   constructor(data, boss) {
     this.createDialogs(data);
@@ -22,8 +22,8 @@ export default class Quest {
   }
 
   /**
-   * Erstellt die Dialoge des Auftraggebers.
-   * @param {Object} data - Die Daten der Quest.
+   * Creates the dialogs of the quest giver.
+   * @param {Object} data - The data of the quest.
    */
   createDialogs(data) {
     const portrait = PORTRAIT_PATH + data.portrait + ".png";
@@ -34,8 +34,8 @@ export default class Quest {
   }
 
   /**
-   * Erstellt die Dialoge des Bosses.
-   * @param {Object} boss - Die Daten des Bosses.
+   * Creates the dialogs of the boss.
+   * @param {Object} boss - The data of the boss.
    */
   createBossDialogs(boss) {
     const portrait = PORTRAIT_PATH + boss.portrait + ".png";
@@ -43,9 +43,7 @@ export default class Quest {
     this.bossDefeat = new DialogBox(boss.name, boss.defeat, portrait);
   }
 
-  /**
-   * Zeigt beim Gespräch das Angebot oder die Erinnerung und startet die Quest.
-   */
+  /** Shows the offer or the reminder when talking and starts the quest. */
   meet() {
     if (this.state === "new") this.pendingText = this.offer;
     else this.pendingText = this.reminder;
@@ -54,19 +52,19 @@ export default class Quest {
     this.changed = true;
   }
 
-  /** Zeigt einmal den Text des Bosses vor dem Kampf. */
+  /** Shows the text of the boss once before the fight. */
   faceBoss() {
     this.showOnce(this.bossIntro);
   }
 
-  /** Zeigt einmal den Text des Bosses nach seiner Niederlage. */
+  /** Shows the text of the boss once after the defeat. */
   beatBoss() {
     this.showOnce(this.bossDefeat);
   }
 
   /**
-   * Merkt einen Text zum Anzeigen vor, wenn er noch nicht gezeigt wurde.
-   * @param {Object} text - Das Textfenster.
+   * Stores a text to be shown if it has not been shown yet.
+   * @param {Object} text - The text box.
    */
   showOnce(text) {
     if (text.seen) return;
@@ -75,8 +73,8 @@ export default class Quest {
   }
 
   /**
-   * Zählt einen gesammelten Shard und merkt sich seine Stelle.
-   * @param {number} x - X-Position des Shards, dient als Kennung.
+   * Counts a collected shard and remembers its place.
+   * @param {number} x - X position of the shard, serves as its id.
    */
   collect(x) {
     this.shards += 1;
@@ -85,8 +83,8 @@ export default class Quest {
   }
 
   /**
-   * Speichert einen Kontrollpunkt als Startpunkt.
-   * @param {Object} spawn - Der Startpunkt mit `x` und `y`.
+   * Stores a checkpoint as the spawn point.
+   * @param {Object} spawn - The spawn point with `x` and `y`.
    */
   reach(spawn) {
     this.spawn = spawn;
@@ -94,16 +92,16 @@ export default class Quest {
   }
 
   /**
-   * Gibt den Fortschritt für den Speicherstand zurück.
-   * @returns {Object} Gesammelte Shards, Startpunkt und Zustand der Quest.
+   * Returns the progress for the save.
+   * @returns {Object} Collected shards, spawn point and state of the quest.
    */
   progress() {
     return { found: this.found, spawn: this.spawn, state: this.state };
   }
 
   /**
-   * Übernimmt den Fortschritt aus einem Speicherstand.
-   * @param {Object} progress - Der gespeicherte Fortschritt.
+   * Restores the progress from a save.
+   * @param {Object} progress - The saved progress.
    */
   resume(progress) {
     this.found = progress.found;
@@ -112,29 +110,29 @@ export default class Quest {
   }
 
   /**
-   * Prüft, ob alle Shards gesammelt sind.
-   * @returns {boolean} `true`, wenn die Anzahl erreicht ist.
+   * Checks whether all shards are collected.
+   * @returns {boolean} `true` if the amount is reached.
    */
   isComplete() {
     return this.shards === this.amount;
   }
 
-  /** Gibt die Shards ab und schließt die Quest ab. */
+  /** Hands over the shards and completes the quest. */
   deliver() {
     this.shards = 0;
     this.state = "done";
     this.showOnce(this.complete);
   }
 
-  /** Setzt die Shards zurück und öffnet eine abgeschlossene Quest wieder. */
+  /** Resets the shards and reopens a completed quest. */
   restart() {
     this.shards = 0;
     if (this.state === "done") this.state = "running";
   }
 
   /**
-   * Gibt den vorgemerkten Text heraus und leert die Vormerkung.
-   * @returns {Object|null} Das Textfenster oder `null`.
+   * Hands out the stored text and clears it.
+   * @returns {Object|null} The text box or `null`.
    */
   takeText() {
     const text = this.pendingText;

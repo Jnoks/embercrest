@@ -11,9 +11,9 @@ const MOUTH_HEIGHT = 10;
 
 export default class Spider extends Enemy {
   /**
-   * Erstellt eine Spinne.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Fußlinie.
+   * Creates a spider.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the foot line.
    */
   constructor(centerX, y) {
     super(centerX - SPIDER_SIZE / 2, y, SPIDER_SIZE, SPIDER_SIZE);
@@ -26,7 +26,7 @@ export default class Spider extends Enemy {
     this.setAnimation(this.animations.idle);
   }
 
-  /** Setzt Anker, Hitbox und Blickrichtung. */
+  /** Sets anchor, hitbox and facing direction. */
   setBody() {
     this.anchorY = 87;
     this.hitboxWidth = 50;
@@ -34,7 +34,7 @@ export default class Spider extends Enemy {
     this.facingLeft = true;
   }
 
-  /** Setzt Leben, Reichweiten und cooldowns. */
+  /** Sets health, ranges and cooldowns. */
   setStats() {
     this.maxHealth = 20;
     this.health = this.maxHealth;
@@ -47,8 +47,8 @@ export default class Spider extends Enemy {
   }
 
   /**
-   * Lädt alle Animationen der Spinne.
-   * @returns {Object} Die Animationen, abgelegt unter ihrem Namen.
+   * Loads all animations of the spider.
+   * @returns {Object} The animations, stored under their names.
    */
   createAnimations() {
     const once = { loop: false };
@@ -61,8 +61,8 @@ export default class Spider extends Enemy {
   }
 
   /**
-   * Dreht die Spinne zur Figur und spuckt ein Netz, statt zu laufen.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Turns the spider towards the hero and spits a web instead of walking.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   chase(delta) {
     if (this.seesTarget()) this.facingLeft = this.targetX < this.centerX();
@@ -71,9 +71,9 @@ export default class Spider extends Enemy {
   }
 
   /**
-   * Prüft, ob die Spinne ein Netz spucken kann.
-   * @returns {boolean} `true`, wenn sie die Figur auf ihrer Höhe sieht und der
-   *   cooldown um ist.
+   * Checks whether the spider can spit a web.
+   * @returns {boolean} `true` if it sees the hero at its height and the
+   *   cooldown is over.
    */
   canSpit() {
     const level = Math.abs(this.targetY - this.centerY()) < SPIT_HEIGHT;
@@ -81,8 +81,8 @@ export default class Spider extends Enemy {
   }
 
   /**
-   * Erstellt ein Netz am Maul der Spinne.
-   * @returns {Web} Das Netz in Blickrichtung.
+   * Creates a web at the mouth of the spider.
+   * @returns {Web} The web in the facing direction.
    */
   createShot() {
     let x = this.centerX() + MOUTH_REACH;

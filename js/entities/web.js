@@ -11,10 +11,10 @@ const WEB_ANIMATIONS = {
 
 export default class Web extends Projectile {
   /**
-   * Erstellt ein Netz der Spinne, das die Figur verlangsamt.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Y-Position der Unterkante der Hitbox.
-   * @param {boolean} facingLeft - `true`, wenn es nach links fliegt.
+   * Creates a web of the spider that slows the hero down.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Y position of the bottom edge of the hitbox.
+   * @param {boolean} facingLeft - `true` if it flies to the left.
    */
   constructor(centerX, y, facingLeft) {
     super(centerX, y, WEB_SIZE, WEB_SIZE, facingLeft);

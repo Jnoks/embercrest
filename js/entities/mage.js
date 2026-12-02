@@ -13,10 +13,10 @@ const DEATH = { loop: false, padding: 64 };
 
 export default class Mage extends Character {
   /**
-   * Erstellt den Mage mit Mana und seinen Animationen.
-   * @param {number} x - Linke Kante in Pixeln.
-   * @param {number} y - Y-Position der Fußlinie.
-   * @param {Object} keyboard - Die Eingaben von Tastatur und Touch.
+   * Creates the mage with mana and its animations.
+   * @param {number} x - Left edge in pixels.
+   * @param {number} y - Y position of the foot line.
+   * @param {Object} keyboard - The input from keyboard and touch.
    */
   constructor(x, y, keyboard) {
     super(x, y, keyboard);
@@ -30,8 +30,8 @@ export default class Mage extends Character {
   }
 
   /**
-   * Lädt alle Animationen des Mage.
-   * @returns {Object} Die Animationen, abgelegt unter ihrem Namen.
+   * Loads all animations of the mage.
+   * @returns {Object} The animations, stored under their names.
    */
   createAnimations() {
     return {
@@ -46,15 +46,15 @@ export default class Mage extends Character {
   }
 
   /**
-   * Aktualisiert die Figur und löst den Zauber im passenden Frame aus.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Updates the hero and releases the bolt in the matching frame.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     super.update(delta);
     this.releaseBolt();
   }
 
-  /** Startet einen Zauber, wenn cooldown und Mana es erlauben. */
+  /** Starts a bolt when cooldown and mana allow it. */
   attack() {
     if (this.isOnCooldown() || this.energy < SPELL_COST) return;
     this.energy -= SPELL_COST;
@@ -64,9 +64,9 @@ export default class Mage extends Character {
   }
 
   /**
-   * Prüft, ob die Attack-Animation das Frame erreicht hat, in dem der Zauber
-   * losfliegt.
-   * @returns {boolean} `true` im Frame des Stabschwungs.
+   * Checks whether the attack animation has reached the frame in which the bolt
+   * flies off.
+   * @returns {boolean} `true` in the frame of the staff swing.
    */
   isReleasing() {
     return (
@@ -75,7 +75,7 @@ export default class Mage extends Character {
     );
   }
 
-  /** Erstellt den geladenen Zauber, sobald der Stab schwingt. */
+  /** Creates the prepared bolt as soon as the staff swings. */
   releaseBolt() {
     if (!this.boltLoaded || !this.isReleasing()) return;
     this.pendingBolt = this.createBolt();
@@ -83,8 +83,8 @@ export default class Mage extends Character {
   }
 
   /**
-   * Erstellt einen Zauber an der Spitze des Stabs.
-   * @returns {Bolt} Der Zauber in Blickrichtung.
+   * Creates a bolt at the tip of the staff.
+   * @returns {Bolt} The bolt in the facing direction.
    */
   createBolt() {
     let reach = STAFF_REACH;
@@ -97,8 +97,8 @@ export default class Mage extends Character {
   }
 
   /**
-   * Gibt den neuen Zauber heraus und leert die Vormerkung.
-   * @returns {Bolt|null} Der Zauber oder `null`.
+   * Hands out the new bolt and clears the stored one.
+   * @returns {Bolt|null} The bolt or `null`.
    */
   takeBolt() {
     const bolt = this.pendingBolt;

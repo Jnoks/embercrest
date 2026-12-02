@@ -7,9 +7,9 @@ const HEART_ANIMATION = new SpriteAnimation(HEART_PATH, "spin", 10, 0.1);
 
 export default class Heart extends MovableObject {
   /**
-   * Erstellt ein Herz, das die Figur heilt.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} centerY - Y-Position der Mitte.
+   * Creates a heart that heals the hero.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} centerY - Y position of the centre.
    */
   constructor(centerX, centerY) {
     const bottom = centerY + HEART_SIZE / 2;
@@ -23,8 +23,8 @@ export default class Heart extends MovableObject {
   }
 
   /**
-   * Spielt die Animation ab.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Plays the animation.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.animate(delta);

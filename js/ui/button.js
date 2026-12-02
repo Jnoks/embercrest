@@ -9,10 +9,10 @@ const LIGHT_COLOR = "#ffc300";
 
 export default class Button extends HudImage {
   /**
-   * Erstellt einen Knopf mit Beschriftung.
-   * @param {number} centerX - X-Position der Mitte.
-   * @param {number} y - Obere Kante.
-   * @param {string} text - Die Beschriftung.
+   * Creates a button with a label.
+   * @param {number} centerX - X position of the centre.
+   * @param {number} y - Top edge.
+   * @param {string} text - The label.
    */
   constructor(centerX, y, text) {
     const x = centerX - BUTTON_WIDTH / 2;
@@ -25,8 +25,8 @@ export default class Button extends HudImage {
   }
 
   /**
-   * Zeichnet den Knopf gelb, wenn er ausgewählt ist, sonst braun.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the button yellow when it is selected, otherwise brown.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     if (this.selected) super.draw(ctx);

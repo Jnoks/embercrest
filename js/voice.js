@@ -12,7 +12,7 @@ const SPEAKERS = {
 };
 
 export default class Voice {
-  /** Ordnet allen gesprochenen Texten ihre Aufnahmen zu. */
+  /** Assigns all spoken texts their recordings. */
   constructor() {
     this.files = {};
     this.audio = null;
@@ -21,7 +21,7 @@ export default class Voice {
     this.addWorld(WORLDS[0]);
   }
 
-  /** Ordnet den Beschreibungen der Helden ihre Aufnahmen zu. */
+  /** Assigns the descriptions of the heroes their recordings. */
   addHeroes() {
     for (let i = 0; i < HEROES.length; i++) {
       this.addLines(HEROES[i].id, [HEROES[i].description]);
@@ -29,8 +29,8 @@ export default class Voice {
   }
 
   /**
-   * Ordnet allen Texten einer Welt ihre Aufnahmen zu.
-   * @param {Object} world - Die Daten der Welt aus `WORLDS`.
+   * Assigns all texts of a world their recordings.
+   * @param {Object} world - The data of the world from `WORLDS`.
    */
   addWorld(world) {
     this.addLines("arrival", world.arrival);
@@ -47,9 +47,9 @@ export default class Voice {
   }
 
   /**
-   * Ordnet den Seiten eines Textes nummerierte Aufnahmen zu.
-   * @param {string} name - Name des Textes, Anfang des Dateinamens.
-   * @param {string[]} pages - Die Seiten des Textes.
+   * Assigns the pages of a text numbered recordings.
+   * @param {string} name - Name of the text, start of the file name.
+   * @param {string[]} pages - The pages of the text.
    */
   addLines(name, pages) {
     for (let i = 0; i < pages.length; i++) {
@@ -58,10 +58,9 @@ export default class Voice {
   }
 
   /**
-   * Spricht einen Text mit seiner Aufnahme oder mit der Sprachausgabe des
-   * Browsers.
-   * @param {string} text - Der Text, der gesprochen wird.
-   * @param {string} speaker - Name der Figur, die spricht.
+   * Speaks a text with its recording or with the browser's speech synthesis.
+   * @param {string} text - The text that is spoken.
+   * @param {string} speaker - Name of the figure that speaks.
    */
   speak(text, speaker) {
     if (sound.muted) return;
@@ -70,8 +69,8 @@ export default class Voice {
   }
 
   /**
-   * Spielt eine Aufnahme ab und stoppt vorher die laufende.
-   * @param {string} file - Pfad der Audio-Datei.
+   * Plays a recording and stops the running one first.
+   * @param {string} file - Path of the audio file.
    */
   play(file) {
     this.stop();
@@ -81,9 +80,9 @@ export default class Voice {
   }
 
   /**
-   * Liest einen Text mit der Sprachausgabe des Browsers vor.
-   * @param {string} text - Der Text, der vorgelesen wird.
-   * @param {string} speaker - Name der Figur, bestimmt Tonhöhe und Tempo.
+   * Reads a text aloud with the browser's speech synthesis.
+   * @param {string} text - The text that is read aloud.
+   * @param {string} speaker - Name of the figure, decides pitch and speed.
    */
   read(text, speaker) {
     const settings = SPEAKERS[speaker] || NARRATOR;
@@ -94,7 +93,7 @@ export default class Voice {
     speechSynthesis.speak(utterance);
   }
 
-  /** Stoppt die Sprachausgabe und die laufende Aufnahme. */
+  /** Stops the speech synthesis and the running recording. */
   stop() {
     speechSynthesis.cancel();
     if (this.audio) this.audio.pause();

@@ -15,11 +15,11 @@ const BAR_COLOR = "#e0452f";
 
 export default class Enemy extends MovableObject {
   /**
-   * Erstellt einen Gegner mit Ziel, Angriff und Sprechblase.
-   * @param {number} x - Linke Kante in Pixeln.
-   * @param {number} y - Y-Position der Fußlinie.
-   * @param {number} width - Breite des Bildes in Pixeln.
-   * @param {number} height - Höhe des Bildes in Pixeln.
+   * Creates an enemy with target, attack and speech bubble.
+   * @param {number} x - Left edge in pixels.
+   * @param {number} y - Y position of the foot line.
+   * @param {number} width - Width of the image in pixels.
+   * @param {number} height - Height of the image in pixels.
    */
   constructor(x, y, width, height) {
     super(x, y, width, height);
@@ -32,7 +32,7 @@ export default class Enemy extends MovableObject {
     this.setSpeech();
   }
 
-  /** Setzt Ziel und Sichtweite auf den Anfang. */
+  /** Resets target and sight range to the start. */
   setTarget() {
     this.targetX = 0;
     this.targetY = 0;
@@ -41,7 +41,7 @@ export default class Enemy extends MovableObject {
     this.stopDistance = 0;
   }
 
-  /** Setzt die Werte für Nahkampf und Schüsse auf den Anfang. */
+  /** Resets the values for close combat and shots to the start. */
   setAttack() {
     this.pendingSpell = null;
     this.shotCooldown = 0;
@@ -52,7 +52,7 @@ export default class Enemy extends MovableObject {
     this.attackCooldown = 0;
   }
 
-  /** Setzt Rufe, Begrüßung und Sprechblase auf den Anfang. */
+  /** Resets shouts, greeting and speech bubble to the start. */
   setSpeech() {
     this.lines = [];
     this.greetings = [];
@@ -62,8 +62,8 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Begrenzt den Gegner auf seine Plattform.
-   * @param {Object} zone - Linke und rechte Kante der Plattform.
+   * Limits the enemy to its platform.
+   * @param {Object} zone - Left and right edge of the platform.
    */
   setZone(zone) {
     this.minX = zone.left + this.hitboxWidth / 2;
@@ -71,8 +71,8 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Wählt Animation und Verhalten nach dem Zustand des Gegners.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Picks animation and behaviour by the state of the enemy.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.updateTimers(delta);
@@ -90,8 +90,8 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Zählt die Timer herunter und aktualisiert die Sprechblase.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Counts down the timers and updates the speech bubble.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   updateTimers(delta) {
     super.updateTimers(delta);
@@ -99,23 +99,23 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Zieht Leben ab und macht den Gegner auf weite Sicht wachsam.
-   * @param {number} amount - Höhe des Schadens.
+   * Subtracts health and puts the enemy on alert with a wide sight range.
+   * @param {number} amount - Amount of damage.
    */
   takeDamage(amount) {
     super.takeDamage(amount);
     this.sightRange = ALERT_RANGE;
   }
 
-  /** Bricht den Angriff ab und lässt den Gegner kurz zurückzucken. */
+  /** Cancels the attack and makes the enemy flinch for a moment. */
   recoil() {
     this.hurtTimer = RECOIL_TIME;
     this.attackTimer = 0;
   }
 
   /**
-   * Prüft, ob die Figur in Sichtweite und nicht verdeckt ist.
-   * @returns {boolean} `true`, wenn der Gegner die Figur sieht.
+   * Checks whether the hero is within sight range and not hidden.
+   * @returns {boolean} `true` if the enemy sees the hero.
    */
   seesTarget() {
     if (this.targetHidden) return false;
@@ -123,8 +123,8 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Dreht den Gegner zur Figur und läuft auf sie zu.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Turns the enemy towards the hero and walks towards the hero.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   chase(delta) {
     const distance = this.targetX - this.centerX();
@@ -134,10 +134,11 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Prüft, ob der Gegner weiterlaufen darf.
-   * @param {number} distance - Abstand zur Figur in Pixeln, nach links negativ.
-   * @returns {boolean} `true`, wenn er die Figur sieht, nicht am Rand steht und
-   *   noch zu weit weg ist.
+   * Checks whether the enemy may keep walking.
+   * @param {number} distance - Distance to the hero in pixels, negative to the
+   *   left.
+   * @returns {boolean} `true` if it sees the hero, is not at the edge and is
+   *   still too far away.
    */
   canWalk(distance) {
     if (!this.seesTarget() || this.isAtEdge()) return false;
@@ -145,8 +146,8 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Prüft, ob der Gegner am Rand seiner Plattform steht.
-   * @returns {boolean} `true` am Rand in Blickrichtung.
+   * Checks whether the enemy stands at the edge of its platform.
+   * @returns {boolean} `true` at the edge in the facing direction.
    */
   isAtEdge() {
     if (this.facingLeft) return this.centerX() <= this.minX;
@@ -154,8 +155,8 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Läuft in Blickrichtung.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Walks in the facing direction.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   walk(delta) {
     this.setAnimation(this.animations.walk);
@@ -163,7 +164,7 @@ export default class Enemy extends MovableObject {
     else this.moveRight(delta);
   }
 
-  /** Startet einen Angriff, wenn der Gegner bereit ist. */
+  /** Starts an attack when the enemy is ready. */
   attack() {
     if (this.isOnCooldown() || this.isHurt() || this.isDead()) return;
     this.attackTimer = this.animations.attack.cycleDuration();
@@ -171,16 +172,15 @@ export default class Enemy extends MovableObject {
     this.shout();
   }
 
-  /** Ruft bei einem Angriff manchmal einen Spruch. */
+  /** Sometimes shouts a phrase during an attack. */
   shout() {
     if (this.lines.length === 0 || Math.random() > SHOUT_CHANCE) return;
     this.bubble.say(this.pick(this.lines));
   }
 
   /**
-   * Meldet einmal, dass der Gegner die Figur bemerkt hat.
-   * @returns {boolean} `true` beim ersten Sichtkontakt, wenn er etwas zu sagen
-   *   hat.
+   * Reports once that the enemy has noticed the hero.
+   * @returns {boolean} `true` on first sight, if it has something to say.
    */
   notices() {
     if (this.greeted || this.isDead() || !this.seesTarget()) return false;
@@ -189,10 +189,10 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Prüft, ob dieser Gegner einem anderen antworten kann.
-   * @param {Object} other - Der Gegner, der zuerst spricht.
-   * @returns {boolean} `true`, wenn er in der Nähe auf gleicher Höhe steht und
-   *   noch nichts gesagt hat.
+   * Checks whether this enemy can answer another one.
+   * @param {Object} other - The enemy that speaks first.
+   * @returns {boolean} `true` if it stands nearby at the same height and has
+   *   not said anything yet.
    */
   canAnswer(other) {
     if (this.greeted || this.isDead()) return false;
@@ -201,22 +201,22 @@ export default class Enemy extends MovableObject {
     return near && this.greetings.length > 0;
   }
 
-  /** Sagt eine zufällige Begrüßung. */
+  /** Says a random greeting. */
   greet() {
     this.bubble.say(this.pick(this.greetings));
   }
 
   /**
-   * Wählt zufällig einen Spruch aus.
-   * @param {string[][]} lines - Die Sprüche zur Auswahl, jeder als Liste von
-   *   Zeilen.
-   * @returns {string[]} Die Zeilen des gewählten Spruchs.
+   * Picks a phrase at random.
+   * @param {string[][]} lines - The phrases to choose from, each as a list of
+   *   lines.
+   * @returns {string[]} The lines of the chosen phrase.
    */
   pick(lines) {
     return lines[Math.floor(Math.random() * lines.length)];
   }
 
-  /** Startet einen Schuss, der im passenden Frame losfliegt. */
+  /** Starts a shot that flies off in the matching frame. */
   shoot() {
     this.attackTimer = this.animations.attack.cycleDuration();
     this.cooldownTimer = this.shotCooldown;
@@ -224,15 +224,15 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Prüft, ob die Attack-Animation das Frame für den Schuss erreicht hat.
-   * @returns {boolean} `true` im Frame des Schusses.
+   * Checks whether the attack animation has reached the frame for the shot.
+   * @returns {boolean} `true` in the frame of the shot.
    */
   isReleasing() {
     const attacking = this.currentAnimation === this.animations.attack;
     return attacking && this.frameIndex === this.releaseFrame;
   }
 
-  /** Erstellt das geladene Projektil im passenden Frame. */
+  /** Creates the prepared projectile in the matching frame. */
   releaseShot() {
     if (!this.shotLoaded || !this.isReleasing()) return;
     this.shotLoaded = false;
@@ -240,17 +240,17 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Erstellt das Projektil des Gegners.
-   * @returns {Object|null} Immer `null`, nur Gegner mit Fernangriff
-   *   überschreiben das.
+   * Creates the projectile of the enemy.
+   * @returns {Object|null} Always `null`, only enemies with a ranged attack
+   *   override this.
    */
   createShot() {
     return null;
   }
 
   /**
-   * Gibt das neue Projektil heraus und leert die Vormerkung.
-   * @returns {Object|null} Das Projektil oder `null`.
+   * Hands out the new projectile and clears the stored one.
+   * @returns {Object|null} The projectile or `null`.
    */
   takeSpell() {
     const spell = this.pendingSpell;
@@ -259,8 +259,8 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Prüft, ob der Angriff gerade im Treffer-Frame ist.
-   * @returns {boolean} `true` im Treffer-Frame.
+   * Checks whether the attack is in its hit frame right now.
+   * @returns {boolean} `true` in the hit frame.
    */
   isHitting() {
     return (
@@ -270,9 +270,9 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Berechnet die Box, die der Angriff erreicht.
-   * @returns {Object} Die Hitbox, in Blickrichtung um die Reichweite
-   *   verlängert.
+   * Calculates the box the attack reaches.
+   * @returns {Object} The hitbox, extended by the range in the facing
+   *   direction.
    */
   attackBox() {
     const box = this.hitbox();
@@ -282,8 +282,8 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Zeichnet den Gegner, seinen Lebensbalken und seine Sprechblase.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the enemy, its health bar and its speech bubble.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   draw(ctx) {
     super.draw(ctx);
@@ -296,8 +296,8 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Zeichnet den Lebensbalken, sobald Leben fehlt.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Draws the health bar as soon as health is missing.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   drawHealth(ctx) {
     if (this.health === this.maxHealth) return;
@@ -311,8 +311,8 @@ export default class Enemy extends MovableObject {
   }
 
   /**
-   * Zeichnet zum Testen zusätzlich die Box des Angriffs.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
+   * Also draws the box of the attack for testing.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
    */
   drawHitbox(ctx) {
     super.drawHitbox(ctx);

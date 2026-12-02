@@ -18,11 +18,11 @@ const HEROES = { mage: Mage, knight: Knight };
 
 export default class World {
   /**
-   * Erstellt die Welt eines Levels mit Spielfigur, HUD und Kampf.
-   * @param {HTMLCanvasElement} canvas - Das Canvas, auf dem gezeichnet wird.
-   * @param {Object} keyboard - Die Eingaben von Tastatur und Touch.
-   * @param {Object} level - Das Level mit Karte, Gegnern und Objekten.
-   * @param {Object} quest - Die Quest mit Fortschritt und Kontrollpunkt.
+   * Creates the world of a level with hero, HUD and battle.
+   * @param {HTMLCanvasElement} canvas - The canvas that is drawn on.
+   * @param {Object} keyboard - The input from keyboard and touch.
+   * @param {Object} level - The level with map, enemies and objects.
+   * @param {Object} quest - The quest with progress and checkpoint.
    */
   constructor(canvas, keyboard, level, quest) {
     this.canvas = canvas;
@@ -38,8 +38,8 @@ export default class World {
   }
 
   /**
-   * Holt den 2D-Kontext des Canvas und schaltet die Glättung aus.
-   * @returns {CanvasRenderingContext2D} Der 2D-Kontext für Pixel-Art.
+   * Gets the 2D context of the canvas and switches smoothing off.
+   * @returns {CanvasRenderingContext2D} The 2D context for pixel art.
    */
   createContext() {
     const ctx = this.canvas.getContext("2d");
@@ -48,8 +48,8 @@ export default class World {
   }
 
   /**
-   * Erstellt den gewählten Helden, sein HUD und den Kampf.
-   * @param {Object} keyboard - Die Eingaben von Tastatur und Touch.
+   * Creates the chosen hero, its HUD and the battle.
+   * @param {Object} keyboard - The input from keyboard and touch.
    */
   createCharacter(keyboard) {
     const Hero = HEROES[this.quest.hero];
@@ -59,8 +59,8 @@ export default class World {
   }
 
   /**
-   * Stellt Gegner-Leben und Schaden nach der Schwierigkeit ein.
-   * @param {Object} difficulty - Die Werte der Schwierigkeit aus
+   * Sets enemy health and damage according to the difficulty.
+   * @param {Object} difficulty - The values of the difficulty from
    *   `DIFFICULTIES`.
    */
   applyDifficulty(difficulty) {
@@ -70,8 +70,8 @@ export default class World {
   }
 
   /**
-   * Gibt jedem Gegner das Leben seiner Art.
-   * @param {Object} health - Leben je Gegner-Art.
+   * Gives every enemy the health of its kind.
+   * @param {Object} health - Health per kind of enemy.
    */
   setEnemyHealth(health) {
     for (let i = 0; i < this.level.enemies.length; i++) {
@@ -82,7 +82,8 @@ export default class World {
   }
 
   /**
-   * Entfernt schon gesammelte Shards und setzt die Figur an den Kontrollpunkt.
+   * Removes shards that are already collected and puts the hero at the
+   * checkpoint.
    */
   restore() {
     const found = this.quest.found;
@@ -94,7 +95,7 @@ export default class World {
     this.respawn();
   }
 
-  /** Setzt die Figur an den gespeicherten Kontrollpunkt und markiert ihn. */
+  /** Puts the hero at the saved checkpoint and marks it. */
   respawn() {
     const spawn = this.quest.spawn;
     if (spawn === null) return;
@@ -106,7 +107,7 @@ export default class World {
     }
   }
 
-  /** Zeichnet Hintergrund, Regen, die Szene hinter der Kamera und das HUD. */
+  /** Draws background, rain, the scene seen through the camera and the HUD. */
   draw() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.drawObjects(this.level.backgroundLayers);
@@ -118,7 +119,7 @@ export default class World {
     this.hud.draw(this.ctx);
   }
 
-  /** Zeichnet alle Objekte des Levels in fester Reihenfolge. */
+  /** Draws all objects of the level in a fixed order. */
   drawScene() {
     this.drawObjects(this.level.tiles);
     this.drawObjects(this.level.checkpoints);
@@ -133,8 +134,8 @@ export default class World {
   }
 
   /**
-   * Zeichnet alle Objekte einer Liste.
-   * @param {Object[]} objects - Objekte mit einer Methode `draw`.
+   * Draws all objects of a list.
+   * @param {Object[]} objects - Objects with a method `draw`.
    */
   drawObjects(objects) {
     for (let i = 0; i < objects.length; i++) {
@@ -143,8 +144,8 @@ export default class World {
   }
 
   /**
-   * Aktualisiert die ganze Welt für einen Frame.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Updates the whole world for one frame.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.updateScenery(delta);
@@ -160,7 +161,7 @@ export default class World {
     this.updateCamera();
   }
 
-  /** Lässt die Kamera der Figur folgen und verschiebt den Hintergrund. */
+  /** Lets the camera follow the hero and shifts the background. */
   updateCamera() {
     const max = this.level.width - this.canvas.width;
     const x = Math.max(this.character.x - CAMERA_OFFSET, this.leftLimit);
@@ -171,8 +172,8 @@ export default class World {
   }
 
   /**
-   * Bewegt die Figur und prüft Wände, Decke und Boden.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Moves the hero and checks walls, ceiling and floor.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   moveCharacter(delta) {
     const character = this.character;
@@ -186,9 +187,9 @@ export default class World {
   }
 
   /**
-   * Setzt die Figur zurück, wenn sie seitlich in eine Wand läuft.
-   * @param {number} lastX - X-Position vor der Bewegung.
-   * @param {number} lastY - Y-Position vor der Bewegung.
+   * Puts the hero back when it walks sideways into a wall.
+   * @param {number} lastX - X position before the move.
+   * @param {number} lastY - Y position before the move.
    */
   stopAtWalls(lastX, lastY) {
     const box = this.character.hitbox();
@@ -199,8 +200,8 @@ export default class World {
   }
 
   /**
-   * Stoppt den Sprung, wenn der Kopf an die Decke stößt.
-   * @param {number} lastY - Y-Position vor der Bewegung.
+   * Stops the jump when the head hits the ceiling.
+   * @param {number} lastY - Y position before the move.
    */
   stopAtCeiling(lastY) {
     const character = this.character;
@@ -212,8 +213,8 @@ export default class World {
   }
 
   /**
-   * Lässt die Figur auf dem Boden unter ihr landen oder fallen.
-   * @param {number} lastY - Y-Position vor der Bewegung.
+   * Lets the hero land on the floor below or fall.
+   * @param {number} lastY - Y position before the move.
    */
   landOnTiles(lastY) {
     const character = this.character;
@@ -223,8 +224,8 @@ export default class World {
   }
 
   /**
-   * Bewegt die Ebenen des Hintergrunds und den Regen.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Moves the layers of the background and the rain.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   updateScenery(delta) {
     updateObjects(this.level.backgroundLayers, delta);
@@ -232,8 +233,8 @@ export default class World {
   }
 
   /**
-   * Übernimmt neue Effekte von Boss und Tor und aktualisiert alle Effekte.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Picks up new effects from boss and gate and updates all effects.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   updateEffects(delta) {
     const effect = this.level.boss.takeEffect();
@@ -244,8 +245,8 @@ export default class World {
   }
 
   /**
-   * Aktualisiert Kontrollpunkte, Shards, die Szene am Tor und Latch.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Updates checkpoints, shards, the scene at the gate and Latch.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   updateQuest(delta) {
     const latch = this.level.latch;
@@ -259,7 +260,7 @@ export default class World {
     if (latch.near && this.character.wantsToTalk()) this.quest.meet();
   }
 
-  /** Aktiviert einen Kontrollpunkt, wenn die Figur ihn berührt. */
+  /** Activates a checkpoint when the hero touches it. */
   updateCheckpoints() {
     if (this.character.isDead()) return;
     for (let i = 0; i < this.level.checkpoints.length; i++) {
@@ -271,10 +272,9 @@ export default class World {
   }
 
   /**
-   * Prüft, ob ein Kontrollpunkt weiter rechts liegt als der gespeicherte.
-   * @param {Object} checkpoint - Der Kontrollpunkt.
-   * @returns {boolean} `true`, wenn er weiter rechts liegt oder noch keiner
-   *   gespeichert ist.
+   * Checks whether a checkpoint lies further right than the saved one.
+   * @param {Object} checkpoint - The checkpoint.
+   * @returns {boolean} `true` if it lies further right or none is saved yet.
    */
   isAhead(checkpoint) {
     const spawn = this.quest.spawn;
@@ -282,8 +282,8 @@ export default class World {
   }
 
   /**
-   * Aktiviert einen Kontrollpunkt und speichert ihn als Startpunkt.
-   * @param {Object} checkpoint - Der Kontrollpunkt.
+   * Activates a checkpoint and stores it as the spawn point.
+   * @param {Object} checkpoint - The checkpoint.
    */
   activate(checkpoint) {
     for (let i = 0; i < this.level.checkpoints.length; i++) {
@@ -296,8 +296,8 @@ export default class World {
   }
 
   /**
-   * Startet die Szene am Tor, wenn die Quest erfüllt ist und die Figur im
-   * Boss-Raum steht.
+   * Starts the scene at the gate when the quest is fulfilled and the hero
+   * stands in the boss room.
    */
   updateScene() {
     const scene = this.level.scene;
@@ -307,8 +307,8 @@ export default class World {
   }
 
   /**
-   * Sammelt berührte Shards ein und übernimmt den Shard des Bosses.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Collects touched shards and picks up the shard of the boss.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   collectShards(delta) {
     const loot = this.level.boss.takeLoot();
@@ -324,7 +324,7 @@ export default class World {
     this.level.shards = updateProjectiles(this.level.shards, delta);
   }
 
-  /** Lässt zwei Herzen fallen, wenn der Boss die Phase wechselt. */
+  /** Drops two hearts when the boss changes its phase. */
   dropHearts() {
     const boss = this.level.boss;
     const y = boss.y - HEART_DROP;
@@ -335,8 +335,8 @@ export default class World {
   }
 
   /**
-   * Heilt die Figur an berührten Herzen.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Heals the hero at touched hearts.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   collectHearts(delta) {
     this.dropHearts();
@@ -352,8 +352,8 @@ export default class World {
   }
 
   /**
-   * Gibt den Fallen die Position der Figur und prüft Berührungen.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Tells the traps where the hero is and checks for touches.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   updateTraps(delta) {
     for (let i = 0; i < this.level.traps.length; i++) {
@@ -366,8 +366,8 @@ export default class World {
   }
 
   /**
-   * Löst eine Falle aus und verletzt die Figur, wenn die Falle trifft.
-   * @param {Object} trap - Die berührte Falle.
+   * Triggers a trap and hurts the hero if the trap hits.
+   * @param {Object} trap - The touched trap.
    */
   touchTrap(trap) {
     trap.touch();
@@ -375,8 +375,8 @@ export default class World {
   }
 
   /**
-   * Schließt den Boss-Raum im Kampf und öffnet ihn nach dem Sieg wieder.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Closes the boss room during the fight and opens it again after the victory.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   updateBossRoom(delta) {
     const boss = this.level.boss;
@@ -393,7 +393,7 @@ export default class World {
     }
   }
 
-  /** Beendet den Boss-Kampf: Quest weiter, Regen aus, Musik zurück. */
+  /** Ends the boss fight: quest moves on, rain off, music back. */
   endFight() {
     this.quest.beatBoss();
     this.level.rain.stop();
@@ -401,14 +401,14 @@ export default class World {
   }
 
   /**
-   * Prüft, ob die Kamera am rechten Ende des Levels steht.
-   * @returns {boolean} `true` im Boss-Raum.
+   * Checks whether the camera is at the right end of the level.
+   * @returns {boolean} `true` in the boss room.
    */
   isInBossRoom() {
     return this.cameraX === this.level.width - this.canvas.width;
   }
 
-  /** Zeigt den Hinweis zum verschlossenen Tor, wenn die Figur es berührt. */
+  /** Shows the hint about the locked gate when the hero touches it. */
   checkGate() {
     const gate = this.level.gate;
     const scene = this.level.scene;
@@ -417,7 +417,7 @@ export default class World {
     if (this.character.isColliding(gate)) this.quest.showOnce(scene.locked);
   }
 
-  /** Hält die Figur zwischen der linken Grenze und dem Ende des Levels. */
+  /** Keeps the hero between the left border and the end of the level. */
   keepInside() {
     const character = this.character;
     const min = this.leftLimit + EDGE_MARGIN - character.anchorX;
@@ -426,8 +426,8 @@ export default class World {
   }
 
   /**
-   * Schiebt die Figur weg, während der Boss tobt.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Pushes the hero away while the boss is raging.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   pushCharacter(delta) {
     const boss = this.level.boss;
@@ -438,8 +438,8 @@ export default class World {
   }
 
   /**
-   * Liefert den Versatz für das Wackeln der Kamera.
-   * @returns {number} Zufälliger Versatz in Pixeln, sonst 0.
+   * Returns the offset for the camera shake.
+   * @returns {number} Random offset in pixels, otherwise 0.
    */
   shake() {
     if (!this.level.boss.isRaging() || this.isOver()) return 0;
@@ -447,17 +447,16 @@ export default class World {
   }
 
   /**
-   * Prüft, ob das Spiel verloren ist.
-   * @returns {boolean} `true`, wenn die Figur gestorben und verschwunden ist.
+   * Checks whether the game is lost.
+   * @returns {boolean} `true` if the hero has died and vanished.
    */
   isOver() {
     return this.character.isGone();
   }
 
   /**
-   * Prüft, ob das Level geschafft ist.
-   * @returns {boolean} `true`, wenn die Figur durch das offene Tor gegangen
-   *   ist.
+   * Checks whether the level is completed.
+   * @returns {boolean} `true` if the hero has gone through the open gate.
    */
   isWon() {
     const gate = this.level.gate;

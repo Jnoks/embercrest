@@ -9,8 +9,8 @@ const RISE = 196;
 
 export default class Sun extends DrawableObject {
   /**
-   * Erstellt die Sonne, die aufgeht, wenn der Regen nachlässt.
-   * @param {Object} rain - Der Regen, nach dem sich die Sonne richtet.
+   * Creates the sun, which rises when the rain eases off.
+   * @param {Object} rain - The rain the sun follows.
    */
   constructor(rain) {
     super(SUN_X, HIDDEN_Y, SUN_SIZE, SUN_SIZE);
@@ -19,8 +19,8 @@ export default class Sun extends DrawableObject {
   }
 
   /**
-   * Animiert die Sonne und hebt sie, je weniger es regnet.
-   * @param {number} delta - Vergangene Zeit seit dem letzten Frame in Sekunden.
+   * Animates the sun and raises it the less it rains.
+   * @param {number} delta - Time since the last frame in seconds.
    */
   update(delta) {
     this.animate(delta);
@@ -28,8 +28,8 @@ export default class Sun extends DrawableObject {
   }
 
   /**
-   * Bleibt leer, die Sonne steht fest am Himmel.
-   * @param {number} cameraX - X-Position der Kamera.
+   * Does nothing. The sun stands still in the sky.
+   * @param {number} cameraX - X position of the camera.
    */
   scrollTo(cameraX) {}
 }
