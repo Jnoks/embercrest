@@ -116,11 +116,11 @@ export default class Game {
   }
 
   /**
-   * Setzt am `body` die Klasse `reading`, solange ein Text offen ist, und
-   * zeigt das Zahnrad nur dort, wo es eine Aufgabe hat.
+   * Sets the class `overlay` on the `body` while a menu or a text is open and
+   * shows the gear only where it has a job.
    */
   updateTouchButtons() {
-    document.body.classList.toggle("reading", this.isReading());
+    document.body.classList.toggle("overlay", this.overlay() !== null);
     const button = document.getElementById("touch-menu");
     button.hidden = !this.showsMenuButton();
   }
