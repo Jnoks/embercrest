@@ -115,9 +115,14 @@ export default class Game {
     button.hidden = this.hero !== "knight";
   }
 
-  /** Setzt am `body` die Klasse `reading`, solange ein Text offen ist. */
+  /**
+   * Setzt am `body` die Klasse `reading`, solange ein Text offen ist, und
+   * zeigt das Zahnrad nur dort, wo es eine Aufgabe hat.
+   */
   updateTouchButtons() {
     document.body.classList.toggle("reading", this.isReading());
+    const button = document.getElementById("touch-menu");
+    button.hidden = !this.showsMenuButton();
   }
 
   /** Führt die Auswahl im Startbildschirm aus. */
@@ -397,6 +402,16 @@ export default class Game {
   pressMenu() {
     if (this.isReading() || this.overlay() === null) this.openPause();
     else this.cancel();
+  }
+
+  /**
+   * Prüft, ob das Zahnrad gerade eine Aufgabe hat. Beim Laden, im
+   * Startbildschirm, bei Game Over und nach dem Sieg hat es keine.
+   * @returns {boolean} `true`, wenn das Zahnrad zu sehen sein soll.
+   */
+  showsMenuButton() {
+    const idle = [this.loading, this.startScreen, this.gameOver, this.victory];
+    return !idle.includes(this.overlay());
   }
 
   /** Öffnet das Pause-Menü mit der Auswahl auf dem ersten Knopf. */
