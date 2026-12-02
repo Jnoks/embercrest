@@ -74,7 +74,7 @@ And it rains. It rains in the whole level until Hob is beaten. Then the rain thi
 <tr><td><strong>Dependencies</strong></td><td>none</td></tr>
 <tr><td><strong>Build step</strong></td><td>none</td></tr>
 <tr><td><strong>Rendering</strong></td><td>Canvas 2D at 960 × 540, scaled up with hard pixels</td></tr>
-<tr><td><strong>Code</strong></td><td>82 modules, 71 classes, 600 functions, about 5,300 lines</td></tr>
+<tr><td><strong>Code</strong></td><td>82 modules, 71 classes, 601 functions, about 5,300 lines</td></tr>
 <tr><td><strong>Longest function</strong></td><td>14 lines</td></tr>
 <tr><td><strong>Longest file</strong></td><td>339 lines of code</td></tr>
 <tr><td><strong>Documentation</strong></td><td>JSDoc on every function, type-checked by the editor</td></tr>
@@ -233,7 +233,7 @@ One bug only existed on Safari for iOS 27. The groups of buttons came out wider 
 
 ### Small functions on purpose
 
-Two rules came with the course: no function longer than 14 lines and no file longer than 400. They are the reason there are 600 functions. A function that has to fit into 14 lines can only do one thing, and it needs a name that says what.
+Two rules came with the course: no function longer than 14 lines and no file longer than 400. They are the reason there are 601 functions. A function that has to fit into 14 lines can only do one thing, and it needs a name that says what.
 
 Every function has a JSDoc block with types. A `jsconfig.json` with `checkJs` lets VS Code check the plain JavaScript against those types, so a wrong argument shows up in the editor without TypeScript and without a build.
 
