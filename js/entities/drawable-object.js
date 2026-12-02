@@ -86,12 +86,13 @@ export default class DrawableObject {
   }
 
   /**
-   * Zeichnet das Objekt an einer X-Position, bei Blick nach links gespiegelt.
-   * @param {CanvasRenderingContext2D} ctx - Der 2D-Kontext des Canvas.
-   * @param {number} x - Linke Kante, an der gezeichnet wird.
+   * Draws the object at an x position, mirrored when it faces left. An image
+   * that failed to load is skipped, because drawing it would stop the game.
+   * @param {CanvasRenderingContext2D} ctx - The 2D context of the canvas.
+   * @param {number} x - Left edge to draw at.
    */
   drawAt(ctx, x) {
-    if (!this.img) return;
+    if (!this.img || this.img.naturalWidth === 0) return;
     const padding = this.framePadding();
     const top = this.y - this.anchorY - padding;
     const width = this.width + padding * 2;
